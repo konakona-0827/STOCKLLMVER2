@@ -28,6 +28,10 @@ class Ledger:
                 payload TEXT NOT NULL, report TEXT);
             CREATE TABLE IF NOT EXISTS trading_skill_profiles (identity TEXT PRIMARY KEY,
                 metadata TEXT NOT NULL,source_text TEXT NOT NULL);
+            CREATE TABLE IF NOT EXISTS execution_paths (
+                packet_id TEXT NOT NULL,symbol TEXT NOT NULL,stage TEXT NOT NULL,reason TEXT NOT NULL,
+                first_at TEXT NOT NULL,last_at TEXT NOT NULL,route_id TEXT,data TEXT NOT NULL,
+                observations INTEGER NOT NULL,PRIMARY KEY(packet_id,stage,reason));
         """)
         profile=load_profile()
         if profile.enabled:
