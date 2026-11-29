@@ -1,9 +1,9 @@
 name: Trading Skills Paper Research
 on:
   pull_request:
-    paths: ['research/**', 'skills/tw-trading-decision/**', 'skills/tw-paper-decision/**', 'tests/test_trading_skills.py', 'tests/test_llm_paper*.py', '.github/workflows/trading-skills-research.yml']
+    paths: ['research/**', 'skills/tw-trading-decision/**', 'skills/tw-paper-decision/**', 'tests/test_trading_skills.py', 'tests/test_strategy_skill_framework.py', 'tests/test_llm_paper*.py', '.github/workflows/trading-skills-research.yml']
   push:
-    paths: ['research/**', 'skills/tw-trading-decision/**', 'skills/tw-paper-decision/**', 'tests/test_trading_skills.py', 'tests/test_llm_paper*.py', '.github/workflows/trading-skills-research.yml']
+    paths: ['research/**', 'skills/tw-trading-decision/**', 'skills/tw-paper-decision/**', 'tests/test_trading_skills.py', 'tests/test_strategy_skill_framework.py', 'tests/test_llm_paper*.py', '.github/workflows/trading-skills-research.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -22,6 +22,8 @@ jobs:
           python-version: '3.12'
       - name: Unit, Integration, Future Leakage, Accounting, Paper Safety
         run: python -m unittest discover -s tests -p test_trading_skills.py -v
+      - name: Modular strategies, symbol profiles, causal data and shadow isolation
+        run: python -m unittest discover -s tests -p test_strategy_skill_framework.py -v
       - name: Existing selection and label regressions
         run: |
           python -m unittest discover -s tests -p test_selection_lab.py -v

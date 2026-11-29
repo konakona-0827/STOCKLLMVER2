@@ -1,5 +1,7 @@
 # TW Opportunity Flow — 全新台股研究系統
 
+2026-11-29 新增 [模組化策略 Skills 決策實驗](research/strategy_skills/README.md)：從 production Skill 版建立 `codex/modular-strategy-skills`，合入最新 FLOW 修正。可在固定觀察名單上評估 S01～S05 與假突破濾網、設定個股參數並保存版本化影子決策；目前使用獨立 Paper 研究入口，未接管正式下單。
+
 分支：`codex/new-system-tw-opportunity-flow`。2026-11-12 建立。
 
 11/25 延遲首小時檢查已完成，首小時 30 次有效 CLI／39 組配對／1 組通過但零送單。晚間整合記憶體及重算恢復修正，補齊最後限價複核契約、修正首次回報逾時丟失已登入會話，952 項離線回歸通過；新版已重新對帳 OK、額度 READY，日線更新至 11/25。首小時與全日分開統計，詳見 [首小時檢討及晚間修正](reports/trading_daily/2026-11-25/opening_hour_190215/README.md)。
