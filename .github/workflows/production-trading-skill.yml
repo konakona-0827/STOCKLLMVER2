@@ -2,9 +2,9 @@ name: Production Trading Skill Gates
 on:
   push:
     branches: ['codex/production-trading-skill', 'codex/modular-strategy-skills']
-    paths: ['opportunity_flow/**', 'operations/account_transfer.py', 'account-share/**', 'bounded_cli_capture.py', 'codex_cli.py', 'skills/tw-production-decision/**', 'config/trading_skill.json', 'tests/**', 'RunSkillTrading.ps1', 'SkillTrading*.cmd', '.github/workflows/production-trading-skill.yml']
+    paths: ['opportunity_flow/**', 'research/strategy_skills/**', 'capital.py', 'capital_multi_quote.py', 'operations/account_transfer.py', 'operations/skill_readiness.py', 'account-share/**', 'bounded_cli_capture.py', 'codex_cli.py', 'skills/tw-production-decision/**', 'config/trading_skill.json', 'config/modular_strategy_live.json', 'tests/**', 'RunSkillTrading.ps1', 'SkillTrading*.cmd', '.github/workflows/production-trading-skill.yml']
   pull_request:
-    paths: ['opportunity_flow/**', 'operations/account_transfer.py', 'account-share/**', 'bounded_cli_capture.py', 'codex_cli.py', 'skills/tw-production-decision/**', 'config/trading_skill.json', 'tests/**', 'RunSkillTrading.ps1', 'SkillTrading*.cmd', '.github/workflows/production-trading-skill.yml']
+    paths: ['opportunity_flow/**', 'research/strategy_skills/**', 'capital.py', 'capital_multi_quote.py', 'operations/account_transfer.py', 'operations/skill_readiness.py', 'account-share/**', 'bounded_cli_capture.py', 'codex_cli.py', 'skills/tw-production-decision/**', 'config/trading_skill.json', 'config/modular_strategy_live.json', 'tests/**', 'RunSkillTrading.ps1', 'SkillTrading*.cmd', '.github/workflows/production-trading-skill.yml']
   workflow_dispatch:
 permissions:
   contents: read

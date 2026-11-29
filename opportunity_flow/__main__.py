@@ -234,7 +234,8 @@ def main(argv=None,coordinator=None,external_stop=None,external_wake=None):
                             if data_worker is None and time.monotonic()>=data_retry_after:
                                 def download_job(target=target):
                                     with live.activity.track('DAILY_DATA', '更新官方日線資料'):
-                                        return download(args.dataset,target,65,stopped=stop_event.is_set)
+                                        modular=getattr(live.runtime,'modular_strategy',None) if live is not None else None
+                                        return download(args.dataset,target,modular.days if modular is not None else 65,stopped=stop_event.is_set)
                                 data_worker=data_executor.submit(download_job)
                             live.maintenance(force=True)
                             pause(min(interval,30));continue
@@ -263,7 +264,8 @@ def main(argv=None,coordinator=None,external_stop=None,external_wake=None):
                 if live.broker_read_error:
                     pause(min(interval,30))
                     continue
-            if args.command=="watch" and args.public_quotes and not args.quotes:
+            modular=getattr(live.runtime,'modular_strategy',None) if live is not None else None
+            if args.command=="watch" and args.public_quotes and not args.quotes and modular is None:
                 from .public_quotes import fetch
                 try:
                     ds=dataset_reader.get()
@@ -329,9 +331,12 @@ def main(argv=None,coordinator=None,external_stop=None,external_wake=None):
                         observed_quotes=merge_research_quotes(observed_quotes,broker_quotes,datetime.now(TAIPEI),p['quote_max_age_seconds'])
                         events.update(event_facts)
                         at=datetime.now(TAIPEI)
+                    scope=args.review_symbols
+                    if modular is not None:
+                        scope=[s for s in modular.watchlist if scope is None or s in scope]
                     result=run_cycle(ds,at,p,args.state,observed_quotes,events,
-                        use_llm=args.llm and args.command=="cycle",diagnose_blocked=args.diagnose_blocked,review_symbols=args.review_symbols,
-                        account_context=account_context)
+                        use_llm=args.llm and args.command=="cycle",diagnose_blocked=args.diagnose_blocked,review_symbols=scope,
+                        account_context=account_context,focus_only=modular is not None)
                     memory_checkpoint('numeric_cycle_after')
                     if live is not None:live.research_refresh_required=False
                 except (ValueError,RuntimeError,OSError) as exc:

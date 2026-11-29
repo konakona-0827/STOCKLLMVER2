@@ -15,6 +15,7 @@ from .review import combine,validate,verify_packet
 from .state import Ledger
 from .recovery import observe,observe_execution
 from .skill_profile import load_profile,validate_review_profile
+from .modular_strategy import entry_budget,require_matching_entry
 
 
 class FreshEconomicsError(ValueError):
@@ -56,6 +57,8 @@ def validate_buy(candidate,quote,snapshot,context,p,at,*,planned_limits=False,su
     if packet['decision_session']!=stamp(at).date().isoformat():raise ValueError('RESEARCH_FROM_ANOTHER_SESSION')
     verified_snapshot(snapshot,at)
     original=packet.get('execution_context') or {}
+    modular=original.get('modular_strategy')
+    require_matching_entry(modular,context.get('modular_strategy'))
     if (original.get('source')!='LIVE_ACCOUNT_CONTEXT' or not original.get('account_identity')
             or original.get('account_identity')!=context.get('account_identity')):
         raise ValueError('LIVE_ACCOUNT_RESEARCH_REQUIRED')
@@ -93,6 +96,8 @@ def validate_buy(candidate,quote,snapshot,context,p,at,*,planned_limits=False,su
     oldrisk=float(oldrisk or 0)
     funding=route['entry']*qty+max(float(context.get('minimum_fee_reserve_twd',0)),route['entry']*qty*float(context.get('buy_cash_buffer_rate',0)))
     allocation=p['capital_twd']*p['allocation_fraction']-int(context.get('held_qty',0))*max(q['ask'],float(context.get('average_cost_twd') or q['ask']))
+    if modular is not None:
+        allocation=min(allocation,entry_budget(p,modular))
     if max(funding,e['invested_twd'])>min(float(snapshot['current_buy_budget_twd']),allocation):
         raise ValueError('FRESH_CAPITAL_OR_ALLOCATION_INSUFFICIENT')
     checks=dict(net_profit=e['net_profit_twd']>=p['minimum_net_profit_twd'],
@@ -158,6 +163,8 @@ def payload_for(decisions,candidates,account,at,*,kind='BUY',review=None):
             'buy_plan':{k:d[k] for k in ('strategy_id','target_price','invalidation_price','holding_days','reason','suggested_price')} if buy else None,
             'flow_plan':plan if buy else None,'flow_expected_ai_qty':int(c['paper_position']['qty']),
             'existing_cost_basis':c.get('ai_cost_basis'),'existing_buy_plans':c.get('buy_plans')}
+        if c.get('modular_strategy'):row['modular_strategy']=c['modular_strategy']
+        if c.get('modular_exit'):row['modular_exit']=c['modular_exit']
         if not buy and c.get('flow_exit_action')=='TAKE_PROFIT_ORDER':
             from execution.planned_exit import contract
             row.update(pricing_policy='PLANNED_LIMIT',exit_plan=contract(c,d,at))
@@ -233,8 +240,14 @@ class ExecutionBridge:
 
     def review_position(self,candidate,dataset,at,reports,blocked):
         runtime=self.runtime;candidates=[candidate]
+        modular=getattr(runtime,'modular_strategy',None)
+        exit_signal=modular.exit(candidate,self.now()) if modular is not None else None
+        if exit_signal:
+            candidate=dict(candidate,modular_exit=exit_signal)
+            candidates=[candidate]
         key=digest([{k:c.get(k) for k in ('symbol','paper_position','max_sell_qty','ai_cost_basis','buy_plans','user_handoff','pending_exit','company_disclosures')}|
             dict(exit_triggers=(c.get('exit_context') or {}).get('triggers',[]))|
+            dict(modular_exit={k:exit_signal[k] for k in ('skill','version','quantity')} if exit_signal else None)|
             dict(price_band=math.floor(math.log(c['last_price'])/math.log(1.003))) for c in candidates])
         ledger=Ledger(self.state)
         try:
@@ -272,6 +285,11 @@ class ExecutionBridge:
                 try:validate_sell(c,previous[c['symbol']],d,self.policy,self.now())
                 except ValueError as exc:
                     blocked.append(dict(symbol=c['symbol'],reason=str(exc)));continue
+                if exit_signal:
+                    fresh_exit=modular.exit(c,self.now())
+                    if not fresh_exit or fresh_exit['quantity']!=d['suggested_qty']:
+                        blocked.append(dict(symbol=c['symbol'],reason='MODULAR_EXIT_NO_LONGER_CONFIRMED'));continue
+                    c['modular_exit']=fresh_exit
                 c['handoff_key']=key
                 action=next((p['action'] for p in response.get('management_plans',[]) if p['symbol']==c['symbol']),'SELL')
                 c['flow_exit_action']=action
@@ -297,6 +315,11 @@ class ExecutionBridge:
                         try:validate_sell(c,previous_c,d,self.policy,self.now())
                         except ValueError as exc:
                             blocked.append(dict(symbol=c['symbol'],reason=str(exc)));continue
+                        if exit_signal:
+                            fresh_exit=modular.exit(c,self.now())
+                            if not fresh_exit or fresh_exit['quantity']!=d['suggested_qty']:
+                                blocked.append(dict(symbol=c['symbol'],reason='MODULAR_EXIT_NO_LONGER_CONFIRMED'));continue
+                            c['modular_exit']=fresh_exit
                         c['handoff_key']=key;c['flow_exit_action']=previous_c['flow_exit_action']
                         if c['flow_exit_action']=='TAKE_PROFIT_ORDER':c['exit_context']=previous_c['exit_context']
                         else:d['suggested_price']=c['bid']
@@ -350,6 +373,7 @@ class ExecutionBridge:
                     max_buy_qty=route['economics']['quantity'],
                     pricing_policy='PLANNED_LIMIT' if runtime.config.planned_limits_enabled else 'AT_QUOTE',
                     independent_plan_reviews=candidate['review'],company_disclosures=events)
+                if context.get('modular_strategy'):c['modular_strategy']=context['modular_strategy']
                 decision=buy_decision(candidate,route,quotes[symbol])
                 from execution.timing import current_trace,mark
                 if current_trace() is not None:current_trace().enable(getattr(runtime,'root',self.state))
@@ -375,6 +399,7 @@ class ExecutionBridge:
                     current_event=runtime.disclosures.get(symbol,{}))
                 current=runtime.candidates([symbol],quotes,dataset)[0]
                 current.update({k:c[k] for k in ('flow_plan','handoff_key','pricing_policy')})
+                if context.get('modular_strategy'):current['modular_strategy']=context['modular_strategy']
                 decisions[0]['reference_price']=current['last_price']
                 dispatched=self.dispatch(payload_for(decisions,[current],runtime.account(),self.now(),review=review))
                 reports.append({**dispatched,'flow_research_packet_id':candidate['review']['packet']['packet_id'],

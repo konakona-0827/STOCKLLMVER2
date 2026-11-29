@@ -44,6 +44,8 @@ class LegacyRuntime:
         self.root,self.output,self.model=selected,Path(output),model
         self.read_only,self.stop_event=read_only,stop_event
         self.production_skill=load_profile()
+        from .modular_strategy import LiveStrategy
+        self.modular_strategy=LiveStrategy()
         self.operation_lock=threading.RLock()
         if not read_only:
             from .fees import fee_status,correct_legacy_capital_fee
@@ -227,6 +229,8 @@ class LegacyRuntime:
         settings=self.store.position_settings()
         positions={c['symbol']:c for c in self.candidates([s for s,q in held.items() if q>0],quotes,dataset)}
         context={}
+        modular=getattr(self,'modular_strategy',None)
+        now=datetime.now(TAIPEI)
         for symbol,bars in dataset['grouped'].items():
             c=positions.get(symbol);basis=(c or {}).get('ai_cost_basis') or {}
             risks={};reason=None
@@ -245,6 +249,8 @@ class LegacyRuntime:
                 trading_enabled=settings.get(symbol,{}).get('enabled',True),pending_execution=symbol in pending,
                 buy_block_reason=reason,minimum_fee_reserve_twd=float(self.config.min_buy_fee_reserve_twd),
                 buy_cash_buffer_rate=float(self.config.buy_cash_buffer_rate),checked_at=snapshot.get('checked_at'))
+            if modular is not None:
+                context[symbol]['modular_strategy']=modular.entry(symbol,dataset,quotes.get(symbol),now,int(held.get(symbol,0)))
         return context
 
     def configure_position(self,symbol,quantity,unit_cost=None):
@@ -326,8 +332,14 @@ class LegacyRuntime:
         for c in candidates:
             if self.stopped():break
             try:
-                raw,api=self.provider(plan_request(c,self.account()))
-                plan=validate_plan(json.loads(raw),c)
+                exit_signal=c.get('modular_exit')
+                if exit_signal:
+                    plan=validate_plan(dict(symbol=c['symbol'],action='SELL',sell_quantity=exit_signal['quantity'],
+                        confidence=0,reason='S01 盤中漲幅超過門檻且未達券商漲停價',next_review_seconds=60,
+                        watch_above=None,watch_below=None,required_data=['LIVE_ODDLOT']),c)
+                else:
+                    raw,api=self.provider(plan_request(c,self.account()))
+                    plan=validate_plan(json.loads(raw),c)
             except Exception as exc:
                 error=type(exc).__name__+':'+str(exc)[:180]
                 errors.append(dict(symbol=c['symbol'],error=error))
@@ -386,6 +398,14 @@ class LegacyRuntime:
         skill=getattr(self,'production_skill',None) or load_profile()
         skill.verify()
         if payload.get('trading_skill')!=skill.metadata:raise ValueError('EXECUTION_TRADING_SKILL_MISMATCH')
+        modular=getattr(self,'modular_strategy',None)
+        if modular is not None:
+            modular.verify()
+            for row in payload.get('recommendations',[]):
+                gate=row.get('modular_strategy') or {}
+                if row['decision']=='BUY' and (row['symbol'] not in modular.watchlist or
+                        gate.get('version')!=modular.version or gate.get('action')!='BUY'):
+                    raise ValueError('MODULAR_BUY_HANDOFF_REQUIRED')
         from execution.timing import current_trace
         if current_trace() is not None:current_trace().enable(self.root)
         from config import redact

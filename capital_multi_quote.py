@@ -213,6 +213,9 @@ def multi_snapshot(symbols, raw, errors, started, completed, at=None):
         s.update(quote_status=s['data_quality'], last_price=s['price'],
                  quote_timestamp=s['exchange_time'], open=q.get('open') if q else None,
                  high=q.get('high') if q else None, low=q.get('low') if q else None,
+                 limit_up=q.get('limit_up') if q else None,
+                 previous_close=q.get('previous_close') if q else None,
+                 evidence_id=q.get('evidence_id') if q else None,
                  volume=s['volume_shares'], volume_unit='shares',
                  request_started_at=started, request_completed_at=completed,
                  retrieval_mode='BROKER')

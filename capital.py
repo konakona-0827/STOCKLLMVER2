@@ -31,7 +31,8 @@ def normalize_stock(stock, received_at):
                 quote_basis='capital_intraday_odd_lot', exchange_time=stamp.isoformat(),
                 fetched_at=received_at.isoformat(), received_at=received_at.isoformat(), price=price(stock.nClose),
                 bid=price(stock.nBid), ask=price(stock.nAsk),
-                previous_close=price(stock.nRef), volume_shares=int(stock.nTQty),
+                previous_close=price(stock.nRef), limit_up=price(getattr(stock,'nUp',0)),
+                volume_shares=int(stock.nTQty),
                 open=price(getattr(stock, 'nOpen', 0)), high=price(getattr(stock, 'nHigh', 0)),
                 low=price(getattr(stock, 'nLow', 0)),
                 is_trial=bool(stock.nSimulate), quality=quality(stamp.isoformat(), received_at),
@@ -41,7 +42,7 @@ def normalize_stock(stock, received_at):
                 evidence_id=f'CAPITAL:ODDLOT:{symbol}:{stamp.isoformat()}',
                 raw_fields={name: getattr(stock, name, None) for name in (
                     'bstrStockNo', 'bstrStockName', 'sDecimal', 'nClose', 'nBid', 'nAsk',
-                    'nRef', 'nOpen', 'nHigh', 'nLow', 'nTQty', 'nBc', 'nAc', 'nTradingDay', 'nDealTime', 'nTradingLotFlag', 'nSimulate')})
+                    'nRef', 'nUp', 'nOpen', 'nHigh', 'nLow', 'nTQty', 'nBc', 'nAc', 'nTradingDay', 'nDealTime', 'nTradingLotFlag', 'nSimulate')})
 
 
 class CapitalMarket:

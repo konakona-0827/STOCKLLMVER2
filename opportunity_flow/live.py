@@ -99,6 +99,8 @@ class LiveCoordinator:
                 buy_budget_twd=self.snapshot.get('current_buy_budget_twd'),positions=rows,
                 read_only=self.runtime.read_only,stopping=self.stop.is_set(),execution_running=self.future is not None,
                 broker_quote_count=len(self.quotes),errors=self.snapshot.get('errors',[]),**extra)
+            modular=getattr(self.runtime,'modular_strategy',None)
+            if modular is not None:status['modular_strategy']=modular.status
             save(self.state/'live_status.json',status)
             if self.on_change is not None:self.on_change()
             return status
@@ -161,16 +163,20 @@ class LiveCoordinator:
         if time.monotonic()-self.last_refresh>=60 or not self.snapshot:self.refresh_account()
         if time.monotonic()-self.last_quote_refresh>=60:
             held=[s for s,q in self.runtime.store.ai_positions().items() if q>0]
-            research=sorted([c for c in (previous or {}).get('candidates',[]) if c.get('packet')],
-                key=lambda c:(c['state'] not in ('RESEARCH_READY','REVIEW_PENDING','REVIEW_IN_FLIGHT','REVIEW_DEFERRED_LIVE_QUOTE'),-c.get('rank_score',0),c['symbol']))
-            if not research:
-                from .engine import build
-                p=self.runtime.effective_policy(self.policy)
-                research=[build(s,dataset,datetime.now(TAIPEI),p) for s in dataset['grouped']]
-                research=sorted([c for c in research if c['state'] in ('REVIEW_PENDING','ECONOMIC_BLOCKED')],
-                    key=lambda c:(c['state']!='REVIEW_PENDING',-c.get('rank_score',0),c['symbol']))
-            selected,self.priority_quote_cursor,self.quote_cursor=quote_rotation(
-                research,getattr(self,'priority_quote_cursor',0),self.quote_cursor)
+            modular=getattr(self.runtime,'modular_strategy',None)
+            if modular is not None:
+                selected=list(modular.watchlist)
+            else:
+                research=sorted([c for c in (previous or {}).get('candidates',[]) if c.get('packet')],
+                    key=lambda c:(c['state'] not in ('RESEARCH_READY','REVIEW_PENDING','REVIEW_IN_FLIGHT','REVIEW_DEFERRED_LIVE_QUOTE'),-c.get('rank_score',0),c['symbol']))
+                if not research:
+                    from .engine import build
+                    p=self.runtime.effective_policy(self.policy)
+                    research=[build(s,dataset,datetime.now(TAIPEI),p) for s in dataset['grouped']]
+                    research=sorted([c for c in research if c['state'] in ('REVIEW_PENDING','ECONOMIC_BLOCKED')],
+                        key=lambda c:(c['state']!='REVIEW_PENDING',-c.get('rank_score',0),c['symbol']))
+                selected,self.priority_quote_cursor,self.quote_cursor=quote_rotation(
+                    research,getattr(self,'priority_quote_cursor',0),self.quote_cursor)
             symbols=list(dict.fromkeys(held+selected))
             try:
                 from .execution_bridge import fetch_buy_quotes

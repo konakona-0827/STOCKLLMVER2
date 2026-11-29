@@ -1,6 +1,6 @@
 param(
     [ValidateSet('Check','Live')][string]$Mode='Check',
-    [string]$Dataset='local_data/official_market_20261111',
+    [string]$Dataset='local_data/modular_strategy_market',
     [string]$StateRoot,
     [string]$PythonPath='python',
     [switch]$ReadOnly,
@@ -16,7 +16,7 @@ try {
     if ($Mode -eq 'Check') { return }
     if ($ReadOnly) { Write-Host 'TW Trading Skill READ ONLY: no broker orders.' }
     else { Write-Host 'TW Trading Skill LIVE: existing account, risk controls, original executor and fill ledger.' }
-    $parameters=@{Mode='Live';Dataset=$Dataset;State='local_data/production_skill_live';PythonPath=$PythonPath}
+    $parameters=@{Mode='Live';Dataset=$Dataset;State='local_data/modular_strategy_live';PythonPath=$PythonPath}
     if ($StateRoot) { $parameters.StateRoot=$StateRoot }
     if ($ReadOnly) { $parameters.ReadOnly=$true }
     if ($Headless) { $parameters.Headless=$true }

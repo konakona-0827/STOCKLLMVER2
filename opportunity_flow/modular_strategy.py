@@ -1,0 +1,137 @@
+"""Connect versioned numeric Skills to the original live review and risk gates."""
+from decimal import Decimal
+from datetime import timedelta
+from pathlib import Path
+
+from research.strategy_skills.engine import StrategyEngine, resolve
+from research.strategy_skills.features import build as build_features, history, observation
+
+from .common import ROOT, digest, read, stamp
+from hashlib import sha256
+from .data import validate_quote
+
+CONFIG = ROOT / 'config/modular_strategy_live.json'
+ENTRY_FAMILIES = {'S02': 'TREND_SKILL_S02_MA20_PULLBACK', 'S04': 'BREAKOUT_SKILL_S04_VOLUME_PULLBACK',
+                  'S05': 'TREND_SKILL_S05_MA_CROSS'}
+
+
+class LiveStrategy:
+    def __init__(self, path=CONFIG):
+        self.path = Path(path)
+        config = read(self.path)
+        self.config_sha256 = digest(config)
+        if set(config) != {'mode','version','watchlist','watchlist_provenance','daily_history_sessions','skills','profiles'} or config['mode'] != 'LIVE':
+            raise ValueError('INVALID_MODULAR_LIVE_CONFIG')
+        days = config['daily_history_sessions']
+        if type(days) is not int or not 69 <= days <= 120 or len(config['watchlist']) > 20:
+            raise ValueError('INVALID_MODULAR_LIVE_HISTORY_OR_WATCHLIST')
+        self.days = days
+        # Reuse the numeric registry and validators. It has no execution methods.
+        self.engine = StrategyEngine({k: v for k, v in config.items() if k not in ('mode','daily_history_sessions')}
+                                     | dict(mode='PAPER_ONLY',max_observation_age_seconds=60))
+        self.watchlist = tuple(self.engine.registry['watchlist'])
+        self.adapter_sha256 = sha256(Path(__file__).read_bytes().replace(b'\r\n',b'\n')).hexdigest()
+        self.version = digest([self.config_sha256,self.engine.version,self.adapter_sha256])
+        self.enabled = {s: self.engine.profile(s) for s in self.watchlist}
+        if any(profile['S03']['enabled'] for profile in self.enabled.values()):
+            raise ValueError('S03_REQUIRES_VERIFIED_LIVE_ALL_MARKET_VOLUME_AND_SHARE_CAPITAL_ADAPTER')
+
+    def verify(self):
+        from research.strategy_skills.engine import source_archive
+        if (digest(read(self.path)) != self.config_sha256 or source_archive() != self.engine.sources
+                or sha256(Path(__file__).read_bytes().replace(b'\r\n',b'\n')).hexdigest() != self.adapter_sha256):
+            raise ValueError('MODULAR_STRATEGY_CHANGED_RESTART_REQUIRED')
+
+    @property
+    def status(self):
+        return dict(version=self.version, watchlist=list(self.watchlist), daily_history_sessions=self.days,
+                    active_skills={s:[k for k,v in p.items() if v['enabled']] for s,p in self.enabled.items()},
+                    unavailable_skills={'S03':'FULL_MARKET_VOLUME_AND_EFFECTIVE_SHARE_CAPITAL_UNVERIFIED'})
+
+    def features(self, symbol, dataset, quote, at):
+        self.verify()
+        at = stamp(at)
+        day = at.date().isoformat()
+        required_through = (at.date()-timedelta(days=1)).isoformat()
+        manifest = dataset['manifest']
+        if manifest.get('calendar_verified_through',manifest.get('end','')) < required_through:
+            raise ValueError('MODULAR_CALENDAR_NOT_CURRENT')
+        sessions = [d for d in dataset['sessions'] if d < day][-self.days:]
+        original = dataset['grouped'].get(symbol, [])
+        bars = [dict(b, volume_unit='shares', available_at=b['retrieved_at'], received_at=b['retrieved_at'])
+                for b in original if b['date'] in sessions]
+        return build_features(history(bars,symbol,at,sessions),self.market_observation(symbol,quote,at))
+
+    @staticmethod
+    def market_observation(symbol, quote, at, for_sell=False):
+        q = quote or {}
+        exchange = q.get('exchange')
+        if q.get('source') != 'CAPITAL_SKCOM' or q.get('source_market_number') not in (5,6) or q.get('source_market_number') != {'TWSE':5,'TPEX':6}.get(exchange):
+            raise ValueError('MODULAR_VERIFIED_CAPITAL_ODDLOT_REQUIRED')
+        checked = q if not for_sell or q.get('ask') is not None else {**q,'ask':q.get('bid')}
+        _, problem = validate_quote(checked,symbol,exchange,at,60)
+        if problem:
+            raise ValueError(problem)
+        received = q.get('received_at') or q.get('fetched_at')
+        return observation(dict(symbol=symbol,last_price=q['last_price'],reference_price=q.get('previous_close'),
+            limit_up=q.get('limit_up'),session_high=q.get('high'),observed_at=q['quote_timestamp'],
+            available_at=received,received_at=received,source_sha256=digest([symbol,q['quote_timestamp'],received,
+                q['last_price'],q.get('high'),q.get('previous_close'),q.get('limit_up')]),evidence_id=q['evidence_id']),
+            symbol,stamp(at),60)
+
+    def entry(self, symbol, dataset, quote, at, quantity):
+        result = dict(version=self.version, action='BLOCK_ENTRY')
+        if symbol not in self.enabled:
+            return dict(result,reason='OUTSIDE_MODULAR_WATCHLIST')
+        if quantity:
+            return dict(result,reason='MODULAR_NEW_ENTRIES_ONLY')
+        try:
+            features = self.features(symbol,dataset,quote,at)
+            if features['observation'].get('session_high') is None:
+                raise ValueError('MODULAR_SESSION_HIGH_REQUIRED')
+        except (ValueError,KeyError,TypeError,ArithmeticError) as exc:
+            return dict(result,reason=str(exc))
+        held = dict(quantity=0,sellable_quantity=0)
+        signals = []
+        for key, config in self.enabled[symbol].items():
+            if not config['enabled'] or key == 'S01':
+                continue
+            signal = self.engine.modules[key].evaluate(features,held,config['parameters'])
+            signals.append(dict(signal,skill=key,version=config['version'],priority=config['priority'],
+                                position_ratio=config['position_ratio']))
+        intent = resolve(signals,held)
+        return dict(result,**{k:v for k,v in intent.items() if k!='execution_status'},
+                    reason='MODULAR_'+intent['action'], signals=signals,
+                    latest_completed_bar=features['bars'][-1]['date'] if features['bars'] else None)
+
+    def exit(self, candidate, at):
+        symbol = candidate['symbol']
+        config = self.enabled.get(symbol,{}).get('S01')
+        if not config or not config['enabled'] or candidate.get('pending_execution'):
+            return None
+        held = int(candidate['paper_position']['qty'])
+        qty = min(999,held,int(candidate.get('max_sell_qty',0)))
+        if qty <= 0:
+            return None
+        self.verify()
+        try:
+            obs = self.market_observation(symbol,candidate,at,for_sell=True)
+        except (ValueError,KeyError,TypeError,ArithmeticError):
+            return None
+        result = self.engine.modules['S01'].evaluate(dict(observation=obs),dict(quantity=held),config['parameters'])
+        if result['action'] != 'SELL':
+            return None
+        return dict(skill='S01',version=self.version,quantity=qty,**result['facts'])
+
+
+def entry_budget(p, evidence):
+    return float(Decimal(str(p['capital_twd'])) * Decimal(str(p['allocation_fraction'])) *
+                 Decimal(evidence['position_ratio']))
+
+
+def require_matching_entry(frozen, current):
+    if frozen is None and current is None:  # Legacy entry in a checkout without the pilot.
+        return
+    keys = ('version','action','selected_skill','position_ratio','latest_completed_bar')
+    if not frozen or not current or current.get('action') != 'BUY' or any(frozen.get(k)!=current.get(k) for k in keys):
+        raise ValueError('MODULAR_ENTRY_CHANGED_OR_BLOCKED')

@@ -28,6 +28,7 @@ WATCH 表示尚未確認或需要新資料；REJECT 必須有針對目前假說�
 即時行情、公司事件與公司行動未知，分開放入 execution_missing，不要把它們誤認成歷史價格形態不存在。
 沒有合格數值路徑時只能 WATCH 或 REJECT，不能覆寫經濟條件。
 E_INTRADAY 提供當前盤中價格、日內高低價與已觸及的均線／前高；E_FEATURES.close 是上一個已完成日線收盤。必須分別解讀，盤中 level_states 已為 ABOVE 時，不得把舊收盤低於該價位描述為當前仍未收復。
+execution_context.modular_strategy 若存在，包含已由程式計算的入場型態、個股配置比例及有效日線。它是已觸發的研究條件，仍須按原路徑、費後與風險規則獨立判斷，不得改寫策略訊號或配置。
 E_DAILY_HISTORY 是本次可用的完整連續完成日線，columns/rows 逐列對應；recent_bars 僅為近八根摘要，不能因此聲稱系統沒有提供較長日線。
 E_DATA_LIMITS.information_availability 列出每種資料的來源與傳遞狀態。SYSTEM 開頭是系統未取得／未串接／轉換遺失，PROVIDER 或 SOURCE 是券商／來源未提供有效回覆，兩者都不能推論市場不存在該資訊。原始欄位為零也不能據此宣稱全市場沒有掛單。sdk_value 是未縮放整數，須依 sdk_price_decimals 解讀，不可當作已換算報價。
 E_INTRADAY.history.observations 是實際抽樣快照，不是分鐘K。minute_bars 是已收到的非試撮成交明細彙整，形成中分鐘已排除；缺分鐘不補值，未認證涵蓋全部成交，不可聲稱完整連續站穩。已有分鐘彙整時先檢查其列數、時段及覆蓋限制，不得概括說完全沒有分鐘資料。

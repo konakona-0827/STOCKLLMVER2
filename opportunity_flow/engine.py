@@ -149,6 +149,11 @@ def build(symbol, dataset, at, p, raw_quote=None, event=None, account=None):
     day = at.date().isoformat()
     sessions = [d for d in dataset["sessions"] if d < day]
     base = dict(symbol=symbol, evaluated_at=at.isoformat(), state="DATA_BLOCKED", reasons=[], packet=None)
+    modular=(account or {}).get('modular_strategy')
+    if modular is not None:
+        base['modular_strategy']=modular
+        if modular['action']!='BUY':
+            return dict(base,state='MODULAR_STRATEGY_WAIT',reasons=[modular['reason']])
     if not sessions:
         base["reasons"] = ["COMPLETED_CALENDAR_MISSING"]
         return base
@@ -192,6 +197,9 @@ def build(symbol, dataset, at, p, raw_quote=None, event=None, account=None):
     if q is None and raw_quote:
         quote_error=raw_quote.get('broker_quote_problem') or quote_error
     families = setups(bars, f)
+    if modular is not None:
+        from .modular_strategy import ENTRY_FAMILIES
+        families.append(ENTRY_FAMILIES[modular['selected_skill']])
     observed_price=q["ask"] if q else price_reference["price"] if price_reference else None
     thresholds=dict(ma5=f["ma5"],ma20=f["ma20"],previous_high=bars[-1]["high"],previous_low=bars[-1]["low"],
                     high20=max(b["high"] for b in bars[-20:]))
@@ -205,7 +213,12 @@ def build(symbol, dataset, at, p, raw_quote=None, event=None, account=None):
     if not families:
         base.update(state="NO_SETUP", reasons=["NO_CURRENT_SETUP"])
         return base
-    scenarios = routes(bars, f, q, p,price_reference,account)
+    routing_account=account
+    if modular is not None:
+        from .modular_strategy import entry_budget
+        cap=entry_budget(p,modular)
+        routing_account=dict(account,available_cash_twd=min(float(account['available_cash_twd']),cap))
+    scenarios = routes(bars, f, q, p,price_reference,routing_account)
     # Data availability and trade economics are explicit, separate dimensions.
     eligible = [r for r in scenarios if r["eligible"]]
     base.update(state="REVIEW_PENDING" if eligible else "ECONOMIC_BLOCKED",
@@ -252,7 +265,11 @@ def build(symbol, dataset, at, p, raw_quote=None, event=None, account=None):
     limits = evidence[3]
     stable_limits = {**limits, "facts": {k:v for k,v in limits['facts'].items() if k!='information_availability'}}
     stable_limits['facts']['event_check']=event_facts(limits['facts']['event_check'])
-    material = dict(structure=digest({**core,"evidence":[*evidence[:2],stable_limits]}),
+    stable_context=core['execution_context']
+    if modular is not None:
+        stable_context=dict(stable_context,modular_strategy={k:modular[k] for k in
+            ('version','action','selected_skill','position_ratio','latest_completed_bar')})
+    material = dict(structure=digest({**core,"execution_context":stable_context,"evidence":[*evidence[:2],stable_limits]}),
         price_band=math.floor(math.log((q["ask"] if q else price_reference["price"])/f["close"])/math.log(1+p["material_price_change_fraction"])) if q or price_reference else "NO_QUOTE",
         eligible_routes=[r["kind"] for r in eligible], quote_problem=quote_error,
         executable_plan_capacity=[(r['kind'],r['stop']['price'],r['target']['price'],r['economics']['quantity']) for r in eligible],

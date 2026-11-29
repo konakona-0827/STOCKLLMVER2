@@ -1,5 +1,7 @@
 # TW Opportunity Flow — 全新台股研究系統
 
+模組化策略分支的實盤入口、固定觀察名單與首日資料限制見 [實盤試行手冊](docs/MODULAR_STRATEGY_LIVE.md)。請依啟動時的實機狀態判讀對帳與待機是否成功。
+
 2026-11-29 新增 [模組化策略 Skills 決策實驗](research/strategy_skills/README.md)：從 production Skill 版建立 `codex/modular-strategy-skills`，合入最新 FLOW 修正。可在固定觀察名單上評估 S01～S05 與假突破濾網、設定個股參數並保存版本化影子決策；目前使用獨立 Paper 研究入口，未接管正式下單。
 
 分支：`codex/new-system-tw-opportunity-flow`。2026-11-12 建立。
