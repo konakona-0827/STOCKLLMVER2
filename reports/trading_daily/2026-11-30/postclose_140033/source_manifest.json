@@ -1,0 +1,35 @@
+{
+  "cutoff": "2026-11-30T14:00:33.097354+08:00",
+  "branch": "codex/modular-strategy-skills",
+  "head_at_capture": "f744bd68d2bcae77cb5e62f08b4501605a026895",
+  "source_fingerprint": "7f3659f453dbd5f4e61426e1f3016df8cfbdf96513c634f60b7ac889f2218a2b",
+  "artifact_sha256": {
+    "candidate_coverage.json": "0abfed78b6ee1eed3405532b2310b342932b2ff4a214be2d244eb59fd2c42fe5",
+    "cycles_and_feed.json": "e74cea2af7b0a134fb4029b75aff89298a6cd8963653ffdc0379640b2b23cdf8",
+    "decision_contract.json": "3341f7e12f38526d4a89e972a0a6a87af30223be5b2a38e4cbbc6e94a0293e22",
+    "execution_and_health.json": "f8a7346d762ba10afed1cf721bbaa866306cd0c8a117865b56330fb62b3aef98",
+    "execution_paths.json": "49200294a6d286c15e58f6665e856e07e5ec6abd071e37d71cce5dab81479914",
+    "market_context.json": "e6c3782ebb5faaf63fe1cbc820b4dcd986d2d9fa7e06427dd4583b417a61723a",
+    "memory_recovery.json": "d5e9fe0bbfc2f6d952f8a1d1b8c367fa8a316b5c8d3d68fa85e0af2165a5eaf8",
+    "quote_quality.json": "6f82311a4527658ae21734e7d13bdaf0e5bfff665a29c6296b5ee469a12f2dfd",
+    "README.md": "936d596245f0a3e25f08b16236a9ca62a91c3d774b0a3b2ae6783e66e51b9086",
+    "research_decisions.json": "79d90ea2877e6853266f4b21f47f3f0edea50039f8f9792ab106d465bfa8fd2c",
+    "runtime_verification.json": "dfea483f647196f86730257bf6459c6fbc158539846a932f937af069d0bbc3ae",
+    "summary.json": "0a289ff8e8c6b0268a0afec7897c8680048c6ad7f76ce7829778325922b9c6fa",
+    "validation.json": "972331ad439fadcf51c45c9cb33c56774b7704e733a96a676386947d3b79468f"
+  },
+  "manifest_self_hash_excluded": true,
+  "source_contracts": [
+    "opportunity_flow/review.py",
+    "opportunity_flow/skill_profile.py",
+    "config/modular_strategy_live.json"
+  ],
+  "read_sources": [
+    "flow.sqlite3: calls/reviews/cycles/feed_events/handoffs/execution_paths",
+    "live_execution.sqlite3: execution_attempts/execution_events/broker_refresh_snapshots",
+    "runtime-audit.json and supervisor_status.json",
+    "existing broker quote and bounded intraday evidence JSON",
+    "Windows scheduled task and process metadata"
+  ],
+  "notes": "Each source retains its own timestamp; artifact hashes are not atomic live-source hashes. Databases and account secrets are not copied."
+}

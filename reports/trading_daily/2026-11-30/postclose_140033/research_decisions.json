@@ -1,0 +1,4884 @@
+{
+  "calls": [
+    {
+      "at": "2026-11-30T11:51:51.155613+08:00",
+      "role": "researcher",
+      "status": "VALID",
+      "symbols": [
+        "3680"
+      ],
+      "model": "gpt-6-sol",
+      "elapsed_seconds": 42.859,
+      "prompt_version": "flow-review-v4-actionable-plan",
+      "prompt_sha256": "93152df9fa452b1af0afd3d9560136fe7516b284db79b6ccb790fcf3ce1852f4",
+      "answer": {
+        "opinions": [
+          {
+            "counterevidence": "20日報酬為-29.24%，盤中價格仍低於MA20；11/24觸及361.5後，接續日線未延續上行。兩條路徑須於五個交易日內到447.5，分別需上漲19.02%及21.60%、距目標2.46及2.74 ATR；已成熟歷史高點變幅的中位數為4.93%、第75百分位為7.80%。重疊歷史視窗不能當作勝率，也不能據此斷言目標不可能達成。",
+            "evidence_ids": [
+              "E_FEATURES",
+              "E_DAILY_HISTORY",
+              "E_INTRADAY",
+              "E_ECONOMICS",
+              "E_DATA_LIMITS",
+              "E_LEVELS"
+            ],
+            "execution_missing": [
+              "下單前重新核實即時零股報價、可成交數量、帳戶可用資金及當前公司公告。",
+              "SYSTEM_DATA_GAP：歷史公司行動調整未串接；須核實是否有影響原始日線支撐348、目標447.5及風險計算的公司行動。",
+              "SOURCE_DATA_GAP：收到的盤中成交資料未認證涵蓋全部成交；現有60筆完成分鐘僅能支持局部盤中形態判讀。"
+            ],
+            "packet_id": "409c55f6d6269bc894272507da2e51585cff355285ad2cc02e361da46fc7ad3b",
+            "selected_route_id": null,
+            "symbol": "3680",
+            "thesis": "S05均線交叉研究訊號已觸發，盤中已站上前日高358.5；收到的10:41至11:50完成分鐘顯示局部回升，兩條既有路徑的費後數值均合格。但目前反彈仍在MA20之下，五日目標所需漲幅相對歷史變幅偏大，尚不足以同意掛出既有限價計畫。",
+            "verdict": "WATCH",
+            "wait_conditions": [
+              "2026-11-30下一批已收到的完成分鐘若顯示價格持續守住既有368及前日高358.5，並進一步收復MA20的384.175，可連同目標447.5的五日期限重新審查兩條路徑；這些條件達成不代表自動批准。",
+              "若盤中跌破既有失效價348，重審原假說及路徑風險；若歷史公司行動核實改變相關原始價位的可比性，也須重審。"
+            ]
+          }
+        ],
+        "role": "researcher"
+      }
+    },
+    {
+      "at": "2026-11-30T11:51:51.155613+08:00",
+      "role": "challenger",
+      "status": "VALID",
+      "symbols": [
+        "3680"
+      ],
+      "model": "gpt-6-sol",
+      "elapsed_seconds": 33.501,
+      "prompt_version": "flow-review-v4-actionable-plan",
+      "prompt_sha256": "98b564d787cc40758f03e8b2424d5c8e2af2041a42b88c67e148624eb1895d92",
+      "answer": {
+        "opinions": [
+          {
+            "counterevidence": "近60根完成日線顯示20日跌幅29.24%，前一收盤仍低於20日均線384.175；盤中雖已收復前高358.5，現價375.5仍在20日均線下方。376路徑至447.5須上漲19.02%、跨越2.46 ATR；368路徑須上漲21.60%、跨越2.74 ATR。已成熟的五日歷史高點變幅中位數為4.93%、第75百分位為7.80%，且視窗重疊，不能當成勝率。384.175及其上的舊價格區域構成近端壓力，期限內抵達目標的證據不足。",
+            "evidence_ids": [
+              "E_FEATURES",
+              "E_DAILY_HISTORY",
+              "E_INTRADAY",
+              "E_LEVELS",
+              "E_ECONOMICS",
+              "E_DATA_LIMITS"
+            ],
+            "execution_missing": [
+              "送單前重新核實即時零股報價與價差。",
+              "送單前重新核實公司公告及可能影響支撐、目標或風險的公司行動；目前官方現況查詢無公告，但非完整新聞歷史。",
+              "SYSTEM_DATA_GAP: historical_corporate_action_adjustment；原始未調整日線的公司行動影響尚未認證。"
+            ],
+            "packet_id": "409c55f6d6269bc894272507da2e51585cff355285ad2cc02e361da46fc7ad3b",
+            "selected_route_id": null,
+            "symbol": "3680",
+            "thesis": "S05日線訊號已觸發，盤中也已收復前日高點；兩條合格路徑的費後數值均達標。但目前反彈尚未收復20日均線，五日目標相對已成熟歷史變幅偏遠，暫不足以同意既有當日限價計畫。這是確認不足，並非假說已有明確反證。",
+            "verdict": "WATCH",
+            "wait_conditions": [
+              "檢查後續已收到的完成分鐘是否出現價格收復並維持在20日均線384.175之上，同時未跌破前日高點358.5；以收到的分鐘判斷局部形態，不將缺漏分鐘視為連續站穩。",
+              "若重新測試368路徑，觀察價格回到既有入場價368附近後，後續已收到的完成分鐘是否仍守住358.5並重新回升；跌破既有失效價348則重審該路徑。"
+            ]
+          }
+        ],
+        "role": "challenger"
+      }
+    },
+    {
+      "at": "2026-11-30T11:55:38.851450+08:00",
+      "role": "researcher",
+      "status": "VALID",
+      "symbols": [
+        "3680"
+      ],
+      "model": "gpt-6-sol",
+      "elapsed_seconds": 34.479,
+      "prompt_version": "flow-review-v4-actionable-plan",
+      "prompt_sha256": "015825e644d25302e9216c127d8ef44603fe0bbab3dafd22eee23ecee25650f5",
+      "answer": {
+        "opinions": [
+          {
+            "counterevidence": "S05 均線訊號已觸發；盤中已收復前日高點 358.5，並有收到的完成分鐘顯示價格由 368 附近升至 375。惟前次急彈至 361.5 後回落，11/27 收於 348.5，且目前仍低於 MA20，反轉尚未穩固。",
+            "evidence_ids": [
+              "E_FEATURES",
+              "E_DAILY_HISTORY",
+              "E_INTRADAY",
+              "E_ECONOMICS",
+              "E_DATA_LIMITS"
+            ],
+            "execution_missing": [
+              "即時行情：11:55:17 後的零股報價及當日低點，委託前須重核。",
+              "SYSTEM_DATA_GAP：historical_corporate_action_adjustment 未串接；若期間有公司行動，原始日線的支撐與目標需重核。",
+              "SOURCE_DATA_GAP：complete_news_history 未提供；目前官方公告查無事件，但事件覆蓋不完整。"
+            ],
+            "packet_id": "167ec05ca50f518c84f44a49b0800dc9e1928e896f9611f61e0fbe5903f07180",
+            "selected_route_id": null,
+            "symbol": "3680",
+            "thesis": "WATCH。兩條合格路徑費後均達數值條件，但五個交易日內到 447.5，分別需上漲 19.33%（375 入場）及 21.60%（368 入場），距目標約 2.50／2.74 ATR；已成熟歷史高點變幅中位數 4.93%、第 75 百分位 7.80%。這些重疊視窗不是勝率或預測。盤中收復前高與 S05 訊號支持續查，但現有反彈證據尚不足以同意任一路徑的當日限價計畫。",
+            "verdict": "WATCH",
+            "wait_conditions": [
+              "取得 11:55 後的完成分鐘，核對價格能否在既有 375 入場價附近維持、回測既有 368 價位後能否收復；收到的分鐘若再跌破 368，需重審反彈假說。",
+              "更新當日低點及報價；若價格跌破既有失效價 348，推翻這兩條路徑。",
+              "若查得影響原始日線價位的公司行動，重核 348 失效價與 447.5 目標。"
+            ]
+          }
+        ],
+        "role": "researcher"
+      }
+    },
+    {
+      "at": "2026-11-30T11:55:38.851450+08:00",
+      "role": "challenger",
+      "status": "VALID",
+      "symbols": [
+        "3680"
+      ],
+      "model": "gpt-6-sol",
+      "elapsed_seconds": 26.388,
+      "prompt_version": "flow-review-v4-actionable-plan",
+      "prompt_sha256": "280b50155746a5a204912362ce4074a611a41df012df042e4570c48f9cac7118",
+      "answer": {
+        "opinions": [
+          {
+            "counterevidence": "近20日跌29.24%，盤中375元仍低於20日均線384.175元，且11:35觸及377元後曾回落至373元；447.5元目標距375元約2.50 ATR、須漲19.33%，距368元約2.74 ATR、須漲21.60%。兩者均遠高於已成熟五日歷史高點變幅的中位數4.93%及第75百分位7.80%；重疊視窗不能視為勝率。這削弱五日內達標的依據，但尚未明確推翻反彈假說。",
+            "evidence_ids": [
+              "E_FEATURES",
+              "E_LEVELS",
+              "E_ECONOMICS",
+              "E_DAILY_HISTORY",
+              "E_INTRADAY",
+              "E_DATA_LIMITS"
+            ],
+            "execution_missing": [
+              "送單前須重新核實即時零股報價、帳戶現金與未結委託；現有快照截至11:55:17。",
+              "SYSTEM_DATA_GAP：historical_corporate_action_adjustment 未串接，原始未調整日線的支撐與目標仍待核對。",
+              "官方當前揭露未列阻礙事件，但 complete_news_history 不完整，且 historical_corporate_actions_verified=false；須查明是否有影響既有支撐、目標或風險的公司行動。"
+            ],
+            "packet_id": "167ec05ca50f518c84f44a49b0800dc9e1928e896f9611f61e0fbe5903f07180",
+            "selected_route_id": null,
+            "symbol": "3680",
+            "thesis": "S05均線交叉條件已觸發；盤中已收復前日高358.5元及5日均線345.2元，60筆已收到的完成分鐘彙整亦顯示局部上行。不過當日368元回測後的反彈仍受384.175元均線壓制，現有證據不足以支持任一既有路徑在五日內抵達447.5元；暫不認可375元一股或368元兩股的限價計畫。",
+            "verdict": "WATCH",
+            "wait_conditions": [
+              "後續已收到的完成分鐘若顯示價格收復並維持在既有384.175元20日均線之上，且仍未跌破既有348元失效價，重審375元路徑及五日目標空間。",
+              "若回測既有368元入場價，檢查其後已收到的完成分鐘能否守住368元並再度上行；跌破348元則依既有失效條件重審。",
+              "取得可能影響原始日線價位的公司行動核對結果後，重審支撐與447.5元目標的可比性。"
+            ]
+          }
+        ],
+        "role": "challenger"
+      }
+    },
+    {
+      "at": "2026-11-30T11:57:34.896684+08:00",
+      "role": "researcher",
+      "status": "VALID",
+      "symbols": [
+        "3680"
+      ],
+      "model": "gpt-6-sol",
+      "elapsed_seconds": 29.783,
+      "prompt_version": "flow-review-v4-actionable-plan",
+      "prompt_sha256": "dfc2e9b85fb419e0c418b68d28474f2167440c9157fb836bac37981da20c77df",
+      "answer": {
+        "opinions": [
+          {
+            "counterevidence": "雖然盤中已收復前高358.5，且10:50至11:56收到60列完成分鐘資料，股價仍低於MA20 384.175；近20日跌幅29.24%。兩條路徑均以五個交易日內重到447.5為目標，所需漲幅分別為19.33%與21.60%，距離分別為2.50與2.74 ATR，明顯高於55個已成熟重疊視窗的高點變幅中位數4.93%及第75百分位7.80%。這些視窗不是勝率，也不足以直接否定反彈假說。",
+            "evidence_ids": [
+              "E_FEATURES",
+              "E_LEVELS",
+              "E_ECONOMICS",
+              "E_DAILY_HISTORY",
+              "E_INTRADAY",
+              "E_DATA_LIMITS"
+            ],
+            "execution_missing": [
+              "即時零股報價與帳戶可用資金、持倉及未結委託須於執行前重新核實。",
+              "SOURCE_DATA_GAP：官方現況揭露未涵蓋完整新聞歷史；需核實是否有影響支撐、目標或五日風險的公司事件。",
+              "SYSTEM_DATA_GAP：historical_corporate_action_adjustment 未串接，原始未調整日線尚未認證；需核實相關公司行動是否改變既有價位的可比性。"
+            ],
+            "packet_id": "df179578d52ad60507bc4af58dec99f9aecaf8c77e97934dbee9006ade38ebe0",
+            "selected_route_id": null,
+            "symbol": "3680",
+            "thesis": "S05均線交叉買進條件已觸發，配置比例為20%；盤中收復前高支持短線反彈研究。兩條既有路徑費後數值均合格，但目前價格進展尚不足以支持五日內抵達447.5的假說，因此暫不認同掛出375限價計畫。",
+            "verdict": "WATCH",
+            "wait_conditions": [
+              "375路徑：後續收到的完成分鐘資料若顯示價格由375附近推進並收復MA20 384.175，且期間未跌破348，重審五日目標的可達性；若跌破348，該路徑失效。",
+              "368路徑：若盤中回測至368或以下，後續收到的完成分鐘資料顯示重新站回368並向375推進，且未跌破348，重審該既有路徑；若跌破348，該路徑失效。"
+            ]
+          }
+        ],
+        "role": "researcher"
+      }
+    },
+    {
+      "at": "2026-11-30T11:57:34.896684+08:00",
+      "role": "challenger",
+      "status": "VALID",
+      "symbols": [
+        "3680"
+      ],
+      "model": "gpt-6-sol",
+      "elapsed_seconds": 25.922,
+      "prompt_version": "flow-review-v4-actionable-plan",
+      "prompt_sha256": "3cc7f2c3609709261919fb7d3e7f936b6984f69a50d11531c037ecf07a184c7c",
+      "answer": {
+        "opinions": [
+          {
+            "counterevidence": "S05 均線交叉訊號已觸發；盤中價格已站上前日高點，已收到的完成分鐘顯示一段上行，兩條路徑均通過既定費後與風險數值檢查。這支持續查，尚無明確證據推翻反彈假說。",
+            "evidence_ids": [
+              "E_FEATURES",
+              "E_LEVELS",
+              "E_ECONOMICS",
+              "E_DATA_LIMITS",
+              "E_DAILY_HISTORY",
+              "E_INTRADAY"
+            ],
+            "execution_missing": [
+              "送單前須更新即時零股報價及帳戶可用資金、未結委託狀態。",
+              "SYSTEM_DATA_GAP：historical_corporate_action_adjustment 未串接；原始未調整日線可能影響支撐與目標的可比性。",
+              "官方現況揭露未涵蓋完整新聞歷史；須查核是否有影響本計畫支撐、目標或風險的公司事件。"
+            ],
+            "packet_id": "df179578d52ad60507bc4af58dec99f9aecaf8c77e97934dbee9006ade38ebe0",
+            "selected_route_id": null,
+            "symbol": "3680",
+            "thesis": "反彈已有盤中證據，但尚不足以同意當日限價計畫。375 路徑須在五個交易日內上行 2.4969 ATR、19.33%；368 路徑須上行 2.738 ATR、21.60%。已成熟歷史五日高點變幅的中位數為 4.93%、第 75 百分位為 7.80%；重疊視窗僅供幅度比較，並非勝率。盤中雖收復前日高點，仍低於 384.175 的 MA20；375 附近曾升至 377 後回落，368 的回測也尚未出現。已收到 10:50–11:56 的 60 列完成分鐘可評估局部上行，但不能證明全時段連續站穩。",
+            "verdict": "WATCH",
+            "wait_conditions": [
+              "後續收到的完成分鐘顯示 375 附近能維持，並重新接近或收復既有 MA20 384.175，且盤中低點未跌破既定失效價 348 時，重審 375 路徑。",
+              "若價格回到既有 368 限價，觀察其後收到的完成分鐘是否守住 368；跌破既定失效價 348 則該路徑失效。重審時仍須檢查五日內至 447.5 的幅度是否有更充分的價格證據。"
+            ]
+          }
+        ],
+        "role": "challenger"
+      }
+    },
+    {
+      "at": "2026-11-30T11:59:29.836475+08:00",
+      "role": "researcher",
+      "status": "VALID",
+      "symbols": [
+        "3680"
+      ],
+      "model": "gpt-6-sol",
+      "elapsed_seconds": 30.861,
+      "prompt_version": "flow-review-v4-actionable-plan",
+      "prompt_sha256": "aea0ea1cd406af0cc5401031303a80f37d2cfd8665cdf4d009629a031c4f3f40",
+      "answer": {
+        "opinions": [
+          {
+            "counterevidence": "20日報酬為-29.24%，盤中仍低於MA20；447.5目標須自368上漲21.60%、約2.74 ATR，明顯高於已成熟五日歷史高點變幅的中位數4.93%及第75百分位7.80%。這些重疊視窗只描述歷史，不能視為勝率或期限內達標預測。",
+            "evidence_ids": [
+              "E_DAILY_HISTORY",
+              "E_FEATURES",
+              "E_LEVELS",
+              "E_ECONOMICS",
+              "E_INTRADAY",
+              "E_DATA_LIMITS"
+            ],
+            "execution_missing": [
+              "即時核對零股報價與帳戶可用資金、未結委託及股數。",
+              "SOURCE_DATA_GAP：官方現況揭露不含完整新聞歷史；核對是否有影響支撐、目標或風險的公司事件。",
+              "SYSTEM_DATA_GAP：historical_corporate_action_adjustment未串接，原始未調整日線的價位基礎尚未認證。"
+            ],
+            "packet_id": "2eda25ec2d6d4b743efee01e26e5903c10ed61531365241be66d208aa0ba14d7",
+            "selected_route_id": "5c9010265e97458e",
+            "symbol": "3680",
+            "thesis": "S05日線買進條件已觸發；盤中價格收復前日高點358.5，已收到的完成分鐘顯示368附近成交後走高，至11:58仍在375附近，支持繼續研究反彈假說。認可既有當日368限價、2股、348失效、447.5目標及五個交易日研究期限；現價375未回到限價不妨礙先評估掛單。目標距離偏遠，須持續留意反證。",
+            "verdict": "RESEARCH",
+            "wait_conditions": [
+              "若當日再觸及368，核對新收到的完成分鐘與即時報價；若跌破348，重審並視為本路徑失效。",
+              "若報價、可買股數或公司行動資訊改變既有計畫的價位基礎與風險，重新取價及審核。"
+            ]
+          }
+        ],
+        "role": "researcher"
+      }
+    },
+    {
+      "at": "2026-11-30T11:59:29.836475+08:00",
+      "role": "challenger",
+      "status": "VALID",
+      "symbols": [
+        "3680"
+      ],
+      "model": "gpt-6-sol",
+      "elapsed_seconds": 32.254,
+      "prompt_version": "flow-review-v4-actionable-plan",
+      "prompt_sha256": "330cfcc468d3d587f1d60d532ed1a78f71f233186fbb4486cd1526594b19dc6b",
+      "answer": {
+        "opinions": [
+          {
+            "counterevidence": "近20日報酬為-29.24%，盤中375仍低於MA20的384.175，且MA20是目標前的近端壓力。兩條路徑須在五個交易日內分別上漲19.17%及21.60%、走約2.48及2.74個ATR；已成熟歷史五日高點變幅中位數4.93%、第75百分位7.80%。這些重疊視窗不是勝率，也不能證明目標不可能達到。",
+            "evidence_ids": [
+              "E_FEATURES",
+              "E_LEVELS",
+              "E_ECONOMICS",
+              "E_DAILY_HISTORY",
+              "E_INTRADAY",
+              "E_DATA_LIMITS"
+            ],
+            "execution_missing": [
+              "即時行情：執行前須更新375.5賣價、375成交價及當日高低點，並依原系統重算。",
+              "帳戶狀態：執行前須核實可用資金、配置與未結委託。",
+              "公司事件：執行前更新官方公告與近期公司行動；目前來源並非完整新聞歷史。",
+              "SYSTEM_DATA_GAP：historical_corporate_action_adjustment 未串接，原始未調整日線的歷史價位尚未核實公司行動影響。"
+            ],
+            "packet_id": "2eda25ec2d6d4b743efee01e26e5903c10ed61531365241be66d208aa0ba14d7",
+            "selected_route_id": null,
+            "symbol": "3680",
+            "thesis": "S05日線均線交叉已觸發，盤中已收復前日高358.5；兩條既有路徑均合格且費後經濟條件達標。但375.5限價路徑面臨近端MA20壓力，368回測路徑尚需觀察再次回測後的承接；五日目標所需漲幅也明顯高於給定歷史描述。目前宜續查，尚不足以同意掛出任一路徑的完整限價計畫。",
+            "verdict": "WATCH",
+            "wait_conditions": [
+              "375.5路徑：觀察已收到的完成分鐘能否收復384.175，後續可得分鐘仍守住該價位，且日內低點未跌破348；再重審既有375.5入場、1股、348失效、447.5目標。",
+              "368路徑：若價格再次回測368，觀察已收到的完成分鐘是否收回並守住368，且日內低點未跌破348；再重審既有368入場、2股、348失效、447.5目標。",
+              "若日內價格跌破348、出現影響歷史價位的公司行動，或更新後的報價與股數改變，立即按原規則重審。"
+            ]
+          }
+        ],
+        "role": "challenger"
+      }
+    },
+    {
+      "at": "2026-11-30T12:01:17.479468+08:00",
+      "role": "researcher",
+      "status": "VALID",
+      "symbols": [
+        "3680"
+      ],
+      "model": "gpt-6-sol",
+      "elapsed_seconds": 26.842,
+      "prompt_version": "flow-review-v4-actionable-plan",
+      "prompt_sha256": "6fbc9ded2d580d9d9f81ec7c0a636d28d0cf17a61fb5c48d70bf4af348ba6972",
+      "answer": {
+        "opinions": [
+          {
+            "counterevidence": "近20日報酬為負29.24%，盤中仍低於20日均線384.175。兩條路徑須在5個交易日內上漲約19.17%或21.60%、跨越2.48或2.74個ATR；已成熟歷史高點變幅的中位數為4.93%、第75百分位為7.80%。盤中觸及377後回落，尚不足以確認反轉可延續至447.5；重疊歷史視窗不能視為勝率。",
+            "evidence_ids": [
+              "E_FEATURES",
+              "E_DAILY_HISTORY",
+              "E_INTRADAY",
+              "E_ECONOMICS",
+              "E_DATA_LIMITS"
+            ],
+            "execution_missing": [
+              "送單前須重新核實即時零股報價與帳戶可用資金、委託狀態。",
+              "SYSTEM_DATA_GAP：historical_corporate_action_adjustment 未串接，原始未調整歷史價位的可比性未認證；須核對是否有影響348失效價或447.5目標價的公司行動。",
+              "SOURCE_DATA_GAP：current_disclosures 不涵蓋完整新聞歷史；須核對是否有影響本計畫的未納入公司事件。"
+            ],
+            "packet_id": "b6b4ec938c29fcb62fa4620a690e680e4dde56e153ab28e29c0ae0edf4c18ccf",
+            "selected_route_id": null,
+            "symbol": "3680",
+            "thesis": "S05均線交叉買進條件已觸發，盤中價格也已收復前日高點358.5。已收到10:53至12:00的60筆完成分鐘彙整，顯示價格自368附近升至377後回到374.5；資料涵蓋不完整，不能據此認定連續站穩。兩條路徑數值合格，但目前價格延續證據尚不足以支持掛出以447.5為五日目標的既有限價計畫。",
+            "verdict": "WATCH",
+            "wait_conditions": [
+              "當日後續已收到的完成分鐘若重新突破377，並在其後完成分鐘維持於既有入場價375.5以上，重審375.5、1股路徑；若回落至348以下，該路徑失效。",
+              "若價格回到368或以下，觀察其後已收到的完成分鐘能否重新收復368，且當日低點維持在348以上，再重審368、2股路徑；若跌破348，該路徑失效。",
+              "任一路徑重審時，仍須檢查距447.5目標的剩餘幅度及五日有效期，不能僅憑曾觸及目標價位判定可達。"
+            ]
+          }
+        ],
+        "role": "researcher"
+      }
+    },
+    {
+      "at": "2026-11-30T12:01:17.479468+08:00",
+      "role": "challenger",
+      "status": "VALID",
+      "symbols": [
+        "3680"
+      ],
+      "model": "gpt-6-sol",
+      "elapsed_seconds": 28.363,
+      "prompt_version": "flow-review-v4-actionable-plan",
+      "prompt_sha256": "38cc586d4375a9e25a80215bb75ebd29215f5ddc38914b9e50596e753a680adf",
+      "answer": {
+        "opinions": [
+          {
+            "counterevidence": "近20日跌幅29.24%，盤中仍低於MA20的384.175；上探377後，12:00完成分鐘收374.5。兩條路徑須在5個交易日內上漲19.17%或21.60%才能到447.5，均高於55個重疊歷史視窗的高點變幅第75百分位7.80%；這是目標可達性的疑慮，並非勝率或假說已失效的證明。",
+            "evidence_ids": [
+              "E_FEATURES",
+              "E_ECONOMICS",
+              "E_DAILY_HISTORY",
+              "E_INTRADAY",
+              "E_DATA_LIMITS"
+            ],
+            "execution_missing": [
+              "送單前更新即時零股報價與帳戶狀態。",
+              "SYSTEM_DATA_GAP：歷史公司行動調整未串接，原始日線與支撐、目標的可比性尚未核實。",
+              "SOURCE_DATA_GAP：官方現況揭露不涵蓋完整新聞歷史；須核對是否有影響本計畫價位或風險的公司事件。"
+            ],
+            "packet_id": "b6b4ec938c29fcb62fa4620a690e680e4dde56e153ab28e29c0ae0edf4c18ccf",
+            "selected_route_id": null,
+            "symbol": "3680",
+            "thesis": "S05買進條件已觸發，盤中也已收復前高358.5與MA5；但377之後的完成分鐘未延續突破，且447.5在期限內的距離偏大。現有資料尚不足以同意任一既有當日限價計畫。",
+            "verdict": "WATCH",
+            "wait_conditions": [
+              "若12:00後收到的完成分鐘重新站上375.5並突破377，且後續收到的完成分鐘未立即跌回375.5以下，重審375.5路徑；同時檢查384.175近端壓力與五日目標距離。",
+              "若價格回測368，收到的完成分鐘顯示跌至368或以下後再收回368，且當日低點仍高於既有失效價348，重審368路徑；若跌破348，依既有失效條件排除。"
+            ]
+          }
+        ],
+        "role": "challenger"
+      }
+    },
+    {
+      "at": "2026-11-30T12:23:39.758813+08:00",
+      "role": "researcher",
+      "status": "VALID",
+      "symbols": [
+        "3680"
+      ],
+      "model": "gpt-6-sol",
+      "elapsed_seconds": 34.088,
+      "prompt_version": "flow-review-v4-actionable-plan",
+      "prompt_sha256": "d244fcae5765aeffd4321022790da211c74c7ab44e2591b0dd89e66b6ed53e84",
+      "answer": {
+        "opinions": [
+          {
+            "counterevidence": "盤中已收復前高358.5，但仍低於MA20的384.175。兩路徑須在五個交易日內上達447.5：分別需上漲18.86%與21.60%、跨越2.45與2.74個ATR，均遠高於55個成熟歷史視窗的高點變幅第75百分位7.80%；這些重疊視窗不是勝率預測。368路徑雖仍合格，今日低點363.5已穿過368，現有完成分鐘未涵蓋當時的回測。",
+            "evidence_ids": [
+              "E_FEATURES",
+              "E_ECONOMICS",
+              "E_INTRADAY",
+              "E_DAILY_HISTORY",
+              "E_DATA_LIMITS"
+            ],
+            "execution_missing": [
+              "送單前核實即時零股報價、可用資金及未結委託。",
+              "SYSTEM_DATA_GAP：historical_corporate_action_adjustment 未串接，原始未調整日線的支撐與目標仍待核實。",
+              "SOURCE_DATA_GAP：complete_news_history 未由現況公告來源完整提供；核實可能影響支撐、目標或風險的公司事件。"
+            ],
+            "packet_id": "fc86b1a306fccd7ed23ae0f8e52b0857b1586d3bb3837d4ed105cc130c324398",
+            "selected_route_id": null,
+            "symbol": "3680",
+            "thesis": "S05日線均線交叉已觸發，盤中價格及11:11至12:22已收到的60筆完成分鐘支持局部收復前高；但在MA20下方，五日目標所需變幅偏大，現階段不足以同意任一既有限價計畫。分鐘資料僅涵蓋已收到的成交，不能視為全日連續成交證明。",
+            "verdict": "WATCH",
+            "wait_conditions": [
+              "就376.5路徑，重審已收到的後續完成分鐘能否站上既有MA20 384.175、維持在前高358.5之上，並檢查朝447.5推進的價格證據；若跌破既有失效價348，該路徑失效。",
+              "就368路徑，若價格回到368，檢查其後完成分鐘能否重新站回368且不跌破既有失效價348；跌破348則該路徑失效。"
+            ]
+          }
+        ],
+        "role": "researcher"
+      }
+    },
+    {
+      "at": "2026-11-30T12:23:39.758813+08:00",
+      "role": "challenger",
+      "status": "VALID",
+      "symbols": [
+        "3680"
+      ],
+      "model": "gpt-6-sol",
+      "elapsed_seconds": 27.461,
+      "prompt_version": "flow-review-v4-actionable-plan",
+      "prompt_sha256": "69e54b5eaa66739f46c6124fbf0f0c66b29454747daf9e2c1b23822da33f80f9",
+      "answer": {
+        "opinions": [
+          {
+            "counterevidence": "20日報酬為-29.24%，盤中仍低於MA20的384.175；11:34至11:35曾成交376.5至377，但其後已收到的完成分鐘多在其下，12:22收375.5。376.5路徑距447.5目標為2.4453 ATR、需上漲18.86%；368路徑為2.738 ATR、需上漲21.60%，均明顯高於已成熟五日歷史高點變幅的中位數4.93%與第75百分位7.80%。這些重疊視窗不能當作勝率；目前也沒有足以否定反彈假說的明確反證。",
+            "evidence_ids": [
+              "E_FEATURES",
+              "E_LEVELS",
+              "E_ECONOMICS",
+              "E_DAILY_HISTORY",
+              "E_INTRADAY",
+              "E_DATA_LIMITS"
+            ],
+            "execution_missing": [
+              "送單前須重核即時零股報價、帳戶與委託狀態。",
+              "SYSTEM_DATA_GAP：historical_corporate_action_adjustment未串接；若曾有影響原始未調整價格的公司行動，須核對348失效位與447.5目標的可比性。",
+              "SOURCE_DATA_GAP：官方現況揭露未涵蓋完整新聞歷史；須查核有無影響本計畫風險的近期事件。",
+              "盤中成交彙整僅有已收到的60列完成分鐘，11:11至12:22間有缺分鐘，不能據此認定全時段連續站穩。"
+            ],
+            "packet_id": "fc86b1a306fccd7ed23ae0f8e52b0857b1586d3bb3837d4ed105cc130c324398",
+            "selected_route_id": null,
+            "symbol": "3680",
+            "thesis": "S05均線訊號已觸發，盤中也已站上前高358.5與MA5；但在MA20壓力前，現有完成分鐘尚不足以支持376.5當日限價計畫的持續突破，五日內到達447.5所需變幅亦遠超所給歷史高點變幅。368回測路徑有合格數值條件，仍需可觀測的回測反彈形態。",
+            "verdict": "WATCH",
+            "wait_conditions": [
+              "若後續已收到的完成分鐘在376.5及MA20 384.175之上收盤，且盤中未跌破既有348失效位，重審376.5路徑及其至447.5的五日期限。",
+              "若價格再回測既有368入場位，於已收到的完成分鐘呈現回升且盤中未跌破348，重審368路徑；跌破348則重審原失效條件。"
+            ]
+          }
+        ],
+        "role": "challenger"
+      }
+    },
+    {
+      "at": "2026-11-30T12:25:34.516333+08:00",
+      "role": "researcher",
+      "status": "VALID",
+      "symbols": [
+        "3680"
+      ],
+      "model": "gpt-6-sol",
+      "elapsed_seconds": 31.644,
+      "prompt_version": "flow-review-v4-actionable-plan",
+      "prompt_sha256": "6bdf9ef31c685cca0cb9d9edf927b6b97827d5bcbaa5531a8b7405466041c700",
+      "answer": {
+        "opinions": [
+          {
+            "counterevidence": "近20日跌29.2%，盤中價仍低於20日均線384.175。11:34首次收在376.5後回落，12:18至12:19再觸及376.5、12:20又回落；已收分鐘尚不足以確認持續上行。兩路徑距447.5目標分別為2.4453與2.738 ATR，所需漲幅18.86%與21.60%，高於已成熟五日歷史高點變幅的中位數4.93%及第75百分位7.80%；這些重疊視窗不是勝率或預測。",
+            "evidence_ids": [
+              "E_FEATURES",
+              "E_DAILY_HISTORY",
+              "E_INTRADAY",
+              "E_ECONOMICS",
+              "E_DATA_LIMITS"
+            ],
+            "execution_missing": [
+              "即時行情：若進入送單前複核，須重新核實當時報價與限價計畫。",
+              "公司事件：目前官方揭露來源未涵蓋完整新聞歷史；須核對是否有影響目標或風險的新事件。",
+              "SYSTEM_DATA_GAP：historical_corporate_action_adjustment 未串接，原始未調整日線及447.5歷史目標的可比性未獲認證。"
+            ],
+            "packet_id": "42c0660341e34400d5f7e45a5cd8a0d38d54ac2d364a2f1a5de66df3b522cc1a",
+            "selected_route_id": null,
+            "symbol": "3680",
+            "thesis": "S05均線交叉已觸發，盤中價格也已收復前一日高點358.5；但目前證據尚不足以支持在五個交易日內重返447.5，因此暫不認可任一既有限價計畫。",
+            "verdict": "WATCH",
+            "wait_conditions": [
+              "當日後續收到的已完成分鐘，若能在376.5之上延續、回測時仍守住既有368入場價，且盤中未跌破既有348失效價，重審上行形態；若跌破348，重審失效。",
+              "若後續完成日線使447.5目標的剩餘距離縮小，重審五日目標與既有路徑的相容性；不可只因歷史曾觸及447.5而認定期限內可重到。"
+            ]
+          }
+        ],
+        "role": "researcher"
+      }
+    },
+    {
+      "at": "2026-11-30T12:25:34.516333+08:00",
+      "role": "challenger",
+      "status": "VALID",
+      "symbols": [
+        "3680"
+      ],
+      "model": "gpt-6-sol",
+      "elapsed_seconds": 36.493,
+      "prompt_version": "flow-review-v4-actionable-plan",
+      "prompt_sha256": "73f91e2d43146447935af19bf2827d099048f56ee295c4eaecb0c44ddf1700bc",
+      "answer": {
+        "opinions": [
+          {
+            "counterevidence": "近20日跌幅29.24%，盤中376.5仍低於MA20的384.175；11:35觸及377後回落，12:18–12:24亦曾跌回375.5。兩路徑目標分別需上漲18.86%與21.60%、距離2.45與2.74 ATR，明顯高於已成熟五日歷史高點變幅的中位數4.93%及第75百分位7.80%；重疊視窗不代表勝率。這些是期限與近端壓力疑慮，尚非假說的明確反證。",
+            "evidence_ids": [
+              "E_FEATURES",
+              "E_LEVELS",
+              "E_ECONOMICS",
+              "E_DAILY_HISTORY",
+              "E_INTRADAY",
+              "E_DATA_LIMITS"
+            ],
+            "execution_missing": [
+              "送單前須重新核實即時報價及原路徑數值；目前報價時間為12:25:14。",
+              "公司事件與公司行動仍待核實；官方現況查詢未列阻礙，但不涵蓋完整新聞歷史。",
+              "SYSTEM_DATA_GAP：historical_corporate_action_adjustment 未串接，原始未調整日線的價位可比性尚未認證。",
+              "已收到11:15–12:24的60列完成分鐘彙整，但成交涵蓋未認證、缺分鐘未補，不能據此宣稱全時段連續站穩。"
+            ],
+            "packet_id": "42c0660341e34400d5f7e45a5cd8a0d38d54ac2d364a2f1a5de66df3b522cc1a",
+            "selected_route_id": null,
+            "symbol": "3680",
+            "thesis": "S05均線訊號已觸發，盤中已收復前日高358.5，且兩條既有路徑費後條件合格；但376.5附近反覆、MA20仍在上方，現有局部形態不足以支持先掛376.5或368的當日限價計畫。現價未回到368並非本次WATCH的理由。",
+            "verdict": "WATCH",
+            "wait_conditions": [
+              "12:25後收到的完成分鐘若持續收在既有入場價376.5之上，並收復既有MA20價位384.175，重審376.5路徑；同時核對盤中是否仍未跌破既有失效價348。",
+              "若回測既有368價位，檢查其後收到的完成分鐘是否重新站上368且盤中未跌破348，再重審368路徑。",
+              "若盤中跌破348，兩條現有路徑的失效設定須由原系統重算及重審；若公司行動影響未調整價位的可比性，也須重審目標與失效依據。"
+            ]
+          }
+        ],
+        "role": "challenger"
+      }
+    },
+    {
+      "at": "2026-11-30T12:27:33.124220+08:00",
+      "role": "researcher",
+      "status": "ERROR",
+      "symbols": [
+        "3680"
+      ],
+      "elapsed_seconds": 0.544,
+      "error": "RuntimeError:CODEX_REVIEW_STOPPED"
+    },
+    {
+      "at": "2026-11-30T12:53:38.774718+08:00",
+      "role": "researcher",
+      "status": "VALID",
+      "symbols": [
+        "3680"
+      ],
+      "model": "gpt-6-sol",
+      "elapsed_seconds": 47.401,
+      "prompt_version": "flow-review-v4-actionable-plan",
+      "prompt_sha256": "775f3f9b0feeacfd36afca0781b50a4b2efe657fbf288f8fb59dea1aecb685d6",
+      "answer": {
+        "opinions": [
+          {
+            "counterevidence": "20日報酬為-29.24%，盤中仍低於MA20的384.175；今日低點363.5已穿過368支撐。375.5路徑須在五個交易日內到447.5，距離2.48 ATR、需漲19.17%；55個重疊歷史視窗的五日高點變幅中位數為4.93%、第75百分位為7.80%。這些數字不是勝率，但顯示目標所需漲幅明顯偏大。",
+            "evidence_ids": [
+              "E_FEATURES",
+              "E_DAILY_HISTORY",
+              "E_INTRADAY",
+              "E_ECONOMICS",
+              "E_DATA_LIMITS"
+            ],
+            "execution_missing": [
+              "送單前須更新即時零股報價及帳戶可用資金。",
+              "公司事件現況來源未涵蓋完整新聞歷史；須核實是否有影響支撐、447.5目標或風險的事件。",
+              "SYSTEM_DATA_GAP：歷史公司行動調整尚未串接驗證，原始未調整日線及歷史目標價的可比性待核實。"
+            ],
+            "packet_id": "384b4133651b2aeea449d964bfb09c2f3885d0e10bf2ff92b1808d3852813a3a",
+            "selected_route_id": null,
+            "symbol": "3680",
+            "thesis": "S05均線訊號已觸發，盤中價格也已越過前日高點358.5，反彈假說值得追蹤；但目前的分鐘表現與五日目標所需漲幅，尚不足以支持掛出既有375.5或368限價計畫。已收到11:34至12:52的60列完成分鐘資料，可觀察局部形態，但未認證連續涵蓋全部成交。",
+            "verdict": "WATCH",
+            "wait_conditions": [
+              "若今日13:00後收到的完成分鐘顯示價格越過377，並進一步收復384.175，且盤中未跌破既有失效價348，重審375.5路徑及其五日目標可達性。",
+              "若價格回測368，待收到的完成分鐘顯示重新收復368，且盤中未跌破348，再重審368路徑；今日曾低於368，不能直接視作支撐已守住。",
+              "若盤中跌破348，兩條現有路徑的失效條件即成立。"
+            ]
+          }
+        ],
+        "role": "researcher"
+      }
+    },
+    {
+      "at": "2026-11-30T12:53:38.774718+08:00",
+      "role": "challenger",
+      "status": "VALID",
+      "symbols": [
+        "3680"
+      ],
+      "model": "gpt-6-sol",
+      "elapsed_seconds": 31.023,
+      "prompt_version": "flow-review-v4-actionable-plan",
+      "prompt_sha256": "416f231b4e5395ac9c13a7d1c6badd58455412439320de0ce21cd59c3e0c6330",
+      "answer": {
+        "opinions": [
+          {
+            "counterevidence": "S05 均線交叉已觸發，盤中也已站上前一日高點；但近20日跌幅約29.24%，現價仍低於20日均線。已收到的完成分鐘在12:18至12:29曾達376.5，12:52收375.0，尚未突破當日高點377.0。兩條路徑到447.5的目標分別需上漲19.17%與21.60%、跨越2.48與2.74 ATR；已成熟的五日歷史高點變幅中位數4.93%、第75百分位7.80%，不能因目標曾出現就認定期限內可重到。這些重疊視窗不是勝率或預測。",
+            "evidence_ids": [
+              "E_FEATURES",
+              "E_DAILY_HISTORY",
+              "E_INTRADAY",
+              "E_ECONOMICS",
+              "E_LEVELS",
+              "E_DATA_LIMITS"
+            ],
+            "execution_missing": [
+              "送單前需更新奇數股即時報價、可成交數量、帳戶可用資金與未結委託。",
+              "需核對最新公司公告及可能影響支撐、目標或失效價的公司行動；SYSTEM_DATA_GAP：historical_corporate_action_adjustment 未串接，原始未調整日線未獲認證。",
+              "盤中分鐘資料僅涵蓋已收到的成交，缺分鐘未補值，不能據此認定全時段連續站穩。"
+            ],
+            "packet_id": "384b4133651b2aeea449d964bfb09c2f3885d0e10bf2ff92b1808d3852813a3a",
+            "selected_route_id": null,
+            "symbol": "3680",
+            "thesis": "均線交叉與盤中收復前高支持反彈研究，但目前反彈強度及費後目標的期限可達性，尚不足以同意任一既有限價計畫；兩條路徑的數值資格仍有效，尚無明確反證可判定假說失效。",
+            "verdict": "WATCH",
+            "wait_conditions": [
+              "以後續已收到的完成分鐘檢查：375.5 路徑需收越當日高點377.0，且後續完成分鐘維持在375.5之上；若價格跌破既有失效價348.0，重審該路徑。",
+              "368.0 回測路徑需觀察價格回到368.0附近後，已收到的完成分鐘重新站上368.0，且未跌破既有失效價348.0；目前收到的分鐘自11:34起，無法證實早段低點363.5之後的回測形態。",
+              "出現能改變447.5目標期限判斷的後續完成分鐘走勢，或完成公司行動核對後發現既有歷史價位受影響時，重新審查原路徑與費後條件。"
+            ]
+          }
+        ],
+        "role": "challenger"
+      }
+    },
+    {
+      "at": "2026-11-30T12:57:20.507751+08:00",
+      "role": "researcher",
+      "status": "VALID",
+      "symbols": [
+        "3680"
+      ],
+      "model": "gpt-6-sol",
+      "elapsed_seconds": 25.149,
+      "prompt_version": "flow-review-v4-actionable-plan",
+      "prompt_sha256": "3a0702c78e95fb1da1b2be7e9d094ada81609d6631ff783574c37e083128d461",
+      "answer": {
+        "opinions": [
+          {
+            "counterevidence": "近20日跌幅29.24%，盤中仍低於20日均線384.175。447.5目標距375.5入場價2.48 ATR、需上漲19.17%，明顯高於已成熟五日歷史高點變幅的中位數4.93%及第75百分位7.80%；歷史曾到447.5不等於持有期限內可重到。這些重疊視窗不是勝率或預測。",
+            "evidence_ids": [
+              "E_FEATURES",
+              "E_DAILY_HISTORY",
+              "E_INTRADAY",
+              "E_ECONOMICS",
+              "E_DATA_LIMITS"
+            ],
+            "execution_missing": [
+              "送單前重核即時零股報價及帳戶狀態。",
+              "核對最新公司公告與事件；目前官方現況揭露不涵蓋完整新聞歷史。",
+              "SYSTEM_DATA_GAP：historical_corporate_action_adjustment 未串接，原始未調整日線的價位可比性尚未核實。"
+            ],
+            "packet_id": "db3a1f62ccb2cc4a85f3433a687e4246cbd6cf1e64cbef8f4387d9f92972c4db",
+            "selected_route_id": null,
+            "symbol": "3680",
+            "thesis": "S05均線交叉已觸發，盤中價格已收復前一日高點358.5及五日均線；既有375.5限價與368回測路徑均通過費後數值條件。但現有局部盤中整理尚不足以支持五日內觸及447.5的假說，先觀察突破延續或回測承接。",
+            "verdict": "WATCH",
+            "wait_conditions": [
+              "若已收到的後續完成分鐘顯示價格收復並維持在既有20日均線384.175之上，且當日低點未跌破348，重審375.5限價路徑及447.5目標的可達性。",
+              "若價格回測既有368入場價，檢查後續完成分鐘能否維持在前一日高點358.5之上；跌破348則既有失效條件成立，須重審路徑。",
+              "目前已有11:38至12:56的60列完成分鐘彙整，但涵蓋未認證為完整成交；後續重審以實際收到的完成分鐘與最新報價為準。"
+            ]
+          }
+        ],
+        "role": "researcher"
+      }
+    },
+    {
+      "at": "2026-11-30T12:57:20.507751+08:00",
+      "role": "challenger",
+      "status": "VALID",
+      "symbols": [
+        "3680"
+      ],
+      "model": "gpt-6-sol",
+      "elapsed_seconds": 27.31,
+      "prompt_version": "flow-review-v4-actionable-plan",
+      "prompt_sha256": "fc0f9ad8b8a4ebb978f4d1a7b6845401c30c21f11d139177a49dec3142fa092f",
+      "answer": {
+        "opinions": [
+          {
+            "counterevidence": "20日報酬為-29.24%，盤中仍低於20日均線384.175；近段完成分鐘多在374.5至376.5間，尚未顯示足以支撐五日內上探447.5的延續。兩條路徑所需漲幅19.17%及21.60%、目標距離2.48及2.74 ATR，均明顯高於55個重疊歷史五日視窗的高點變幅中位數4.93%及第75百分位7.80%；這些歷史視窗不是勝率或預測。",
+            "evidence_ids": [
+              "E_FEATURES",
+              "E_LEVELS",
+              "E_ECONOMICS",
+              "E_DAILY_HISTORY",
+              "E_INTRADAY",
+              "E_DATA_LIMITS"
+            ],
+            "execution_missing": [
+              "送單前重新核實即時零股報價與帳戶狀態。",
+              "核實最新公司事件及公司行動；目前官方揭露查核沒有列出阻礙，但新聞歷史不完整。",
+              "SYSTEM_DATA_GAP：historical_corporate_action_adjustment 未串接，原始未調整日線未認證；若曾影響348失效位或447.5目標，須取得調整證據。",
+              "盤中僅收到11:38至12:56的60筆完成分鐘彙整，成交覆蓋未認證完整。"
+            ],
+            "packet_id": "db3a1f62ccb2cc4a85f3433a687e4246cbd6cf1e64cbef8f4387d9f92972c4db",
+            "selected_route_id": null,
+            "symbol": "3680",
+            "thesis": "S05均線訊號已觸發，盤中價格也已站上前高358.5與11月24日高點361.5；兩條既有路徑的費後數值均合格。惟目前反彈仍在20日均線下，五日期限內達到447.5的價格延續證據不足，暫不認可375.5買1股或368買2股的當日限價計畫。",
+            "verdict": "WATCH",
+            "wait_conditions": [
+              "檢查13:00至13:20實際收到的完成分鐘：價格能否維持在既有前高358.5及361.5之上，並向20日均線384.175推進；若跌破既有失效位348，原路徑須重新審查。",
+              "若價格回到368附近，檢查當時已收到的完成分鐘是否呈現守住348後的回升；368尚未成交或現價未回到限價，本身不是此判斷的理由。",
+              "取得會影響348失效位或447.5目標的公司行動調整證據，或有新的官方事件揭露時重審。"
+            ]
+          }
+        ],
+        "role": "challenger"
+      }
+    },
+    {
+      "at": "2026-11-30T13:02:32.455170+08:00",
+      "role": "researcher",
+      "status": "VALID",
+      "symbols": [
+        "6584",
+        "3680"
+      ],
+      "model": "gpt-6-sol",
+      "elapsed_seconds": 36.465,
+      "prompt_version": "flow-review-v4-actionable-plan",
+      "prompt_sha256": "1ecdcd46420e19359b609a33d1cff4be8b74d940d6caff0c0e55baa37566883e",
+      "answer": {
+        "opinions": [
+          {
+            "counterevidence": "11/27 日線反彈後收在前高 302.5 下方；今日盤中最高 307，但已收到的完成分鐘顯示價格由 303 一帶回落，13:00 收 298，最新報價 298 亦低於 MA20 的 298.5。目標距離 1.38 ATR、需漲 11.37%，高於已成熟五日歷史高點變幅中位數 2.62% 與第 75 百分位 5.23%；這些重疊視窗不能當成勝率或預測。",
+            "evidence_ids": [
+              "E_FEATURES",
+              "E_DAILY_HISTORY",
+              "E_INTRADAY",
+              "E_ECONOMICS",
+              "E_DATA_LIMITS"
+            ],
+            "execution_missing": [
+              "即時行情：送單前核實報價、價差與當日低點。",
+              "公司事件：核實可能影響支撐、333 目標或風險的最新公告；目前官方現況來源沒有列出阻礙，但不涵蓋完整新聞歷史。",
+              "SYSTEM_DATA_GAP：歷史公司行動調整未串接；原始未調整日線的價位可比性尚未核實。"
+            ],
+            "packet_id": "1ed4f0eb540e9276e9b16df6d5f4c361fe5c2bbcc4159edbe4ed7fe09d19b74f",
+            "selected_route_id": null,
+            "symbol": "6584",
+            "thesis": "S05 日線均線交叉與近期反彈支持續查，但現有盤中回落尚不足以同意 299 元、2 股、283.5 失效、333 目標的當日限價計畫。",
+            "verdict": "WATCH",
+            "wait_conditions": [
+              "於當日後續已收到的完成分鐘，核對價格重新站上 298.5 並收復 302.5；若仍回落至其下，重審反彈假說。",
+              "若盤中價格嚴格跌破既有失效價 283.5，重審或推翻此路徑；若價位或報價改變，依原系統重算。"
+            ]
+          },
+          {
+            "counterevidence": "今日雖已站上前高 358.5，最新 375.5 仍低於 MA20 的 384.175。447.5 目標對 375.5 路徑需漲 19.17%、距離 2.48 ATR；對 368 回測路徑需漲 21.60%、距離 2.74 ATR，均明顯高於已成熟五日歷史高點變幅中位數 4.93% 與第 75 百分位 7.80%。重疊歷史視窗不是勝率或經校準預測。",
+            "evidence_ids": [
+              "E_FEATURES",
+              "E_DAILY_HISTORY",
+              "E_INTRADAY",
+              "E_ECONOMICS",
+              "E_DATA_LIMITS"
+            ],
+            "execution_missing": [
+              "即時行情：送單前核實報價、價差與當日低點。",
+              "公司事件：核實可能影響 348 支撐、447.5 目標或風險的最新公告；目前官方現況來源沒有列出阻礙，但不涵蓋完整新聞歷史。",
+              "SYSTEM_DATA_GAP：歷史公司行動調整未串接；原始未調整日線的價位可比性尚未核實。"
+            ],
+            "packet_id": "c423459a91b526ea6d42a5249f830fd23cd1569645f84676f61375d42a011343",
+            "selected_route_id": null,
+            "symbol": "3680",
+            "thesis": "S05 日線均線交叉與今日收復前高支持續查。已收到 11:44 至 13:01 的 60 筆完成分鐘多在 374.5 至 376.5，提供局部支撐證據，但有缺分鐘且未認證涵蓋全部成交；MA20 尚未收復，五日內重到目標的價格證據仍不足以同意任一既有限價計畫。",
+            "verdict": "WATCH",
+            "wait_conditions": [
+              "於當日後續已收到的完成分鐘，核對價格能否收復 384.175，並持續維持在既有前高 358.5 之上；若再失守 358.5，重審突破假說。",
+              "對 368 回測路徑，若當日價格回到既有入場價 368，核對其後完成分鐘能否守住 368；現價未回到限價本身不是 WATCH 理由。",
+              "若盤中價格嚴格跌破兩條路徑共同的既有失效價 348，重審或推翻路徑；報價或股數改變時依原系統重算。"
+            ]
+          }
+        ],
+        "role": "researcher"
+      }
+    },
+    {
+      "at": "2026-11-30T13:02:32.455170+08:00",
+      "role": "challenger",
+      "status": "VALID",
+      "symbols": [
+        "6584",
+        "3680"
+      ],
+      "model": "gpt-6-sol",
+      "elapsed_seconds": 42.716,
+      "prompt_version": "flow-review-v4-actionable-plan",
+      "prompt_sha256": "636ed28432907d7bbc877037c5b0b46830ab5995352d0bcbf8b12f5185705b0b",
+      "answer": {
+        "opinions": [
+          {
+            "counterevidence": "11/27 高點 302.5 後收在 286；今日盤中高點 307，但已收到的完成分鐘顯示尾段回落，13:00 收在 298，低於既有入場價 299。目標 333 距入場 1.3797 ATR、須上漲 11.37%，高於已成熟五日歷史高點變幅的第 75 百分位 5.23%；曾到達該高點不代表本次能在期限內重到。",
+            "evidence_ids": [
+              "E_DAILY_HISTORY",
+              "E_INTRADAY",
+              "E_ECONOMICS",
+              "E_FEATURES",
+              "E_DATA_LIMITS"
+            ],
+            "execution_missing": [
+              "送單前重新核實即時零股報價、可用資金及委託狀態。",
+              "核實可能影響 283.5 失效價或 333 目標的公司事件；SYSTEM_DATA_GAP：歷史公司行動調整未串接，原始日線價位尚未認證。"
+            ],
+            "packet_id": "1ed4f0eb540e9276e9b16df6d5f4c361fe5c2bbcc4159edbe4ed7fe09d19b74f",
+            "selected_route_id": null,
+            "symbol": "6584",
+            "thesis": "S05 均線訊號已觸發，299 買入 2 股、283.5 失效、333 目標的既有路徑費後合格；但今日突破後回落，尚不足以同意先掛該限價計畫。已收到 11:26–13:00 的 60 列完成分鐘，僅涵蓋部分成交，不能推定整日連續站穩。",
+            "verdict": "WATCH",
+            "wait_conditions": [
+              "當日後續已收到的完成分鐘重新站上並維持既有 299 入場價，且再檢查能否收復 302.5 前高；若跌破 283.5，原路徑須重新審查。",
+              "如上述價格形態出現，重審 299、2 股、283.5、333 的同一路徑及當時報價。"
+            ]
+          },
+          {
+            "counterevidence": "今日已越過前日高點 358.5，11:44–13:01 已收到的 60 列完成分鐘多在 374.5–376.5，顯示局部維持；但現價 375.5 仍低於 MA20 384.175。375.5 路徑至 447.5 須上漲 19.17%、距目標 2.4797 ATR；368 路徑須上漲 21.60%、距目標 2.738 ATR，均明顯超過已成熟五日歷史高點變幅第 75 百分位 7.80%。",
+            "evidence_ids": [
+              "E_INTRADAY",
+              "E_ECONOMICS",
+              "E_FEATURES",
+              "E_DAILY_HISTORY",
+              "E_DATA_LIMITS"
+            ],
+            "execution_missing": [
+              "送單前重新核實即時零股報價、可用資金及委託狀態。",
+              "核實可能影響 348 失效價或 447.5 目標的公司事件；SYSTEM_DATA_GAP：歷史公司行動調整未串接，原始日線價位尚未認證。"
+            ],
+            "packet_id": "c423459a91b526ea6d42a5249f830fd23cd1569645f84676f61375d42a011343",
+            "selected_route_id": null,
+            "symbol": "3680",
+            "thesis": "S05 均線訊號已觸發，兩條既有路徑均費後合格；盤中收復前日高點也支持反彈假說。不過 MA20 是近端壓力，447.5 目標相對五日期限及歷史變幅偏遠，目前局部橫盤不足以同意 375.5 的當日限價計畫；368 回測路徑亦須重新觀察回測形態。",
+            "verdict": "WATCH",
+            "wait_conditions": [
+              "當日後續已收到的完成分鐘維持在既有前高 358.5 之上，並觀察能否越過 MA20 384.175；若回測既有 368 入場價，檢查完成分鐘是否守住 358.5。跌破 348 則重審兩條路徑。",
+              "出現上述形態時，按當時報價分別重審 375.5、1 股或 368、2 股的原路徑，失效價 348、目標 447.5 不變。"
+            ]
+          }
+        ],
+        "role": "challenger"
+      }
+    },
+    {
+      "at": "2026-11-30T13:06:12.352025+08:00",
+      "role": "researcher",
+      "status": "VALID",
+      "symbols": [
+        "6584",
+        "3680"
+      ],
+      "model": "gpt-6-sol",
+      "elapsed_seconds": 35.357,
+      "prompt_version": "flow-review-v4-actionable-plan",
+      "prompt_sha256": "ba072db57f52df7744f46ec021297896e22c522999fc44c2f4fdc718d6f60795",
+      "answer": {
+        "opinions": [
+          {
+            "counterevidence": "11/27日線仍低於20日均線；今日盤中雖觸及302.5，已收到的完成分鐘從較早的301至303區間回落，13:00至13:04約在298至299，尚未顯示回測後轉強。333目標距入場1.3797 ATR，所需漲幅11.37%，高於已成熟五日歷史高點變幅的中位數2.62%與第75百分位5.23%；重到目標的時間證據偏弱。",
+            "evidence_ids": [
+              "E_FEATURES",
+              "E_DAILY_HISTORY",
+              "E_INTRADAY",
+              "E_ECONOMICS",
+              "E_DATA_LIMITS"
+            ],
+            "execution_missing": [
+              "送單前須重新核實即時零股報價、可用資金及委託狀態。",
+              "公司事件現況與可能影響283.5失效價或333目標的公司行動仍須核實；SYSTEM_DATA_GAP：historical_corporate_action_adjustment未串接，原始未調整日線未經認證；現況揭露來源不涵蓋完整新聞歷史。"
+            ],
+            "packet_id": "161ae4710e24525ba9f5effda11d5b683fcab23bd5c1ff6e9c81b995cec710eb",
+            "selected_route_id": null,
+            "symbol": "6584",
+            "thesis": "S05均線交叉已觸發，今日價格高於前日收盤及5日均線，且盤中低點294未跌破既有283.5失效價。唯一選定路徑的299限價、2股、283.5失效及333目標通過程式費後條件；但盤中回落使此刻掛單所需的局部轉強證據不足。",
+            "verdict": "WATCH",
+            "wait_conditions": [
+              "今日已收到的後續完成分鐘若重新站上既有302.5前高，且回測時維持在298.5的20日均線附近或其上，可重審299限價計畫；持續低於298.5則維持觀察。",
+              "今日價格若跌破283.5，原選定路徑的失效條件成立，須重審假說與路徑。"
+            ]
+          },
+          {
+            "counterevidence": "今日盤中已收復前日高點358.5，但仍低於20日均線384.175；完成分鐘11:49至13:05主要停在374.5至376.5附近，未形成向447.5推進的局部趨勢。兩條路徑到447.5分別需上漲19.17%及21.60%、跨越2.4797及2.738 ATR，均遠高於已成熟五日歷史高點變幅中位數4.93%與第75百分位7.80%；這些重疊視窗僅描述歷史，不是勝率。",
+            "evidence_ids": [
+              "E_FEATURES",
+              "E_DAILY_HISTORY",
+              "E_INTRADAY",
+              "E_ECONOMICS",
+              "E_DATA_LIMITS"
+            ],
+            "execution_missing": [
+              "送單前須重新核實即時零股報價、可用資金及委託狀態。",
+              "公司事件現況與可能影響348失效價或447.5目標的公司行動仍須核實；SYSTEM_DATA_GAP：historical_corporate_action_adjustment未串接，原始未調整日線未經認證；現況揭露來源不涵蓋完整新聞歷史。"
+            ],
+            "packet_id": "bca34966e62a53f053967e3d4b8850bb564d45a9c9b12403eb60fec17cd8f1a1",
+            "selected_route_id": null,
+            "symbol": "3680",
+            "thesis": "S05均線交叉已觸發，今日盤中站上前日高點且低點363.5高於既有348失效價。375.5限價1股與368限價2股均符合程式費後條件；然而447.5目標在五日持有期限內所需的漲幅缺少相稱的當前推進證據，兩條計畫暫待重審。",
+            "verdict": "WATCH",
+            "wait_conditions": [
+              "今日後續已收到的完成分鐘若越過並維持在既有384.175的20日均線之上，同時仍守住358.5前日高點，可重審兩條既有當日限價計畫；368路徑另須價格回到其既有368限價才可能成交。",
+              "今日價格若跌破348，兩條選定路徑的失效條件成立，須重審假說與路徑。"
+            ]
+          }
+        ],
+        "role": "researcher"
+      }
+    },
+    {
+      "at": "2026-11-30T13:06:12.352025+08:00",
+      "role": "challenger",
+      "status": "VALID",
+      "symbols": [
+        "6584",
+        "3680"
+      ],
+      "model": "gpt-6-sol",
+      "elapsed_seconds": 45.342,
+      "prompt_version": "flow-review-v4-actionable-plan",
+      "prompt_sha256": "e1d9ca0645a31ece6e8ae63d804fa4aa8d6f02b0e26e90ef127f51340083c12e",
+      "answer": {
+        "opinions": [
+          {
+            "counterevidence": "盤中曾達307後回落；12:39至13:04已收到的完成分鐘由300附近走低至298.5，現價低於前日高302.5。333目標距入場1.38 ATR、需上漲11.37%，高於已成熟五日歷史高點變幅的中位數2.62%及第75百分位5.23%；這些重疊視窗不能視為勝率或預測。",
+            "evidence_ids": [
+              "E_FEATURES",
+              "E_LEVELS",
+              "E_ECONOMICS",
+              "E_INTRADAY",
+              "E_DAILY_HISTORY",
+              "E_DATA_LIMITS"
+            ],
+            "execution_missing": [
+              "送單前核實即時零股報價、帳戶狀態及公司事件。",
+              "SYSTEM_DATA_GAP：歷史公司行動調整未串接；若影響原始日線的283.5支撐或333目標，須取得調整證據。"
+            ],
+            "packet_id": "161ae4710e24525ba9f5effda11d5b683fcab23bd5c1ff6e9c81b995cec710eb",
+            "selected_route_id": null,
+            "symbol": "6584",
+            "thesis": "S05均線交叉已觸發，299元、2股、283.5元失效、333元目標的路徑費後合格；但目前盤中回落，尚不足以同意掛此限價計畫。",
+            "verdict": "WATCH",
+            "wait_conditions": [
+              "後續已收到的完成分鐘重新收復302.5，且回測299附近時仍守住298.5；屆時重審原299元限價計畫。",
+              "若盤中跌破283.5，原路徑失效；若報價或公司行動改變原條件，重新取價及重算。"
+            ]
+          },
+          {
+            "counterevidence": "現價仍低於20日均線384.175；447.5目標距375.5入場2.48 ATR、需上漲19.17%，明顯高於已成熟五日歷史高點變幅中位數4.93%及第75百分位7.80%。歷史視窗不能當作勝率或期限內可達的預測。",
+            "evidence_ids": [
+              "E_FEATURES",
+              "E_LEVELS",
+              "E_ECONOMICS",
+              "E_INTRADAY",
+              "E_DAILY_HISTORY",
+              "E_DATA_LIMITS"
+            ],
+            "execution_missing": [
+              "送單前核實即時零股報價、帳戶狀態及公司事件。",
+              "SYSTEM_DATA_GAP：歷史公司行動調整未串接；若影響348支撐或447.5目標，須取得調整證據。"
+            ],
+            "packet_id": "bca34966e62a53f053967e3d4b8850bb564d45a9c9b12403eb60fec17cd8f1a1",
+            "selected_route_id": "9946fb4910909717",
+            "symbol": "3680",
+            "thesis": "S05均線交叉已觸發；盤中收復前日高358.5，11:49至13:05收到的60筆完成分鐘大致維持在374.5至376.5附近。可繼續檢查375.5元限價、1股、348元失效、447.5元目標的既有路徑；費後淨利66.178元、報酬17.56%、報酬風險比1.99。目標在五日內達成的證據偏弱，須保留此限制。",
+            "verdict": "RESEARCH",
+            "wait_conditions": [
+              "掛單前核實原375.5元限價、1股、348元失效及447.5元目標仍適用；若報價有實質變動，重新取價及重審。",
+              "若後續已收到的完成分鐘跌回358.5以下，或盤中跌破348，重新審查或撤銷原假說。"
+            ]
+          }
+        ],
+        "role": "challenger"
+      }
+    },
+    {
+      "at": "2026-11-30T13:09:56.959402+08:00",
+      "role": "researcher",
+      "status": "VALID",
+      "symbols": [
+        "6584",
+        "3680"
+      ],
+      "model": "gpt-6-sol",
+      "elapsed_seconds": 41.794,
+      "prompt_version": "flow-review-v4-actionable-plan",
+      "prompt_sha256": "ab119783e243a92f3041b9fb9e8c7264a61d4d94756f40da15ccd6c3033d7a4f",
+      "answer": {
+        "opinions": [
+          {
+            "counterevidence": "S05 均線交叉買進條件已觸發，299 元入場、2 股、283.5 元失效、333 元目標的路徑通過數值檢查；但盤中最高 307 元後回落至 298.5 元，已收到的完成分鐘收盤由 303.5 元降至 298.5 元，現價仍低於前高 302.5 元。目標距離 1.3797 ATR、需上漲 11.37%，高於已成熟五日歷史高點變幅中位數 2.62%及第 75 百分位 5.23%；重疊視窗不能視為勝率或預測。",
+            "evidence_ids": [
+              "E_FEATURES",
+              "E_LEVELS",
+              "E_ECONOMICS",
+              "E_INTRADAY",
+              "E_DAILY_HISTORY",
+              "E_DATA_LIMITS"
+            ],
+            "execution_missing": [
+              "送單前須重新核實即時零股報價、帳戶可用資金及未結委託。",
+              "公司事件與歷史公司行動尚未完整核實；SYSTEM_DATA_GAP：歷史公司行動調整未串接，原始未調整日線若受除權息等事件影響，支撐與目標的可比性需重審。"
+            ],
+            "packet_id": "83429740ed6f6511863304b86508c22aa9b5cbbf428da25fbc4028114bf9331f",
+            "selected_route_id": null,
+            "symbol": "6584",
+            "thesis": "短線反彈及 S05 訊號支持續查，但目前的盤中回落尚不足以同意既有當日限價計畫。",
+            "verdict": "WATCH",
+            "wait_conditions": [
+              "在當日已收到的後續完成分鐘中，觀察價格能否重新收復前高 302.5 元，並維持在 MA20 298.5 元之上；若盤中跌破已核實低點 294 元，重審限價計畫與失效位置。",
+              "若後續價格跌破原路徑失效價 283.5 元，該路徑假說失效；若取得會改變歷史價位可比性的公司行動資料，也須重審。"
+            ]
+          },
+          {
+            "counterevidence": "S05 均線交叉買進條件已觸發；盤中價格已高於前高 358.5 元，收到的 60 根完成分鐘涵蓋 11:51 至 13:07，後段多在 374.5 至 376.5 元附近。但現價 375 元仍低於 MA20 384.175 元。375 元路徑的 447.5 元目標距離 2.4969 ATR、需上漲 19.33%；368 元回檔路徑需上漲 21.60%，均遠高於已成熟五日歷史高點變幅中位數 4.93%及第 75 百分位 7.80%。這些重疊視窗不能視為勝率或經校準預測。",
+            "evidence_ids": [
+              "E_FEATURES",
+              "E_LEVELS",
+              "E_ECONOMICS",
+              "E_INTRADAY",
+              "E_DAILY_HISTORY",
+              "E_DATA_LIMITS"
+            ],
+            "execution_missing": [
+              "送單前須重新核實即時零股報價、帳戶可用資金及未結委託。",
+              "公司事件與歷史公司行動尚未完整核實；SYSTEM_DATA_GAP：歷史公司行動調整未串接，原始未調整日線若受除權息等事件影響，前高與目標的可比性需重審。"
+            ],
+            "packet_id": "e2839eb13adcf11baeb1dcd7553b6e2eef360d5976471fe96a9b7d09a3a09794",
+            "selected_route_id": null,
+            "symbol": "3680",
+            "thesis": "收復前高使反彈假說值得追蹤，兩條既有路徑也通過數值檢查；但距目標的五日漲幅要求偏大，且尚未收復 MA20，暫不認同掛出任一路徑的當日限價計畫。",
+            "verdict": "WATCH",
+            "wait_conditions": [
+              "檢查當日後續收到的完成分鐘能否收復 MA20 384.175 元，同時維持在前高 358.5 元之上；若回到既有 368 元入場價，須核對當時價格仍未跌破已核實日低 363.5 元，再重審原路徑。",
+              "若盤中跌破已核實低點 363.5 元，重審兩條路徑；若跌破兩條路徑共同失效價 348 元，原假說失效。取得影響歷史價位可比性的公司行動資料時亦須重審。"
+            ]
+          }
+        ],
+        "role": "researcher"
+      }
+    },
+    {
+      "at": "2026-11-30T13:09:56.959402+08:00",
+      "role": "challenger",
+      "status": "VALID",
+      "symbols": [
+        "6584",
+        "3680"
+      ],
+      "model": "gpt-6-sol",
+      "elapsed_seconds": 38.223,
+      "prompt_version": "flow-review-v4-actionable-plan",
+      "prompt_sha256": "7637b122968c85440d459114c498e48d75187fd4279c9d0af95565f7f635de28",
+      "answer": {
+        "opinions": [
+          {
+            "counterevidence": "近60根完成日線仍呈大幅下跌；盤中曾到307元，隨後已收到的完成分鐘由303元附近滑至298.5元，未顯示302.5元前高已守住。299元至333元需上漲11.37%、約1.38 ATR，高於已成熟五日歷史高點變幅第75百分位5.23%；曾觸及333元不代表五日內可重到。唯一合格路徑費後獲利61.737元、報酬10.30%、報酬風險比1.66，空間合格但餘裕有限。",
+            "evidence_ids": [
+              "E_FEATURES",
+              "E_LEVELS",
+              "E_ECONOMICS",
+              "E_DAILY_HISTORY",
+              "E_INTRADAY",
+              "E_DATA_LIMITS"
+            ],
+            "execution_missing": [
+              "送單前更新零股即時報價、可用資金與未結委託。",
+              "SYSTEM_DATA_GAP：historical_corporate_action_adjustment 未串接；須核對公司行動是否改變未調整日線中的283.5元失效或333元目標之可比性。",
+              "官方現況揭露並非完整新聞歷史；送單前核對是否有影響本計畫的公司事件。"
+            ],
+            "packet_id": "83429740ed6f6511863304b86508c22aa9b5cbbf428da25fbc4028114bf9331f",
+            "selected_route_id": null,
+            "symbol": "6584",
+            "thesis": "S05均線訊號已觸發，盤中價格也已回到20日均線附近；但目前收到的分鐘形態轉弱，尚不足以同意299元、2股、283.5元失效及333元目標的當日限價計畫。分鐘資料涵蓋11:28至13:04的60列，缺分鐘未補，不能據此推稱全時段走勢。",
+            "verdict": "WATCH",
+            "wait_conditions": [
+              "後續收到的完成分鐘重新站上302.5元前高，且回測既有299元入場價時守住；屆時重審同一路徑。",
+              "若盤中跌破283.5元既有失效價，重審假說及路徑有效性。"
+            ]
+          },
+          {
+            "counterevidence": "盤中已越過358.5元前高及361.5元近端高點，但375元仍低於384.175元的20日均線。已收到的完成分鐘多在374.5至376.5元橫向，尚未顯示穿越該壓力。375元至447.5元需上漲19.33%、約2.50 ATR；368元路徑需上漲21.60%、約2.74 ATR，均遠高於已成熟五日歷史高點變幅第75百分位7.80%。這些重疊視窗不是勝率或校準預測。",
+            "evidence_ids": [
+              "E_FEATURES",
+              "E_LEVELS",
+              "E_ECONOMICS",
+              "E_DAILY_HISTORY",
+              "E_INTRADAY",
+              "E_DATA_LIMITS"
+            ],
+            "execution_missing": [
+              "送單前更新零股即時報價、可用資金與未結委託。",
+              "SYSTEM_DATA_GAP：historical_corporate_action_adjustment 未串接；須核對公司行動是否影響348元失效及447.5元目標的可比性。",
+              "官方現況揭露並非完整新聞歷史；送單前核對是否有影響本計畫的公司事件。"
+            ],
+            "packet_id": "e2839eb13adcf11baeb1dcd7553b6e2eef360d5976471fe96a9b7d09a3a09794",
+            "selected_route_id": null,
+            "symbol": "3680",
+            "thesis": "S05均線訊號已觸發，375元與368元兩條既有路徑均通過數值門檻，且盤中已收復前高；但20日均線仍是近端壓力，五日目標要求的漲幅偏大，暫不足以同意任一路徑的限價計畫。已收到11:51至13:07的60列完成分鐘，可評估局部盤整，不能視為全時段完整成交。",
+            "verdict": "WATCH",
+            "wait_conditions": [
+              "後續收到的完成分鐘突破384.175元20日均線，並在回測既有375元入場價時守住，重審375元路徑。",
+              "若回測既有368元入場價後，後續完成分鐘重新站回375元，重審368元路徑；若跌破348元既有失效價，重審路徑有效性。"
+            ]
+          }
+        ],
+        "role": "challenger"
+      }
+    },
+    {
+      "at": "2026-11-30T13:13:38.846623+08:00",
+      "role": "researcher",
+      "status": "VALID",
+      "symbols": [
+        "6584",
+        "3680"
+      ],
+      "model": "gpt-6-sol",
+      "elapsed_seconds": 44.197,
+      "prompt_version": "flow-review-v4-actionable-plan",
+      "prompt_sha256": "a50e6710523e3f78ec7a7b8731cdbead99e741a7942612f53096945ce76d4d34",
+      "answer": {
+        "opinions": [
+          {
+            "counterevidence": "近60根完成日線呈長期下跌；今日盤中雖一度達307元，13:13報價299元已低於前高302.5元，已收到的完成分鐘也由約303元回落至298至299元。333元目標距入場價11.37%、1.38 ATR，明顯高於歷史五日高點變幅中位數2.62%及第75百分位5.23%；重疊視窗僅供描述，不能視為勝率或期限內到價預測。若跌破既有失效價283.5元，假說即被推翻。",
+            "evidence_ids": [
+              "E_FEATURES",
+              "E_DAILY_HISTORY",
+              "E_INTRADAY",
+              "E_ECONOMICS",
+              "E_DATA_LIMITS"
+            ],
+            "execution_missing": [
+              "即時行情：執行前須重取報價並核對299元限價計畫。",
+              "公司事件：官方現況揭露不含完整新聞歷史，須核對會影響支撐、目標或風險的新事件。",
+              "SYSTEM_DATA_GAP: historical_corporate_action_adjustment；原始未調整日線尚未核實公司行動。"
+            ],
+            "packet_id": "8b6dc574d7d5e5c76c207af05f45b3b6f2dcc67c02d536b433ff53c07f91aa00",
+            "selected_route_id": null,
+            "symbol": "6584",
+            "thesis": "S05均線交叉已觸發，盤中價也已回到20日線298.5元之上；299元、2股、失效283.5元、目標333元的既有路徑費後合格。但前高302.5元尚未重新站回，五日目標所需漲幅相對歷史描述偏大，當日限價研究仍待價格確認。",
+            "verdict": "WATCH",
+            "wait_conditions": [
+              "觀察當日後續已收到的完成分鐘是否重新收於前高302.5元之上，且維持在20日線298.5元之上；若再回落，重審反彈假說。",
+              "若當日價格嚴格跌破既有失效價283.5元，重審並視為此路徑失效；若報價或公司事件改變，按原路徑重新核對。"
+            ]
+          },
+          {
+            "counterevidence": "今日已收復前一日高點358.5元，11:54至13:12收到的60筆完成分鐘多在374.5至376.5元附近，但未認證涵蓋全部成交；現價374.5元仍低於20日線384.175元。447.5元目標距375元入場價19.33%、2.50 ATR，368元路徑則需21.60%、2.74 ATR，均遠高於歷史五日高點變幅中位數4.93%及第75百分位7.80%。這些重疊視窗並非勝率或預測。若跌破兩路徑共同失效價348元，假說即被推翻。",
+            "evidence_ids": [
+              "E_FEATURES",
+              "E_DAILY_HISTORY",
+              "E_INTRADAY",
+              "E_ECONOMICS",
+              "E_DATA_LIMITS"
+            ],
+            "execution_missing": [
+              "即時行情：執行前須重取報價，並核對所選路徑的限價與股數。",
+              "公司事件：官方現況揭露不含完整新聞歷史，須核對會影響支撐、目標或風險的新事件。",
+              "SYSTEM_DATA_GAP: historical_corporate_action_adjustment；原始未調整日線尚未核實公司行動。"
+            ],
+            "packet_id": "494539c86ec101b29f39365d96dea07372cff24918ad92c77045becafd42ecfc",
+            "selected_route_id": null,
+            "symbol": "3680",
+            "thesis": "S05均線交叉已觸發，今日收復前高，375元、1股及368元、2股兩條既有路徑均費後合格，失效價同為348元、目標同為447.5元。已收到的分鐘支持局部維持在前高之上，但尚未收復20日線，且五日目標所需漲幅相對歷史描述偏大，故繼續觀察。",
+            "verdict": "WATCH",
+            "wait_conditions": [
+              "觀察當日後續已收到的完成分鐘是否收於20日線384.175元之上，並維持在前高358.5元之上；若仍受阻於20日線或跌回前高之下，重審突破假說。",
+              "若當日價格嚴格跌破既有失效價348元，兩條路徑均須重審；若再觸及368元，核對收到的完成分鐘是否顯示回穩，不能僅憑觸價批准。"
+            ]
+          }
+        ],
+        "role": "researcher"
+      }
+    },
+    {
+      "at": "2026-11-30T13:13:38.846623+08:00",
+      "role": "challenger",
+      "status": "VALID",
+      "symbols": [
+        "6584",
+        "3680"
+      ],
+      "model": "gpt-6-sol",
+      "elapsed_seconds": 41.975,
+      "prompt_version": "flow-review-v4-actionable-plan",
+      "prompt_sha256": "4eca000f5193812c4ee450701c1b8d3981d6a531ab55a3d68889c7afab1e220d",
+      "answer": {
+        "opinions": [
+          {
+            "counterevidence": "盤中曾到307元，但13:11完成分鐘收於298.5元，最新價299元，回落至前高302.5元及20日均線298.5元附近。333元目標距入場價1.3797 ATR、需上漲11.37%；已成熟的五日歷史高點變幅第75百分位為5.23%，期限內重到目標仍缺支持。",
+            "evidence_ids": [
+              "E_INTRADAY",
+              "E_FEATURES",
+              "E_ECONOMICS",
+              "E_LEVELS",
+              "E_DAILY_HISTORY",
+              "E_DATA_LIMITS"
+            ],
+            "execution_missing": [
+              "送單前核實即時零股報價及帳戶狀態",
+              "SYSTEM_DATA_GAP：歷史公司行動調整未串接；須查明是否影響283.5元失效價或333元目標"
+            ],
+            "packet_id": "8b6dc574d7d5e5c76c207af05f45b3b6f2dcc67c02d536b433ff53c07f91aa00",
+            "selected_route_id": null,
+            "symbol": "6584",
+            "thesis": "S05均線交叉已觸發，299元、2股、283.5元失效及333元目標的路徑費後數值合格；但本次衝過前高後回落，現有盤中形態尚不足以支持掛該限價計畫。",
+            "verdict": "WATCH",
+            "wait_conditions": [
+              "重審後續收到的完成分鐘是否重新收在302.5元以上，且其後收到的完成分鐘仍維持在302.5元以上；若跌破283.5元，原路徑失效。",
+              "若報價或公司行動查核改變原路徑的入場、失效或目標依據，依原系統重新計算及審查。"
+            ]
+          },
+          {
+            "counterevidence": "前高358.5元已在盤中收復，但現價仍低於20日均線384.175元；375元直接入場有追價壓力。368元路徑到447.5元需上漲21.60%、距離2.738 ATR，明顯高於已成熟的五日歷史高點變幅第75百分位7.80%；歷史視窗不能視為到價機率。",
+            "evidence_ids": [
+              "E_INTRADAY",
+              "E_FEATURES",
+              "E_ECONOMICS",
+              "E_LEVELS",
+              "E_DAILY_HISTORY",
+              "E_DATA_LIMITS"
+            ],
+            "execution_missing": [
+              "送單前核實即時零股報價及帳戶狀態",
+              "SYSTEM_DATA_GAP：歷史公司行動調整未串接；須查明是否影響348元失效價或447.5元目標"
+            ],
+            "packet_id": "494539c86ec101b29f39365d96dea07372cff24918ad92c77045becafd42ecfc",
+            "selected_route_id": "6632d77914327199",
+            "symbol": "3680",
+            "thesis": "S05均線交叉已觸發；盤中收復358.5元前高，收到的11:54至13:12完成分鐘多在374.5至376.5元附近，支持繼續研究既有368元限價、2股、348元失效、447.5元目標的回測路徑。該路徑費後獲利150.371元、報酬20.38%、報酬風險比3.10；同意研究此計畫不等於同意送單或預測五日內到價。",
+            "verdict": "RESEARCH",
+            "wait_conditions": [
+              "價格回到368元時，核對當時收到的完成分鐘及即時報價是否仍支持358.5元前高已收復的形態；若跌破348元，原路徑失效。",
+              "若報價或公司行動查核改變原路徑的入場、失效或目標依據，依原系統重新計算及審查。"
+            ]
+          }
+        ],
+        "role": "challenger"
+      }
+    },
+    {
+      "at": "2026-11-30T13:25:12.493157+08:00",
+      "role": "researcher",
+      "status": "VALID",
+      "symbols": [
+        "3680"
+      ],
+      "model": "gpt-6-sol",
+      "elapsed_seconds": 31.039,
+      "prompt_version": "flow-review-v4-actionable-plan",
+      "prompt_sha256": "c56f120dc3fdb860e45d7988e767ae9e4687dc554c17502edc1d836f758bec03",
+      "answer": {
+        "opinions": [
+          {
+            "counterevidence": "完整60根日線顯示中期下跌，11/27收盤348.5低於20日均線384.175；盤中雖已站上前高358.5，最新374仍低於20日均線。兩條合格路徑要在五個交易日內達447.5，分別需上漲19.33%與21.60%、跨越2.50與2.74 ATR；55個已成熟重疊視窗的高點變幅中位數為4.93%、第75百分位為7.80%。這不是勝率或預測，但顯示目標要求明顯較高。",
+            "evidence_ids": [
+              "E_DAILY_HISTORY",
+              "E_FEATURES",
+              "E_INTRADAY",
+              "E_ECONOMICS",
+              "E_DATA_LIMITS"
+            ],
+            "execution_missing": [
+              "送單前須重新核實即時零股報價、帳戶可用資金及待成交委託；本判斷未取得之後的狀態。",
+              "須核實最新公司公告及公司行動是否改變348失效位或447.5目標的可比性。",
+              "SYSTEM_DATA_GAP：historical_corporate_action_adjustment 未串接，原始未調整日線的價位可比性尚未認證。"
+            ],
+            "packet_id": "a4361918fd6a91eb1c2fd399e34ba7126c9bff0554b5a7044aa4388c7a816f26",
+            "selected_route_id": null,
+            "symbol": "3680",
+            "thesis": "S05日線均線訊號已觸發；盤中最高377、最新374，已收復前高358.5，提供短線反彈假說。已收到12:09至13:24共60列完成分鐘彙整，多數在374至376.5附近，但僅涵蓋已收到的成交明細，不能證明全日連續站穩。375及368兩條既有路徑費後條件均合格；目前反彈相對於中期跌勢與五日目標仍需價格確認，暫不認同掛出當日限價計畫。",
+            "verdict": "WATCH",
+            "wait_conditions": [
+              "若當日後續收到的完成分鐘在重測既有前高358.5後仍收於其上，且盤中低點未跌破363.5，重審375路徑；同時觀察是否收復既有20日均線384.175。缺漏分鐘不視為連續守住。",
+              "若報價回到既有368入場價或以下，檢查其後收到的完成分鐘是否重新站回368、且盤中未跌破363.5，再重審368路徑。",
+              "若跌破348，兩條路徑的既有失效位遭破壞；若公司行動核實改變歷史價位基準，重新檢查支撐與目標的可比性。"
+            ]
+          }
+        ],
+        "role": "researcher"
+      }
+    },
+    {
+      "at": "2026-11-30T13:25:12.493157+08:00",
+      "role": "challenger",
+      "status": "VALID",
+      "symbols": [
+        "3680"
+      ],
+      "model": "gpt-6-sol",
+      "elapsed_seconds": 29.992,
+      "prompt_version": "flow-review-v4-actionable-plan",
+      "prompt_sha256": "b7c9cca33f2f266b6ce5ed69a9403b6a06aa53c4a1b6a105a3405364c5e84b50",
+      "answer": {
+        "opinions": [
+          {
+            "counterevidence": "近20日報酬為−29.24%，盤中374仍低於20日均線384.175，且447.5目標須自375或368分別上漲19.33%或21.60%、移動2.50或2.74 ATR。已成熟的5日歷史高點變幅中位數4.93%、第75百分位7.80%；重疊視窗不能當作勝率，但不足以支持在5個交易日內重到目標。",
+            "evidence_ids": [
+              "E_FEATURES",
+              "E_ECONOMICS",
+              "E_INTRADAY",
+              "E_DAILY_HISTORY",
+              "E_DATA_LIMITS"
+            ],
+            "execution_missing": [
+              "送單前重新核實即時零股報價、帳戶可用資金與委託狀態。",
+              "核實目前公司公告及可能影響支撐、目標或風險的公司行動；現有官方揭露來源並非完整新聞歷史。",
+              "SYSTEM_DATA_GAP：historical_corporate_action_adjustment 未串接，原始日線的公司行動調整尚未認證。"
+            ],
+            "packet_id": "a4361918fd6a91eb1c2fd399e34ba7126c9bff0554b5a7044aa4388c7a816f26",
+            "selected_route_id": null,
+            "symbol": "3680",
+            "thesis": "S05均線訊號已觸發；盤中已收復前一日高點358.5與5日均線，且當日低點363.5未跌破兩條合格路徑的348失效價。兩條路徑費後條件合格，但目前反彈距447.5目標較遠、384.175近端壓力尚未收復；368回測的局部形態也未由收到的完成分鐘確認，因此暫不認可掛出既有限價計畫。",
+            "verdict": "WATCH",
+            "wait_conditions": [
+              "若後續收到的完成分鐘顯示價格突破並維持在384.175之上，且回到既有375限價時仍守住358.5、當日低點未跌破348，重審375路徑及5日目標可達性。",
+              "若後續收到的完成分鐘顯示回測既有368價位後重新站上368，並維持358.5之上、當日低點未跌破348，重審368路徑；已收到的60列分鐘僅涵蓋12:09至13:24的部分成交，不能據此認定較早的回測已確認。",
+              "若當日價格跌破348，或新公司行動改變原始價位基礎，重新評估兩條路徑。"
+            ]
+          }
+        ],
+        "role": "challenger"
+      }
+    },
+    {
+      "at": "2026-11-30T13:27:08.531079+08:00",
+      "role": "researcher",
+      "status": "VALID",
+      "symbols": [
+        "3680"
+      ],
+      "model": "gpt-6-sol",
+      "elapsed_seconds": 27.353,
+      "prompt_version": "flow-review-v4-actionable-plan",
+      "prompt_sha256": "6976a7a3aec4991c7c3b9f45457dd0f1b1e40bdb3828d56675028d5eb8a93cf6",
+      "answer": {
+        "opinions": [
+          {
+            "counterevidence": "11月27日收盤348.5仍低於20日均線384.175，完整日線顯示此前持續下跌；11月30日盤中雖已站上前高358.5，但13:25已收到的完成分鐘收於371.5，低於375。兩條路徑要在五個交易日內到447.5，分別需上漲19.33%與21.60%、距目標2.50與2.74 ATR；已成熟歷史高點變幅的中位數為4.93%、第75百分位為7.80%。重疊視窗只描述歷史變幅，不是勝率。",
+            "evidence_ids": [
+              "E_FEATURES",
+              "E_DAILY_HISTORY",
+              "E_INTRADAY",
+              "E_ECONOMICS",
+              "E_DATA_LIMITS"
+            ],
+            "execution_missing": [
+              "送單前核實即時零股報價、可用資金及委託狀態；13:27報價不能代替送單時狀態。",
+              "SYSTEM_DATA_GAP：historical_corporate_action_adjustment 未串接，原始日線的支撐348、目標447.5是否受公司行動影響尚未認證。",
+              "SOURCE_DATA_GAP：current_disclosures 缺完整新聞歷史；官方現況查詢未列公告或近期公司行動，但仍須核實有無影響本計畫價位或風險的事件。"
+            ],
+            "packet_id": "4d0b11e767d0a60d2a4cf2a71a62a6e0e46d729f1c850764fda3cf73e49a5e26",
+            "selected_route_id": null,
+            "symbol": "3680",
+            "thesis": "S05均線交叉買進條件已觸發，盤中也收復前高；兩條既有路徑費後數值合格。但目前完成分鐘顯示375附近轉弱，且五日目標所需漲幅遠高於所給歷史變幅，暫待可觀測的盤中形態再審。",
+            "verdict": "WATCH",
+            "wait_conditions": [
+              "375路徑：檢查13:25之後收到的完成分鐘能否重新收在既有入場價375以上，並維持至當日交易時段結束；若盤中跌破既有失效價348，該路徑失效。",
+              "368路徑：若價格回到既有入場價368或以下，檢查其後收到的完成分鐘是否重回368以上，且盤中未跌破348；再依剩餘五日目標空間重審。",
+              "若取得顯示348支撐或447.5目標受公司行動影響的證據，重新核對原路徑；不能僅因資料補齊而批准。"
+            ]
+          }
+        ],
+        "role": "researcher"
+      }
+    },
+    {
+      "at": "2026-11-30T13:27:08.531079+08:00",
+      "role": "challenger",
+      "status": "VALID",
+      "symbols": [
+        "3680"
+      ],
+      "model": "gpt-6-sol",
+      "elapsed_seconds": 30.707,
+      "prompt_version": "flow-review-v4-actionable-plan",
+      "prompt_sha256": "f82c5f3307a6e82ce946d3b2d90690d7ea630e09f81fc11fd41778f45d77542a",
+      "answer": {
+        "opinions": [
+          {
+            "counterevidence": "完整60根日線顯示近20日跌幅29.24%，前一完成日收盤仍低於20日均線；今日盤中雖已站上前日高點358.5，仍低於20日均線384.175。當日低點363.5已跌破368，且13:25完成分鐘收371.5，較先前約375的區間轉弱。兩路徑至447.5分別需上漲19.33%及21.60%、約2.50及2.74 ATR；已成熟的五日歷史高點變幅中位數4.93%、第75百分位7.80%，不足以把期限內重到目標視為已有確認。這些重疊視窗不是勝率或預測。",
+            "evidence_ids": [
+              "E_FEATURES",
+              "E_LEVELS",
+              "E_ECONOMICS",
+              "E_DAILY_HISTORY",
+              "E_INTRADAY",
+              "E_DATA_LIMITS"
+            ],
+            "execution_missing": [
+              "送單前更新零股報價、帳戶可用資金及未結委託狀態。",
+              "SYSTEM_DATA_GAP：historical_corporate_action_adjustment未串接；原始未調整日線的支撐與目標仍須核對公司行動影響。",
+              "SOURCE_DATA_GAP：complete_news_history未完整提供；須核對可能影響本計畫風險的公司事件。"
+            ],
+            "packet_id": "4d0b11e767d0a60d2a4cf2a71a62a6e0e46d729f1c850764fda3cf73e49a5e26",
+            "selected_route_id": null,
+            "symbol": "3680",
+            "thesis": "S05日線買入條件已觸發，兩條既有路徑的費後數值均合格，盤中也已收復前日高點；但尾盤回落與368曾被跌破，使今日掛375或368限價計畫的回測形態尚待確認。這是待查證的反轉假說，尚無足以直接否定假說的反證。",
+            "verdict": "WATCH",
+            "wait_conditions": [
+              "在今日剩餘交易時間，檢查新收到的完成分鐘：375路徑須重新站上並維持375；368路徑須於觸及368後由完成分鐘顯示收復並維持368。兩者均須確認未跌破既定失效價348；若再跌破今日低點363.5，重審回測假說。",
+              "若今日未形成上述可觀測形態，取得下一次完成日線及更新後路徑時重審；公司行動或事件資料到位時，核對其是否改變原始價位的可比性與風險。"
+            ]
+          }
+        ],
+        "role": "challenger"
+      }
+    },
+    {
+      "at": "2026-11-30T13:29:05.655363+08:00",
+      "role": "researcher",
+      "status": "VALID",
+      "symbols": [
+        "3680"
+      ],
+      "model": "gpt-6-sol",
+      "elapsed_seconds": 30.973,
+      "prompt_version": "flow-review-v4-actionable-plan",
+      "prompt_sha256": "3230e2e92a3e06224e996ffd86735dc46d5ac029186982291b2bf278dc56c256",
+      "answer": {
+        "opinions": [
+          {
+            "counterevidence": "完整60根日線顯示20日跌幅29.24%，11月27日收盤仍低於MA20；今日盤中雖已收復前高與MA5，仍低於MA20。375元路徑須在5個交易日內上探447.5元，距離2.4969 ATR、需漲19.33%；368元路徑需漲21.60%。已成熟的歷史5日高點變幅中位數4.93%、第75百分位7.80%，不足以支持目前就認定目標可及。這些重疊視窗並非勝率或預測。",
+            "evidence_ids": [
+              "E_FEATURES",
+              "E_DAILY_HISTORY",
+              "E_INTRADAY",
+              "E_ECONOMICS",
+              "E_DATA_LIMITS"
+            ],
+            "execution_missing": [
+              "送單前須更新即時零股報價及帳戶可用資金、未結委託狀態。",
+              "SYSTEM_DATA_GAP：歷史公司行動調整未串接，原始未調整日線的支撐與447.5元目標尚未核實可比性。",
+              "SOURCE_DATA_GAP：目前官方揭露資料不含完整新聞歷史；須核對可能影響目標或失效價的公司事件。"
+            ],
+            "packet_id": "ea2019c75c807d509d5e3c5fe389293f99f66dd17e68e23f21958828e0a507b4",
+            "selected_route_id": null,
+            "symbol": "3680",
+            "thesis": "S05日線訊號已觸發，今日盤中價格375元高於前日高點358.5元及MA5；兩條既有路徑均通過數值條件。然而60列已收到的完成分鐘涵蓋12:11至13:28且有缺分鐘，13:25曾跌至371.5元、13:28回到375元，尚不足以確認回升可延續至5日目標，因此暫不認可當日限價計畫。",
+            "verdict": "WATCH",
+            "wait_conditions": [
+              "檢查13:28之後實際收到的完成分鐘與新報價：375元路徑須再見價格維持或收復375元，並進一步收復既有MA20 384.175元；若跌破既有失效價348元，該路徑失效。",
+              "368元拉回路徑若出現價格到達或低於368元，檢查其後收到的完成分鐘是否回升至既有375元價位；若先跌破348元，該路徑失效。",
+              "重審時核對新價格與剩餘5日目標期限，並確認公司行動是否改變348元失效價或447.5元目標的可比性。"
+            ]
+          }
+        ],
+        "role": "researcher"
+      }
+    },
+    {
+      "at": "2026-11-30T13:29:05.655363+08:00",
+      "role": "challenger",
+      "status": "VALID",
+      "symbols": [
+        "3680"
+      ],
+      "model": "gpt-6-sol",
+      "elapsed_seconds": 27.703,
+      "prompt_version": "flow-review-v4-actionable-plan",
+      "prompt_sha256": "40e3ffc26aec112e0c3ec727042b783ef9b662500d0926dd2e68181b5e839aeb",
+      "answer": {
+        "opinions": [
+          {
+            "counterevidence": "20日跌幅29.24%，盤中375元仍低於MA20的384.175元；447.5元目標距入場價2.50至2.74 ATR，須上漲19.33%至21.60%，高於已成熟五日歷史高點變幅的中位數4.93%及第75百分位7.80%。這些重疊視窗不代表勝率。已收分鐘顯示13:25曾跌至371.5元，13:28回到375元，但未涵蓋當日363.5元低點附近的回測過程。",
+            "evidence_ids": [
+              "E_FEATURES",
+              "E_LEVELS",
+              "E_ECONOMICS",
+              "E_DAILY_HISTORY",
+              "E_INTRADAY",
+              "E_DATA_LIMITS"
+            ],
+            "execution_missing": [
+              "即時行情與帳戶狀態仍須於執行前核實。",
+              "公司事件及公司行動仍須核實；官方現況揭露不含完整新聞歷史。",
+              "SYSTEM_DATA_GAP：historical_corporate_action_adjustment 未串接，原始日線的歷史價位可比性未認證。",
+              "日內分鐘彙整僅有12:11至13:28的60列已收到成交資料，連續涵蓋未認證。"
+            ],
+            "packet_id": "ea2019c75c807d509d5e3c5fe389293f99f66dd17e68e23f21958828e0a507b4",
+            "selected_route_id": null,
+            "symbol": "3680",
+            "thesis": "S05日線訊號已觸發，盤中也收復前高358.5元；兩條既有路徑均合格且費後數值達標。但MA20近端壓力、五日目標所需漲幅與已成熟歷史變幅的差距，以及368元附近回測的分鐘證據不足，使目前尚不足以同意任一路徑的當日限價計畫。",
+            "verdict": "WATCH",
+            "wait_conditions": [
+              "若評估368元路徑：當日價格再次到達368元或以下後，收到其後完成分鐘回到或維持368元以上的成交資料，且當日低點未跌破既有失效價348元，再重審原路徑與447.5元目標。",
+              "若評估375元路徑：收到完成分鐘顯示價格收復並維持既有MA20價位384.175元，再重審近端壓力及原計畫；若當日低點跌破348元，先依原規則重算路徑，不沿用本次判斷。"
+            ]
+          }
+        ],
+        "role": "challenger"
+      }
+    }
+  ],
+  "paired_reviews": [
+    {
+      "at": "2026-11-30T11:53:07.574087+08:00",
+      "validation_status": "VALID",
+      "state": "RESEARCH_WATCH",
+      "selected_route_id": null,
+      "symbol": "3680",
+      "packet_id": "409c55f6d6269bc894272507da2e51585cff355285ad2cc02e361da46fc7ad3b",
+      "completed_through": "2026-11-27",
+      "execution_context": {
+        "pricing_policy": "PLANNED_LIMIT",
+        "research_support_policy": "advisory",
+        "source": "LIVE_ACCOUNT_CONTEXT"
+      },
+      "intraday": {
+        "last_price": 375.5,
+        "bid": 375.0,
+        "ask": 376.0,
+        "low": 363.5,
+        "high": 377.0,
+        "quote_timestamp": "2026-11-30T11:51:41+08:00",
+        "session_date": "2026-11-30"
+      },
+      "history": {
+        "history_status": "RECEIVED_TICKS_PARTIAL_COVERAGE",
+        "tick_count": 321,
+        "observation_count": 1,
+        "continuous_coverage_verified": false,
+        "coverage": "RECEIVED_TICKS_ONLY_NOT_CERTIFIED_COMPLETE",
+        "storage_error": null,
+        "completed_minute_rows": 60
+      },
+      "economics": [
+        {
+          "allocation_remaining_twd": 5000.0,
+          "blockers": [],
+          "economics": {
+            "entry": 376.0,
+            "invested_twd": 377.376,
+            "modeled_loss_twd": 33.723,
+            "net_profit_twd": 65.6775,
+            "net_return": 0.174037,
+            "quantity": 1,
+            "reward_risk": 1.947558,
+            "slippage_bps_each_side": 10,
+            "spread_reserve": 1.0,
+            "stop": 348.0,
+            "target": 447.5
+          },
+          "eligible": true,
+          "entry": 376.0,
+          "existing_modeled_risk_twd": 0.0,
+          "kind": "CURRENT_ASK",
+          "route_id": "6b1396463c05df46",
+          "stop": {
+            "date": "2026-11-27",
+            "kind": "LAST_COMPLETED_LOW",
+            "known_on": "2026-11-27",
+            "price": 348.0
+          },
+          "target": {
+            "date": "2026-11-10",
+            "kind": "CONFIRMED_SWING_HIGH",
+            "known_on": "2026-11-11",
+            "price": 447.5
+          },
+          "target_distance_atr": 2.4625,
+          "target_required_return": 0.19016,
+          "waiting_for": "RESEARCH_AND_EXECUTION_DATA"
+        },
+        {
+          "allocation_remaining_twd": 5000.0,
+          "blockers": [],
+          "economics": {
+            "entry": 368.0,
+            "invested_twd": 737.736,
+            "modeled_loss_twd": 48.43,
+            "net_profit_twd": 150.371,
+            "net_return": 0.203828,
+            "quantity": 2,
+            "reward_risk": 3.104914,
+            "slippage_bps_each_side": 10,
+            "spread_reserve": 1.0,
+            "stop": 348.0,
+            "target": 447.5
+          },
+          "eligible": true,
+          "entry": 368.0,
+          "existing_modeled_risk_twd": 0.0,
+          "kind": "OBSERVED_SUPPORT_PULLBACK",
+          "route_id": "6632d77914327199",
+          "stop": {
+            "date": "2026-11-27",
+            "kind": "LAST_COMPLETED_LOW",
+            "known_on": "2026-11-27",
+            "price": 348.0
+          },
+          "target": {
+            "date": "2026-11-10",
+            "kind": "CONFIRMED_SWING_HIGH",
+            "known_on": "2026-11-11",
+            "price": 447.5
+          },
+          "target_distance_atr": 2.738,
+          "target_required_return": 0.216033,
+          "waiting_for": "PRICE_AT_OR_BELOW_ENTRY"
+        }
+      ],
+      "researcher": {
+        "counterevidence": "20日報酬為-29.24%，盤中價格仍低於MA20；11/24觸及361.5後，接續日線未延續上行。兩條路徑須於五個交易日內到447.5，分別需上漲19.02%及21.60%、距目標2.46及2.74 ATR；已成熟歷史高點變幅的中位數為4.93%、第75百分位為7.80%。重疊歷史視窗不能當作勝率，也不能據此斷言目標不可能達成。",
+        "evidence_ids": [
+          "E_FEATURES",
+          "E_DAILY_HISTORY",
+          "E_INTRADAY",
+          "E_ECONOMICS",
+          "E_DATA_LIMITS",
+          "E_LEVELS"
+        ],
+        "execution_missing": [
+          "下單前重新核實即時零股報價、可成交數量、帳戶可用資金及當前公司公告。",
+          "SYSTEM_DATA_GAP：歷史公司行動調整未串接；須核實是否有影響原始日線支撐348、目標447.5及風險計算的公司行動。",
+          "SOURCE_DATA_GAP：收到的盤中成交資料未認證涵蓋全部成交；現有60筆完成分鐘僅能支持局部盤中形態判讀。"
+        ],
+        "packet_id": "409c55f6d6269bc894272507da2e51585cff355285ad2cc02e361da46fc7ad3b",
+        "selected_route_id": null,
+        "symbol": "3680",
+        "thesis": "S05均線交叉研究訊號已觸發，盤中已站上前日高358.5；收到的10:41至11:50完成分鐘顯示局部回升，兩條既有路徑的費後數值均合格。但目前反彈仍在MA20之下，五日目標所需漲幅相對歷史變幅偏大，尚不足以同意掛出既有限價計畫。",
+        "verdict": "WATCH",
+        "wait_conditions": [
+          "2026-11-30下一批已收到的完成分鐘若顯示價格持續守住既有368及前日高358.5，並進一步收復MA20的384.175，可連同目標447.5的五日期限重新審查兩條路徑；這些條件達成不代表自動批准。",
+          "若盤中跌破既有失效價348，重審原假說及路徑風險；若歷史公司行動核實改變相關原始價位的可比性，也須重審。"
+        ]
+      },
+      "challenger": {
+        "counterevidence": "近60根完成日線顯示20日跌幅29.24%，前一收盤仍低於20日均線384.175；盤中雖已收復前高358.5，現價375.5仍在20日均線下方。376路徑至447.5須上漲19.02%、跨越2.46 ATR；368路徑須上漲21.60%、跨越2.74 ATR。已成熟的五日歷史高點變幅中位數為4.93%、第75百分位為7.80%，且視窗重疊，不能當成勝率。384.175及其上的舊價格區域構成近端壓力，期限內抵達目標的證據不足。",
+        "evidence_ids": [
+          "E_FEATURES",
+          "E_DAILY_HISTORY",
+          "E_INTRADAY",
+          "E_LEVELS",
+          "E_ECONOMICS",
+          "E_DATA_LIMITS"
+        ],
+        "execution_missing": [
+          "送單前重新核實即時零股報價與價差。",
+          "送單前重新核實公司公告及可能影響支撐、目標或風險的公司行動；目前官方現況查詢無公告，但非完整新聞歷史。",
+          "SYSTEM_DATA_GAP: historical_corporate_action_adjustment；原始未調整日線的公司行動影響尚未認證。"
+        ],
+        "packet_id": "409c55f6d6269bc894272507da2e51585cff355285ad2cc02e361da46fc7ad3b",
+        "selected_route_id": null,
+        "symbol": "3680",
+        "thesis": "S05日線訊號已觸發，盤中也已收復前日高點；兩條合格路徑的費後數值均達標。但目前反彈尚未收復20日均線，五日目標相對已成熟歷史變幅偏遠，暫不足以同意既有當日限價計畫。這是確認不足，並非假說已有明確反證。",
+        "verdict": "WATCH",
+        "wait_conditions": [
+          "檢查後續已收到的完成分鐘是否出現價格收復並維持在20日均線384.175之上，同時未跌破前日高點358.5；以收到的分鐘判斷局部形態，不將缺漏分鐘視為連續站穩。",
+          "若重新測試368路徑，觀察價格回到既有入場價368附近後，後續已收到的完成分鐘是否仍守住358.5並重新回升；跌破既有失效價348則重審該路徑。"
+        ]
+      }
+    },
+    {
+      "at": "2026-11-30T11:56:39.763647+08:00",
+      "validation_status": "VALID",
+      "state": "RESEARCH_WATCH",
+      "selected_route_id": null,
+      "symbol": "3680",
+      "packet_id": "167ec05ca50f518c84f44a49b0800dc9e1928e896f9611f61e0fbe5903f07180",
+      "completed_through": "2026-11-27",
+      "execution_context": {
+        "pricing_policy": "PLANNED_LIMIT",
+        "research_support_policy": "advisory",
+        "source": "LIVE_ACCOUNT_CONTEXT"
+      },
+      "intraday": {
+        "last_price": 375.0,
+        "bid": 374.5,
+        "ask": 375.0,
+        "low": 363.5,
+        "high": 377.0,
+        "quote_timestamp": "2026-11-30T11:55:17+08:00",
+        "session_date": "2026-11-30"
+      },
+      "history": {
+        "history_status": "RECEIVED_TICKS_PARTIAL_COVERAGE",
+        "tick_count": 329,
+        "observation_count": 3,
+        "continuous_coverage_verified": false,
+        "coverage": "RECEIVED_TICKS_ONLY_NOT_CERTIFIED_COMPLETE",
+        "storage_error": null,
+        "completed_minute_rows": 60
+      },
+      "economics": [
+        {
+          "allocation_remaining_twd": 5000.0,
+          "blockers": [],
+          "economics": {
+            "entry": 375.0,
+            "invested_twd": 376.375,
+            "modeled_loss_twd": 32.2225,
+            "net_profit_twd": 67.178,
+            "net_return": 0.178487,
+            "quantity": 1,
+            "reward_risk": 2.084817,
+            "slippage_bps_each_side": 10,
+            "spread_reserve": 0.5,
+            "stop": 348.0,
+            "target": 447.5
+          },
+          "eligible": true,
+          "entry": 375.0,
+          "existing_modeled_risk_twd": 0.0,
+          "kind": "CURRENT_ASK",
+          "route_id": "325a50b1f8297058",
+          "stop": {
+            "date": "2026-11-27",
+            "kind": "LAST_COMPLETED_LOW",
+            "known_on": "2026-11-27",
+            "price": 348.0
+          },
+          "target": {
+            "date": "2026-11-10",
+            "kind": "CONFIRMED_SWING_HIGH",
+            "known_on": "2026-11-11",
+            "price": 447.5
+          },
+          "target_distance_atr": 2.4969,
+          "target_required_return": 0.193333,
+          "waiting_for": "RESEARCH_AND_EXECUTION_DATA"
+        },
+        {
+          "allocation_remaining_twd": 5000.0,
+          "blockers": [],
+          "economics": {
+            "entry": 368.0,
+            "invested_twd": 737.736,
+            "modeled_loss_twd": 47.431,
+            "net_profit_twd": 151.37,
+            "net_return": 0.205182,
+            "quantity": 2,
+            "reward_risk": 3.191373,
+            "slippage_bps_each_side": 10,
+            "spread_reserve": 0.5,
+            "stop": 348.0,
+            "target": 447.5
+          },
+          "eligible": true,
+          "entry": 368.0,
+          "existing_modeled_risk_twd": 0.0,
+          "kind": "OBSERVED_SUPPORT_PULLBACK",
+          "route_id": "5c9010265e97458e",
+          "stop": {
+            "date": "2026-11-27",
+            "kind": "LAST_COMPLETED_LOW",
+            "known_on": "2026-11-27",
+            "price": 348.0
+          },
+          "target": {
+            "date": "2026-11-10",
+            "kind": "CONFIRMED_SWING_HIGH",
+            "known_on": "2026-11-11",
+            "price": 447.5
+          },
+          "target_distance_atr": 2.738,
+          "target_required_return": 0.216033,
+          "waiting_for": "PRICE_AT_OR_BELOW_ENTRY"
+        }
+      ],
+      "researcher": {
+        "counterevidence": "S05 均線訊號已觸發；盤中已收復前日高點 358.5，並有收到的完成分鐘顯示價格由 368 附近升至 375。惟前次急彈至 361.5 後回落，11/27 收於 348.5，且目前仍低於 MA20，反轉尚未穩固。",
+        "evidence_ids": [
+          "E_FEATURES",
+          "E_DAILY_HISTORY",
+          "E_INTRADAY",
+          "E_ECONOMICS",
+          "E_DATA_LIMITS"
+        ],
+        "execution_missing": [
+          "即時行情：11:55:17 後的零股報價及當日低點，委託前須重核。",
+          "SYSTEM_DATA_GAP：historical_corporate_action_adjustment 未串接；若期間有公司行動，原始日線的支撐與目標需重核。",
+          "SOURCE_DATA_GAP：complete_news_history 未提供；目前官方公告查無事件，但事件覆蓋不完整。"
+        ],
+        "packet_id": "167ec05ca50f518c84f44a49b0800dc9e1928e896f9611f61e0fbe5903f07180",
+        "selected_route_id": null,
+        "symbol": "3680",
+        "thesis": "WATCH。兩條合格路徑費後均達數值條件，但五個交易日內到 447.5，分別需上漲 19.33%（375 入場）及 21.60%（368 入場），距目標約 2.50／2.74 ATR；已成熟歷史高點變幅中位數 4.93%、第 75 百分位 7.80%。這些重疊視窗不是勝率或預測。盤中收復前高與 S05 訊號支持續查，但現有反彈證據尚不足以同意任一路徑的當日限價計畫。",
+        "verdict": "WATCH",
+        "wait_conditions": [
+          "取得 11:55 後的完成分鐘，核對價格能否在既有 375 入場價附近維持、回測既有 368 價位後能否收復；收到的分鐘若再跌破 368，需重審反彈假說。",
+          "更新當日低點及報價；若價格跌破既有失效價 348，推翻這兩條路徑。",
+          "若查得影響原始日線價位的公司行動，重核 348 失效價與 447.5 目標。"
+        ]
+      },
+      "challenger": {
+        "counterevidence": "近20日跌29.24%，盤中375元仍低於20日均線384.175元，且11:35觸及377元後曾回落至373元；447.5元目標距375元約2.50 ATR、須漲19.33%，距368元約2.74 ATR、須漲21.60%。兩者均遠高於已成熟五日歷史高點變幅的中位數4.93%及第75百分位7.80%；重疊視窗不能視為勝率。這削弱五日內達標的依據，但尚未明確推翻反彈假說。",
+        "evidence_ids": [
+          "E_FEATURES",
+          "E_LEVELS",
+          "E_ECONOMICS",
+          "E_DAILY_HISTORY",
+          "E_INTRADAY",
+          "E_DATA_LIMITS"
+        ],
+        "execution_missing": [
+          "送單前須重新核實即時零股報價、帳戶現金與未結委託；現有快照截至11:55:17。",
+          "SYSTEM_DATA_GAP：historical_corporate_action_adjustment 未串接，原始未調整日線的支撐與目標仍待核對。",
+          "官方當前揭露未列阻礙事件，但 complete_news_history 不完整，且 historical_corporate_actions_verified=false；須查明是否有影響既有支撐、目標或風險的公司行動。"
+        ],
+        "packet_id": "167ec05ca50f518c84f44a49b0800dc9e1928e896f9611f61e0fbe5903f07180",
+        "selected_route_id": null,
+        "symbol": "3680",
+        "thesis": "S05均線交叉條件已觸發；盤中已收復前日高358.5元及5日均線345.2元，60筆已收到的完成分鐘彙整亦顯示局部上行。不過當日368元回測後的反彈仍受384.175元均線壓制，現有證據不足以支持任一既有路徑在五日內抵達447.5元；暫不認可375元一股或368元兩股的限價計畫。",
+        "verdict": "WATCH",
+        "wait_conditions": [
+          "後續已收到的完成分鐘若顯示價格收復並維持在既有384.175元20日均線之上，且仍未跌破既有348元失效價，重審375元路徑及五日目標空間。",
+          "若回測既有368元入場價，檢查其後已收到的完成分鐘能否守住368元並再度上行；跌破348元則依既有失效條件重審。",
+          "取得可能影響原始日線價位的公司行動核對結果後，重審支撐與447.5元目標的可比性。"
+        ]
+      }
+    },
+    {
+      "at": "2026-11-30T11:58:30.666240+08:00",
+      "validation_status": "VALID",
+      "state": "RESEARCH_WATCH",
+      "selected_route_id": null,
+      "symbol": "3680",
+      "packet_id": "df179578d52ad60507bc4af58dec99f9aecaf8c77e97934dbee9006ade38ebe0",
+      "completed_through": "2026-11-27",
+      "execution_context": {
+        "pricing_policy": "PLANNED_LIMIT",
+        "research_support_policy": "advisory",
+        "source": "LIVE_ACCOUNT_CONTEXT"
+      },
+      "intraday": {
+        "last_price": 374.5,
+        "bid": 374.0,
+        "ask": 375.0,
+        "low": 363.5,
+        "high": 377.0,
+        "quote_timestamp": "2026-11-30T11:57:22+08:00",
+        "session_date": "2026-11-30"
+      },
+      "history": {
+        "history_status": "RECEIVED_TICKS_PARTIAL_COVERAGE",
+        "tick_count": 331,
+        "observation_count": 4,
+        "continuous_coverage_verified": false,
+        "coverage": "RECEIVED_TICKS_ONLY_NOT_CERTIFIED_COMPLETE",
+        "storage_error": null,
+        "completed_minute_rows": 60
+      },
+      "economics": [
+        {
+          "allocation_remaining_twd": 5000.0,
+          "blockers": [],
+          "economics": {
+            "entry": 375.0,
+            "invested_twd": 376.375,
+            "modeled_loss_twd": 32.722,
+            "net_profit_twd": 66.6785,
+            "net_return": 0.17716,
+            "quantity": 1,
+            "reward_risk": 2.037727,
+            "slippage_bps_each_side": 10,
+            "spread_reserve": 1.0,
+            "stop": 348.0,
+            "target": 447.5
+          },
+          "eligible": true,
+          "entry": 375.0,
+          "existing_modeled_risk_twd": 0.0,
+          "kind": "CURRENT_ASK",
+          "route_id": "3629dba98412bddb",
+          "stop": {
+            "date": "2026-11-27",
+            "kind": "LAST_COMPLETED_LOW",
+            "known_on": "2026-11-27",
+            "price": 348.0
+          },
+          "target": {
+            "date": "2026-11-10",
+            "kind": "CONFIRMED_SWING_HIGH",
+            "known_on": "2026-11-11",
+            "price": 447.5
+          },
+          "target_distance_atr": 2.4969,
+          "target_required_return": 0.193333,
+          "waiting_for": "RESEARCH_AND_EXECUTION_DATA"
+        },
+        {
+          "allocation_remaining_twd": 5000.0,
+          "blockers": [],
+          "economics": {
+            "entry": 368.0,
+            "invested_twd": 737.736,
+            "modeled_loss_twd": 48.43,
+            "net_profit_twd": 150.371,
+            "net_return": 0.203828,
+            "quantity": 2,
+            "reward_risk": 3.104914,
+            "slippage_bps_each_side": 10,
+            "spread_reserve": 1.0,
+            "stop": 348.0,
+            "target": 447.5
+          },
+          "eligible": true,
+          "entry": 368.0,
+          "existing_modeled_risk_twd": 0.0,
+          "kind": "OBSERVED_SUPPORT_PULLBACK",
+          "route_id": "6632d77914327199",
+          "stop": {
+            "date": "2026-11-27",
+            "kind": "LAST_COMPLETED_LOW",
+            "known_on": "2026-11-27",
+            "price": 348.0
+          },
+          "target": {
+            "date": "2026-11-10",
+            "kind": "CONFIRMED_SWING_HIGH",
+            "known_on": "2026-11-11",
+            "price": 447.5
+          },
+          "target_distance_atr": 2.738,
+          "target_required_return": 0.216033,
+          "waiting_for": "PRICE_AT_OR_BELOW_ENTRY"
+        }
+      ],
+      "researcher": {
+        "counterevidence": "雖然盤中已收復前高358.5，且10:50至11:56收到60列完成分鐘資料，股價仍低於MA20 384.175；近20日跌幅29.24%。兩條路徑均以五個交易日內重到447.5為目標，所需漲幅分別為19.33%與21.60%，距離分別為2.50與2.74 ATR，明顯高於55個已成熟重疊視窗的高點變幅中位數4.93%及第75百分位7.80%。這些視窗不是勝率，也不足以直接否定反彈假說。",
+        "evidence_ids": [
+          "E_FEATURES",
+          "E_LEVELS",
+          "E_ECONOMICS",
+          "E_DAILY_HISTORY",
+          "E_INTRADAY",
+          "E_DATA_LIMITS"
+        ],
+        "execution_missing": [
+          "即時零股報價與帳戶可用資金、持倉及未結委託須於執行前重新核實。",
+          "SOURCE_DATA_GAP：官方現況揭露未涵蓋完整新聞歷史；需核實是否有影響支撐、目標或五日風險的公司事件。",
+          "SYSTEM_DATA_GAP：historical_corporate_action_adjustment 未串接，原始未調整日線尚未認證；需核實相關公司行動是否改變既有價位的可比性。"
+        ],
+        "packet_id": "df179578d52ad60507bc4af58dec99f9aecaf8c77e97934dbee9006ade38ebe0",
+        "selected_route_id": null,
+        "symbol": "3680",
+        "thesis": "S05均線交叉買進條件已觸發，配置比例為20%；盤中收復前高支持短線反彈研究。兩條既有路徑費後數值均合格，但目前價格進展尚不足以支持五日內抵達447.5的假說，因此暫不認同掛出375限價計畫。",
+        "verdict": "WATCH",
+        "wait_conditions": [
+          "375路徑：後續收到的完成分鐘資料若顯示價格由375附近推進並收復MA20 384.175，且期間未跌破348，重審五日目標的可達性；若跌破348，該路徑失效。",
+          "368路徑：若盤中回測至368或以下，後續收到的完成分鐘資料顯示重新站回368並向375推進，且未跌破348，重審該既有路徑；若跌破348，該路徑失效。"
+        ]
+      },
+      "challenger": {
+        "counterevidence": "S05 均線交叉訊號已觸發；盤中價格已站上前日高點，已收到的完成分鐘顯示一段上行，兩條路徑均通過既定費後與風險數值檢查。這支持續查，尚無明確證據推翻反彈假說。",
+        "evidence_ids": [
+          "E_FEATURES",
+          "E_LEVELS",
+          "E_ECONOMICS",
+          "E_DATA_LIMITS",
+          "E_DAILY_HISTORY",
+          "E_INTRADAY"
+        ],
+        "execution_missing": [
+          "送單前須更新即時零股報價及帳戶可用資金、未結委託狀態。",
+          "SYSTEM_DATA_GAP：historical_corporate_action_adjustment 未串接；原始未調整日線可能影響支撐與目標的可比性。",
+          "官方現況揭露未涵蓋完整新聞歷史；須查核是否有影響本計畫支撐、目標或風險的公司事件。"
+        ],
+        "packet_id": "df179578d52ad60507bc4af58dec99f9aecaf8c77e97934dbee9006ade38ebe0",
+        "selected_route_id": null,
+        "symbol": "3680",
+        "thesis": "反彈已有盤中證據，但尚不足以同意當日限價計畫。375 路徑須在五個交易日內上行 2.4969 ATR、19.33%；368 路徑須上行 2.738 ATR、21.60%。已成熟歷史五日高點變幅的中位數為 4.93%、第 75 百分位為 7.80%；重疊視窗僅供幅度比較，並非勝率。盤中雖收復前日高點，仍低於 384.175 的 MA20；375 附近曾升至 377 後回落，368 的回測也尚未出現。已收到 10:50–11:56 的 60 列完成分鐘可評估局部上行，但不能證明全時段連續站穩。",
+        "verdict": "WATCH",
+        "wait_conditions": [
+          "後續收到的完成分鐘顯示 375 附近能維持，並重新接近或收復既有 MA20 384.175，且盤中低點未跌破既定失效價 348 時，重審 375 路徑。",
+          "若價格回到既有 368 限價，觀察其後收到的完成分鐘是否守住 368；跌破既定失效價 348 則該路徑失效。重審時仍須檢查五日內至 447.5 的幅度是否有更充分的價格證據。"
+        ]
+      }
+    },
+    {
+      "at": "2026-11-30T12:00:33.041801+08:00",
+      "validation_status": "VALID",
+      "state": "RESEARCH_WATCH",
+      "selected_route_id": null,
+      "symbol": "3680",
+      "packet_id": "2eda25ec2d6d4b743efee01e26e5903c10ed61531365241be66d208aa0ba14d7",
+      "completed_through": "2026-11-27",
+      "execution_context": {
+        "pricing_policy": "PLANNED_LIMIT",
+        "research_support_policy": "advisory",
+        "source": "LIVE_ACCOUNT_CONTEXT"
+      },
+      "intraday": {
+        "last_price": 375.0,
+        "bid": 375.0,
+        "ask": 375.5,
+        "low": 363.5,
+        "high": 377.0,
+        "quote_timestamp": "2026-11-30T11:59:03+08:00",
+        "session_date": "2026-11-30"
+      },
+      "history": {
+        "history_status": "RECEIVED_TICKS_PARTIAL_COVERAGE",
+        "tick_count": 333,
+        "observation_count": 5,
+        "continuous_coverage_verified": false,
+        "coverage": "RECEIVED_TICKS_ONLY_NOT_CERTIFIED_COMPLETE",
+        "storage_error": null,
+        "completed_minute_rows": 60
+      },
+      "economics": [
+        {
+          "allocation_remaining_twd": 5000.0,
+          "blockers": [],
+          "economics": {
+            "entry": 375.5,
+            "invested_twd": 376.8755,
+            "modeled_loss_twd": 32.723,
+            "net_profit_twd": 66.6775,
+            "net_return": 0.176922,
+            "quantity": 1,
+            "reward_risk": 2.037634,
+            "slippage_bps_each_side": 10,
+            "spread_reserve": 0.5,
+            "stop": 348.0,
+            "target": 447.5
+          },
+          "eligible": true,
+          "entry": 375.5,
+          "existing_modeled_risk_twd": 0.0,
+          "kind": "CURRENT_ASK",
+          "route_id": "e9ee781fced67bfa",
+          "stop": {
+            "date": "2026-11-27",
+            "kind": "LAST_COMPLETED_LOW",
+            "known_on": "2026-11-27",
+            "price": 348.0
+          },
+          "target": {
+            "date": "2026-11-10",
+            "kind": "CONFIRMED_SWING_HIGH",
+            "known_on": "2026-11-11",
+            "price": 447.5
+          },
+          "target_distance_atr": 2.4797,
+          "target_required_return": 0.191744,
+          "waiting_for": "RESEARCH_AND_EXECUTION_DATA"
+        },
+        {
+          "allocation_remaining_twd": 5000.0,
+          "blockers": [],
+          "economics": {
+            "entry": 368.0,
+            "invested_twd": 737.736,
+            "modeled_loss_twd": 47.431,
+            "net_profit_twd": 151.37,
+            "net_return": 0.205182,
+            "quantity": 2,
+            "reward_risk": 3.191373,
+            "slippage_bps_each_side": 10,
+            "spread_reserve": 0.5,
+            "stop": 348.0,
+            "target": 447.5
+          },
+          "eligible": true,
+          "entry": 368.0,
+          "existing_modeled_risk_twd": 0.0,
+          "kind": "OBSERVED_SUPPORT_PULLBACK",
+          "route_id": "5c9010265e97458e",
+          "stop": {
+            "date": "2026-11-27",
+            "kind": "LAST_COMPLETED_LOW",
+            "known_on": "2026-11-27",
+            "price": 348.0
+          },
+          "target": {
+            "date": "2026-11-10",
+            "kind": "CONFIRMED_SWING_HIGH",
+            "known_on": "2026-11-11",
+            "price": 447.5
+          },
+          "target_distance_atr": 2.738,
+          "target_required_return": 0.216033,
+          "waiting_for": "PRICE_AT_OR_BELOW_ENTRY"
+        }
+      ],
+      "researcher": {
+        "counterevidence": "20日報酬為-29.24%，盤中仍低於MA20；447.5目標須自368上漲21.60%、約2.74 ATR，明顯高於已成熟五日歷史高點變幅的中位數4.93%及第75百分位7.80%。這些重疊視窗只描述歷史，不能視為勝率或期限內達標預測。",
+        "evidence_ids": [
+          "E_DAILY_HISTORY",
+          "E_FEATURES",
+          "E_LEVELS",
+          "E_ECONOMICS",
+          "E_INTRADAY",
+          "E_DATA_LIMITS"
+        ],
+        "execution_missing": [
+          "即時核對零股報價與帳戶可用資金、未結委託及股數。",
+          "SOURCE_DATA_GAP：官方現況揭露不含完整新聞歷史；核對是否有影響支撐、目標或風險的公司事件。",
+          "SYSTEM_DATA_GAP：historical_corporate_action_adjustment未串接，原始未調整日線的價位基礎尚未認證。"
+        ],
+        "packet_id": "2eda25ec2d6d4b743efee01e26e5903c10ed61531365241be66d208aa0ba14d7",
+        "selected_route_id": "5c9010265e97458e",
+        "symbol": "3680",
+        "thesis": "S05日線買進條件已觸發；盤中價格收復前日高點358.5，已收到的完成分鐘顯示368附近成交後走高，至11:58仍在375附近，支持繼續研究反彈假說。認可既有當日368限價、2股、348失效、447.5目標及五個交易日研究期限；現價375未回到限價不妨礙先評估掛單。目標距離偏遠，須持續留意反證。",
+        "verdict": "RESEARCH",
+        "wait_conditions": [
+          "若當日再觸及368，核對新收到的完成分鐘與即時報價；若跌破348，重審並視為本路徑失效。",
+          "若報價、可買股數或公司行動資訊改變既有計畫的價位基礎與風險，重新取價及審核。"
+        ]
+      },
+      "challenger": {
+        "counterevidence": "近20日報酬為-29.24%，盤中375仍低於MA20的384.175，且MA20是目標前的近端壓力。兩條路徑須在五個交易日內分別上漲19.17%及21.60%、走約2.48及2.74個ATR；已成熟歷史五日高點變幅中位數4.93%、第75百分位7.80%。這些重疊視窗不是勝率，也不能證明目標不可能達到。",
+        "evidence_ids": [
+          "E_FEATURES",
+          "E_LEVELS",
+          "E_ECONOMICS",
+          "E_DAILY_HISTORY",
+          "E_INTRADAY",
+          "E_DATA_LIMITS"
+        ],
+        "execution_missing": [
+          "即時行情：執行前須更新375.5賣價、375成交價及當日高低點，並依原系統重算。",
+          "帳戶狀態：執行前須核實可用資金、配置與未結委託。",
+          "公司事件：執行前更新官方公告與近期公司行動；目前來源並非完整新聞歷史。",
+          "SYSTEM_DATA_GAP：historical_corporate_action_adjustment 未串接，原始未調整日線的歷史價位尚未核實公司行動影響。"
+        ],
+        "packet_id": "2eda25ec2d6d4b743efee01e26e5903c10ed61531365241be66d208aa0ba14d7",
+        "selected_route_id": null,
+        "symbol": "3680",
+        "thesis": "S05日線均線交叉已觸發，盤中已收復前日高358.5；兩條既有路徑均合格且費後經濟條件達標。但375.5限價路徑面臨近端MA20壓力，368回測路徑尚需觀察再次回測後的承接；五日目標所需漲幅也明顯高於給定歷史描述。目前宜續查，尚不足以同意掛出任一路徑的完整限價計畫。",
+        "verdict": "WATCH",
+        "wait_conditions": [
+          "375.5路徑：觀察已收到的完成分鐘能否收復384.175，後續可得分鐘仍守住該價位，且日內低點未跌破348；再重審既有375.5入場、1股、348失效、447.5目標。",
+          "368路徑：若價格再次回測368，觀察已收到的完成分鐘是否收回並守住368，且日內低點未跌破348；再重審既有368入場、2股、348失效、447.5目標。",
+          "若日內價格跌破348、出現影響歷史價位的公司行動，或更新後的報價與股數改變，立即按原規則重審。"
+        ]
+      }
+    },
+    {
+      "at": "2026-11-30T12:02:12.774939+08:00",
+      "validation_status": "VALID",
+      "state": "RESEARCH_WATCH",
+      "selected_route_id": null,
+      "symbol": "3680",
+      "packet_id": "b6b4ec938c29fcb62fa4620a690e680e4dde56e153ab28e29c0ae0edf4c18ccf",
+      "completed_through": "2026-11-27",
+      "execution_context": {
+        "pricing_policy": "PLANNED_LIMIT",
+        "research_support_policy": "advisory",
+        "source": "LIVE_ACCOUNT_CONTEXT"
+      },
+      "intraday": {
+        "last_price": 374.5,
+        "bid": 374.5,
+        "ask": 375.5,
+        "low": 363.5,
+        "high": 377.0,
+        "quote_timestamp": "2026-11-30T12:01:08+08:00",
+        "session_date": "2026-11-30"
+      },
+      "history": {
+        "history_status": "RECEIVED_TICKS_PARTIAL_COVERAGE",
+        "tick_count": 335,
+        "observation_count": 6,
+        "continuous_coverage_verified": false,
+        "coverage": "RECEIVED_TICKS_ONLY_NOT_CERTIFIED_COMPLETE",
+        "storage_error": null,
+        "completed_minute_rows": 60
+      },
+      "economics": [
+        {
+          "allocation_remaining_twd": 5000.0,
+          "blockers": [],
+          "economics": {
+            "entry": 375.5,
+            "invested_twd": 376.8755,
+            "modeled_loss_twd": 33.2225,
+            "net_profit_twd": 66.178,
+            "net_return": 0.175596,
+            "quantity": 1,
+            "reward_risk": 1.991963,
+            "slippage_bps_each_side": 10,
+            "spread_reserve": 1.0,
+            "stop": 348.0,
+            "target": 447.5
+          },
+          "eligible": true,
+          "entry": 375.5,
+          "existing_modeled_risk_twd": 0.0,
+          "kind": "CURRENT_ASK",
+          "route_id": "9946fb4910909717",
+          "stop": {
+            "date": "2026-11-27",
+            "kind": "LAST_COMPLETED_LOW",
+            "known_on": "2026-11-27",
+            "price": 348.0
+          },
+          "target": {
+            "date": "2026-11-10",
+            "kind": "CONFIRMED_SWING_HIGH",
+            "known_on": "2026-11-11",
+            "price": 447.5
+          },
+          "target_distance_atr": 2.4797,
+          "target_required_return": 0.191744,
+          "waiting_for": "RESEARCH_AND_EXECUTION_DATA"
+        },
+        {
+          "allocation_remaining_twd": 5000.0,
+          "blockers": [],
+          "economics": {
+            "entry": 368.0,
+            "invested_twd": 737.736,
+            "modeled_loss_twd": 48.43,
+            "net_profit_twd": 150.371,
+            "net_return": 0.203828,
+            "quantity": 2,
+            "reward_risk": 3.104914,
+            "slippage_bps_each_side": 10,
+            "spread_reserve": 1.0,
+            "stop": 348.0,
+            "target": 447.5
+          },
+          "eligible": true,
+          "entry": 368.0,
+          "existing_modeled_risk_twd": 0.0,
+          "kind": "OBSERVED_SUPPORT_PULLBACK",
+          "route_id": "6632d77914327199",
+          "stop": {
+            "date": "2026-11-27",
+            "kind": "LAST_COMPLETED_LOW",
+            "known_on": "2026-11-27",
+            "price": 348.0
+          },
+          "target": {
+            "date": "2026-11-10",
+            "kind": "CONFIRMED_SWING_HIGH",
+            "known_on": "2026-11-11",
+            "price": 447.5
+          },
+          "target_distance_atr": 2.738,
+          "target_required_return": 0.216033,
+          "waiting_for": "PRICE_AT_OR_BELOW_ENTRY"
+        }
+      ],
+      "researcher": {
+        "counterevidence": "近20日報酬為負29.24%，盤中仍低於20日均線384.175。兩條路徑須在5個交易日內上漲約19.17%或21.60%、跨越2.48或2.74個ATR；已成熟歷史高點變幅的中位數為4.93%、第75百分位為7.80%。盤中觸及377後回落，尚不足以確認反轉可延續至447.5；重疊歷史視窗不能視為勝率。",
+        "evidence_ids": [
+          "E_FEATURES",
+          "E_DAILY_HISTORY",
+          "E_INTRADAY",
+          "E_ECONOMICS",
+          "E_DATA_LIMITS"
+        ],
+        "execution_missing": [
+          "送單前須重新核實即時零股報價與帳戶可用資金、委託狀態。",
+          "SYSTEM_DATA_GAP：historical_corporate_action_adjustment 未串接，原始未調整歷史價位的可比性未認證；須核對是否有影響348失效價或447.5目標價的公司行動。",
+          "SOURCE_DATA_GAP：current_disclosures 不涵蓋完整新聞歷史；須核對是否有影響本計畫的未納入公司事件。"
+        ],
+        "packet_id": "b6b4ec938c29fcb62fa4620a690e680e4dde56e153ab28e29c0ae0edf4c18ccf",
+        "selected_route_id": null,
+        "symbol": "3680",
+        "thesis": "S05均線交叉買進條件已觸發，盤中價格也已收復前日高點358.5。已收到10:53至12:00的60筆完成分鐘彙整，顯示價格自368附近升至377後回到374.5；資料涵蓋不完整，不能據此認定連續站穩。兩條路徑數值合格，但目前價格延續證據尚不足以支持掛出以447.5為五日目標的既有限價計畫。",
+        "verdict": "WATCH",
+        "wait_conditions": [
+          "當日後續已收到的完成分鐘若重新突破377，並在其後完成分鐘維持於既有入場價375.5以上，重審375.5、1股路徑；若回落至348以下，該路徑失效。",
+          "若價格回到368或以下，觀察其後已收到的完成分鐘能否重新收復368，且當日低點維持在348以上，再重審368、2股路徑；若跌破348，該路徑失效。",
+          "任一路徑重審時，仍須檢查距447.5目標的剩餘幅度及五日有效期，不能僅憑曾觸及目標價位判定可達。"
+        ]
+      },
+      "challenger": {
+        "counterevidence": "近20日跌幅29.24%，盤中仍低於MA20的384.175；上探377後，12:00完成分鐘收374.5。兩條路徑須在5個交易日內上漲19.17%或21.60%才能到447.5，均高於55個重疊歷史視窗的高點變幅第75百分位7.80%；這是目標可達性的疑慮，並非勝率或假說已失效的證明。",
+        "evidence_ids": [
+          "E_FEATURES",
+          "E_ECONOMICS",
+          "E_DAILY_HISTORY",
+          "E_INTRADAY",
+          "E_DATA_LIMITS"
+        ],
+        "execution_missing": [
+          "送單前更新即時零股報價與帳戶狀態。",
+          "SYSTEM_DATA_GAP：歷史公司行動調整未串接，原始日線與支撐、目標的可比性尚未核實。",
+          "SOURCE_DATA_GAP：官方現況揭露不涵蓋完整新聞歷史；須核對是否有影響本計畫價位或風險的公司事件。"
+        ],
+        "packet_id": "b6b4ec938c29fcb62fa4620a690e680e4dde56e153ab28e29c0ae0edf4c18ccf",
+        "selected_route_id": null,
+        "symbol": "3680",
+        "thesis": "S05買進條件已觸發，盤中也已收復前高358.5與MA5；但377之後的完成分鐘未延續突破，且447.5在期限內的距離偏大。現有資料尚不足以同意任一既有當日限價計畫。",
+        "verdict": "WATCH",
+        "wait_conditions": [
+          "若12:00後收到的完成分鐘重新站上375.5並突破377，且後續收到的完成分鐘未立即跌回375.5以下，重審375.5路徑；同時檢查384.175近端壓力與五日目標距離。",
+          "若價格回測368，收到的完成分鐘顯示跌至368或以下後再收回368，且當日低點仍高於既有失效價348，重審368路徑；若跌破348，依既有失效條件排除。"
+        ]
+      }
+    },
+    {
+      "at": "2026-11-30T12:24:41.405527+08:00",
+      "validation_status": "VALID",
+      "state": "RESEARCH_WATCH",
+      "selected_route_id": null,
+      "symbol": "3680",
+      "packet_id": "fc86b1a306fccd7ed23ae0f8e52b0857b1586d3bb3837d4ed105cc130c324398",
+      "completed_through": "2026-11-27",
+      "execution_context": {
+        "pricing_policy": "PLANNED_LIMIT",
+        "research_support_policy": "advisory",
+        "source": "LIVE_ACCOUNT_CONTEXT"
+      },
+      "intraday": {
+        "last_price": 375.5,
+        "bid": 375.5,
+        "ask": 376.5,
+        "low": 363.5,
+        "high": 377.0,
+        "quote_timestamp": "2026-11-30T12:23:29+08:00",
+        "session_date": "2026-11-30"
+      },
+      "history": {
+        "history_status": "RECEIVED_TICKS_PARTIAL_COVERAGE",
+        "tick_count": 372,
+        "observation_count": 7,
+        "continuous_coverage_verified": false,
+        "coverage": "RECEIVED_TICKS_ONLY_NOT_CERTIFIED_COMPLETE",
+        "storage_error": null,
+        "completed_minute_rows": 60
+      },
+      "economics": [
+        {
+          "allocation_remaining_twd": 5000.0,
+          "blockers": [],
+          "economics": {
+            "entry": 376.5,
+            "invested_twd": 377.8765,
+            "modeled_loss_twd": 34.2235,
+            "net_profit_twd": 65.177,
+            "net_return": 0.172482,
+            "quantity": 1,
+            "reward_risk": 1.904452,
+            "slippage_bps_each_side": 10,
+            "spread_reserve": 1.0,
+            "stop": 348.0,
+            "target": 447.5
+          },
+          "eligible": true,
+          "entry": 376.5,
+          "existing_modeled_risk_twd": 0.0,
+          "kind": "CURRENT_ASK",
+          "route_id": "ef50ca8ed8f7302c",
+          "stop": {
+            "date": "2026-11-27",
+            "kind": "LAST_COMPLETED_LOW",
+            "known_on": "2026-11-27",
+            "price": 348.0
+          },
+          "target": {
+            "date": "2026-11-10",
+            "kind": "CONFIRMED_SWING_HIGH",
+            "known_on": "2026-11-11",
+            "price": 447.5
+          },
+          "target_distance_atr": 2.4453,
+          "target_required_return": 0.188579,
+          "waiting_for": "RESEARCH_AND_EXECUTION_DATA"
+        },
+        {
+          "allocation_remaining_twd": 5000.0,
+          "blockers": [],
+          "economics": {
+            "entry": 368.0,
+            "invested_twd": 737.736,
+            "modeled_loss_twd": 48.43,
+            "net_profit_twd": 150.371,
+            "net_return": 0.203828,
+            "quantity": 2,
+            "reward_risk": 3.104914,
+            "slippage_bps_each_side": 10,
+            "spread_reserve": 1.0,
+            "stop": 348.0,
+            "target": 447.5
+          },
+          "eligible": true,
+          "entry": 368.0,
+          "existing_modeled_risk_twd": 0.0,
+          "kind": "OBSERVED_SUPPORT_PULLBACK",
+          "route_id": "6632d77914327199",
+          "stop": {
+            "date": "2026-11-27",
+            "kind": "LAST_COMPLETED_LOW",
+            "known_on": "2026-11-27",
+            "price": 348.0
+          },
+          "target": {
+            "date": "2026-11-10",
+            "kind": "CONFIRMED_SWING_HIGH",
+            "known_on": "2026-11-11",
+            "price": 447.5
+          },
+          "target_distance_atr": 2.738,
+          "target_required_return": 0.216033,
+          "waiting_for": "PRICE_AT_OR_BELOW_ENTRY"
+        }
+      ],
+      "researcher": {
+        "counterevidence": "盤中已收復前高358.5，但仍低於MA20的384.175。兩路徑須在五個交易日內上達447.5：分別需上漲18.86%與21.60%、跨越2.45與2.74個ATR，均遠高於55個成熟歷史視窗的高點變幅第75百分位7.80%；這些重疊視窗不是勝率預測。368路徑雖仍合格，今日低點363.5已穿過368，現有完成分鐘未涵蓋當時的回測。",
+        "evidence_ids": [
+          "E_FEATURES",
+          "E_ECONOMICS",
+          "E_INTRADAY",
+          "E_DAILY_HISTORY",
+          "E_DATA_LIMITS"
+        ],
+        "execution_missing": [
+          "送單前核實即時零股報價、可用資金及未結委託。",
+          "SYSTEM_DATA_GAP：historical_corporate_action_adjustment 未串接，原始未調整日線的支撐與目標仍待核實。",
+          "SOURCE_DATA_GAP：complete_news_history 未由現況公告來源完整提供；核實可能影響支撐、目標或風險的公司事件。"
+        ],
+        "packet_id": "fc86b1a306fccd7ed23ae0f8e52b0857b1586d3bb3837d4ed105cc130c324398",
+        "selected_route_id": null,
+        "symbol": "3680",
+        "thesis": "S05日線均線交叉已觸發，盤中價格及11:11至12:22已收到的60筆完成分鐘支持局部收復前高；但在MA20下方，五日目標所需變幅偏大，現階段不足以同意任一既有限價計畫。分鐘資料僅涵蓋已收到的成交，不能視為全日連續成交證明。",
+        "verdict": "WATCH",
+        "wait_conditions": [
+          "就376.5路徑，重審已收到的後續完成分鐘能否站上既有MA20 384.175、維持在前高358.5之上，並檢查朝447.5推進的價格證據；若跌破既有失效價348，該路徑失效。",
+          "就368路徑，若價格回到368，檢查其後完成分鐘能否重新站回368且不跌破既有失效價348；跌破348則該路徑失效。"
+        ]
+      },
+      "challenger": {
+        "counterevidence": "20日報酬為-29.24%，盤中仍低於MA20的384.175；11:34至11:35曾成交376.5至377，但其後已收到的完成分鐘多在其下，12:22收375.5。376.5路徑距447.5目標為2.4453 ATR、需上漲18.86%；368路徑為2.738 ATR、需上漲21.60%，均明顯高於已成熟五日歷史高點變幅的中位數4.93%與第75百分位7.80%。這些重疊視窗不能當作勝率；目前也沒有足以否定反彈假說的明確反證。",
+        "evidence_ids": [
+          "E_FEATURES",
+          "E_LEVELS",
+          "E_ECONOMICS",
+          "E_DAILY_HISTORY",
+          "E_INTRADAY",
+          "E_DATA_LIMITS"
+        ],
+        "execution_missing": [
+          "送單前須重核即時零股報價、帳戶與委託狀態。",
+          "SYSTEM_DATA_GAP：historical_corporate_action_adjustment未串接；若曾有影響原始未調整價格的公司行動，須核對348失效位與447.5目標的可比性。",
+          "SOURCE_DATA_GAP：官方現況揭露未涵蓋完整新聞歷史；須查核有無影響本計畫風險的近期事件。",
+          "盤中成交彙整僅有已收到的60列完成分鐘，11:11至12:22間有缺分鐘，不能據此認定全時段連續站穩。"
+        ],
+        "packet_id": "fc86b1a306fccd7ed23ae0f8e52b0857b1586d3bb3837d4ed105cc130c324398",
+        "selected_route_id": null,
+        "symbol": "3680",
+        "thesis": "S05均線訊號已觸發，盤中也已站上前高358.5與MA5；但在MA20壓力前，現有完成分鐘尚不足以支持376.5當日限價計畫的持續突破，五日內到達447.5所需變幅亦遠超所給歷史高點變幅。368回測路徑有合格數值條件，仍需可觀測的回測反彈形態。",
+        "verdict": "WATCH",
+        "wait_conditions": [
+          "若後續已收到的完成分鐘在376.5及MA20 384.175之上收盤，且盤中未跌破既有348失效位，重審376.5路徑及其至447.5的五日期限。",
+          "若價格再回測既有368入場位，於已收到的完成分鐘呈現回升且盤中未跌破348，重審368路徑；跌破348則重審原失效條件。"
+        ]
+      }
+    },
+    {
+      "at": "2026-11-30T12:26:42.694094+08:00",
+      "validation_status": "VALID",
+      "state": "RESEARCH_WATCH",
+      "selected_route_id": null,
+      "symbol": "3680",
+      "packet_id": "42c0660341e34400d5f7e45a5cd8a0d38d54ac2d364a2f1a5de66df3b522cc1a",
+      "completed_through": "2026-11-27",
+      "execution_context": {
+        "pricing_policy": "PLANNED_LIMIT",
+        "research_support_policy": "advisory",
+        "source": "LIVE_ACCOUNT_CONTEXT"
+      },
+      "intraday": {
+        "last_price": 376.5,
+        "bid": 376.0,
+        "ask": 376.5,
+        "low": 363.5,
+        "high": 377.0,
+        "quote_timestamp": "2026-11-30T12:25:14+08:00",
+        "session_date": "2026-11-30"
+      },
+      "history": {
+        "history_status": "RECEIVED_TICKS_PARTIAL_COVERAGE",
+        "tick_count": 374,
+        "observation_count": 8,
+        "continuous_coverage_verified": false,
+        "coverage": "RECEIVED_TICKS_ONLY_NOT_CERTIFIED_COMPLETE",
+        "storage_error": null,
+        "completed_minute_rows": 60
+      },
+      "economics": [
+        {
+          "allocation_remaining_twd": 5000.0,
+          "blockers": [],
+          "economics": {
+            "entry": 376.5,
+            "invested_twd": 377.8765,
+            "modeled_loss_twd": 33.724,
+            "net_profit_twd": 65.6765,
+            "net_return": 0.173804,
+            "quantity": 1,
+            "reward_risk": 1.947471,
+            "slippage_bps_each_side": 10,
+            "spread_reserve": 0.5,
+            "stop": 348.0,
+            "target": 447.5
+          },
+          "eligible": true,
+          "entry": 376.5,
+          "existing_modeled_risk_twd": 0.0,
+          "kind": "CURRENT_ASK",
+          "route_id": "dedcdb8f8993fd50",
+          "stop": {
+            "date": "2026-11-27",
+            "kind": "LAST_COMPLETED_LOW",
+            "known_on": "2026-11-27",
+            "price": 348.0
+          },
+          "target": {
+            "date": "2026-11-10",
+            "kind": "CONFIRMED_SWING_HIGH",
+            "known_on": "2026-11-11",
+            "price": 447.5
+          },
+          "target_distance_atr": 2.4453,
+          "target_required_return": 0.188579,
+          "waiting_for": "RESEARCH_AND_EXECUTION_DATA"
+        },
+        {
+          "allocation_remaining_twd": 5000.0,
+          "blockers": [],
+          "economics": {
+            "entry": 368.0,
+            "invested_twd": 737.736,
+            "modeled_loss_twd": 47.431,
+            "net_profit_twd": 151.37,
+            "net_return": 0.205182,
+            "quantity": 2,
+            "reward_risk": 3.191373,
+            "slippage_bps_each_side": 10,
+            "spread_reserve": 0.5,
+            "stop": 348.0,
+            "target": 447.5
+          },
+          "eligible": true,
+          "entry": 368.0,
+          "existing_modeled_risk_twd": 0.0,
+          "kind": "OBSERVED_SUPPORT_PULLBACK",
+          "route_id": "5c9010265e97458e",
+          "stop": {
+            "date": "2026-11-27",
+            "kind": "LAST_COMPLETED_LOW",
+            "known_on": "2026-11-27",
+            "price": 348.0
+          },
+          "target": {
+            "date": "2026-11-10",
+            "kind": "CONFIRMED_SWING_HIGH",
+            "known_on": "2026-11-11",
+            "price": 447.5
+          },
+          "target_distance_atr": 2.738,
+          "target_required_return": 0.216033,
+          "waiting_for": "PRICE_AT_OR_BELOW_ENTRY"
+        }
+      ],
+      "researcher": {
+        "counterevidence": "近20日跌29.2%，盤中價仍低於20日均線384.175。11:34首次收在376.5後回落，12:18至12:19再觸及376.5、12:20又回落；已收分鐘尚不足以確認持續上行。兩路徑距447.5目標分別為2.4453與2.738 ATR，所需漲幅18.86%與21.60%，高於已成熟五日歷史高點變幅的中位數4.93%及第75百分位7.80%；這些重疊視窗不是勝率或預測。",
+        "evidence_ids": [
+          "E_FEATURES",
+          "E_DAILY_HISTORY",
+          "E_INTRADAY",
+          "E_ECONOMICS",
+          "E_DATA_LIMITS"
+        ],
+        "execution_missing": [
+          "即時行情：若進入送單前複核，須重新核實當時報價與限價計畫。",
+          "公司事件：目前官方揭露來源未涵蓋完整新聞歷史；須核對是否有影響目標或風險的新事件。",
+          "SYSTEM_DATA_GAP：historical_corporate_action_adjustment 未串接，原始未調整日線及447.5歷史目標的可比性未獲認證。"
+        ],
+        "packet_id": "42c0660341e34400d5f7e45a5cd8a0d38d54ac2d364a2f1a5de66df3b522cc1a",
+        "selected_route_id": null,
+        "symbol": "3680",
+        "thesis": "S05均線交叉已觸發，盤中價格也已收復前一日高點358.5；但目前證據尚不足以支持在五個交易日內重返447.5，因此暫不認可任一既有限價計畫。",
+        "verdict": "WATCH",
+        "wait_conditions": [
+          "當日後續收到的已完成分鐘，若能在376.5之上延續、回測時仍守住既有368入場價，且盤中未跌破既有348失效價，重審上行形態；若跌破348，重審失效。",
+          "若後續完成日線使447.5目標的剩餘距離縮小，重審五日目標與既有路徑的相容性；不可只因歷史曾觸及447.5而認定期限內可重到。"
+        ]
+      },
+      "challenger": {
+        "counterevidence": "近20日跌幅29.24%，盤中376.5仍低於MA20的384.175；11:35觸及377後回落，12:18–12:24亦曾跌回375.5。兩路徑目標分別需上漲18.86%與21.60%、距離2.45與2.74 ATR，明顯高於已成熟五日歷史高點變幅的中位數4.93%及第75百分位7.80%；重疊視窗不代表勝率。這些是期限與近端壓力疑慮，尚非假說的明確反證。",
+        "evidence_ids": [
+          "E_FEATURES",
+          "E_LEVELS",
+          "E_ECONOMICS",
+          "E_DAILY_HISTORY",
+          "E_INTRADAY",
+          "E_DATA_LIMITS"
+        ],
+        "execution_missing": [
+          "送單前須重新核實即時報價及原路徑數值；目前報價時間為12:25:14。",
+          "公司事件與公司行動仍待核實；官方現況查詢未列阻礙，但不涵蓋完整新聞歷史。",
+          "SYSTEM_DATA_GAP：historical_corporate_action_adjustment 未串接，原始未調整日線的價位可比性尚未認證。",
+          "已收到11:15–12:24的60列完成分鐘彙整，但成交涵蓋未認證、缺分鐘未補，不能據此宣稱全時段連續站穩。"
+        ],
+        "packet_id": "42c0660341e34400d5f7e45a5cd8a0d38d54ac2d364a2f1a5de66df3b522cc1a",
+        "selected_route_id": null,
+        "symbol": "3680",
+        "thesis": "S05均線訊號已觸發，盤中已收復前日高358.5，且兩條既有路徑費後條件合格；但376.5附近反覆、MA20仍在上方，現有局部形態不足以支持先掛376.5或368的當日限價計畫。現價未回到368並非本次WATCH的理由。",
+        "verdict": "WATCH",
+        "wait_conditions": [
+          "12:25後收到的完成分鐘若持續收在既有入場價376.5之上，並收復既有MA20價位384.175，重審376.5路徑；同時核對盤中是否仍未跌破既有失效價348。",
+          "若回測既有368價位，檢查其後收到的完成分鐘是否重新站上368且盤中未跌破348，再重審368路徑。",
+          "若盤中跌破348，兩條現有路徑的失效設定須由原系統重算及重審；若公司行動影響未調整價位的可比性，也須重審目標與失效依據。"
+        ]
+      }
+    },
+    {
+      "at": "2026-11-30T12:54:57.242239+08:00",
+      "validation_status": "VALID",
+      "state": "RESEARCH_WATCH",
+      "selected_route_id": null,
+      "symbol": "3680",
+      "packet_id": "384b4133651b2aeea449d964bfb09c2f3885d0e10bf2ff92b1808d3852813a3a",
+      "completed_through": "2026-11-27",
+      "execution_context": {
+        "pricing_policy": "PLANNED_LIMIT",
+        "research_support_policy": "advisory",
+        "source": "LIVE_ACCOUNT_CONTEXT"
+      },
+      "intraday": {
+        "last_price": 375.0,
+        "bid": 374.5,
+        "ask": 375.5,
+        "low": 363.5,
+        "high": 377.0,
+        "quote_timestamp": "2026-11-30T12:53:10+08:00",
+        "session_date": "2026-11-30"
+      },
+      "history": {
+        "history_status": "RECEIVED_TICKS_PARTIAL_COVERAGE",
+        "tick_count": 404,
+        "observation_count": 10,
+        "continuous_coverage_verified": false,
+        "coverage": "RECEIVED_TICKS_ONLY_NOT_CERTIFIED_COMPLETE",
+        "storage_error": null,
+        "completed_minute_rows": 60
+      },
+      "economics": [
+        {
+          "allocation_remaining_twd": 5000.0,
+          "blockers": [],
+          "economics": {
+            "entry": 375.5,
+            "invested_twd": 376.8755,
+            "modeled_loss_twd": 33.2225,
+            "net_profit_twd": 66.178,
+            "net_return": 0.175596,
+            "quantity": 1,
+            "reward_risk": 1.991963,
+            "slippage_bps_each_side": 10,
+            "spread_reserve": 1.0,
+            "stop": 348.0,
+            "target": 447.5
+          },
+          "eligible": true,
+          "entry": 375.5,
+          "existing_modeled_risk_twd": 0.0,
+          "kind": "CURRENT_ASK",
+          "route_id": "9946fb4910909717",
+          "stop": {
+            "date": "2026-11-27",
+            "kind": "LAST_COMPLETED_LOW",
+            "known_on": "2026-11-27",
+            "price": 348.0
+          },
+          "target": {
+            "date": "2026-11-10",
+            "kind": "CONFIRMED_SWING_HIGH",
+            "known_on": "2026-11-11",
+            "price": 447.5
+          },
+          "target_distance_atr": 2.4797,
+          "target_required_return": 0.191744,
+          "waiting_for": "RESEARCH_AND_EXECUTION_DATA"
+        },
+        {
+          "allocation_remaining_twd": 5000.0,
+          "blockers": [],
+          "economics": {
+            "entry": 368.0,
+            "invested_twd": 737.736,
+            "modeled_loss_twd": 48.43,
+            "net_profit_twd": 150.371,
+            "net_return": 0.203828,
+            "quantity": 2,
+            "reward_risk": 3.104914,
+            "slippage_bps_each_side": 10,
+            "spread_reserve": 1.0,
+            "stop": 348.0,
+            "target": 447.5
+          },
+          "eligible": true,
+          "entry": 368.0,
+          "existing_modeled_risk_twd": 0.0,
+          "kind": "OBSERVED_SUPPORT_PULLBACK",
+          "route_id": "6632d77914327199",
+          "stop": {
+            "date": "2026-11-27",
+            "kind": "LAST_COMPLETED_LOW",
+            "known_on": "2026-11-27",
+            "price": 348.0
+          },
+          "target": {
+            "date": "2026-11-10",
+            "kind": "CONFIRMED_SWING_HIGH",
+            "known_on": "2026-11-11",
+            "price": 447.5
+          },
+          "target_distance_atr": 2.738,
+          "target_required_return": 0.216033,
+          "waiting_for": "PRICE_AT_OR_BELOW_ENTRY"
+        }
+      ],
+      "researcher": {
+        "counterevidence": "20日報酬為-29.24%，盤中仍低於MA20的384.175；今日低點363.5已穿過368支撐。375.5路徑須在五個交易日內到447.5，距離2.48 ATR、需漲19.17%；55個重疊歷史視窗的五日高點變幅中位數為4.93%、第75百分位為7.80%。這些數字不是勝率，但顯示目標所需漲幅明顯偏大。",
+        "evidence_ids": [
+          "E_FEATURES",
+          "E_DAILY_HISTORY",
+          "E_INTRADAY",
+          "E_ECONOMICS",
+          "E_DATA_LIMITS"
+        ],
+        "execution_missing": [
+          "送單前須更新即時零股報價及帳戶可用資金。",
+          "公司事件現況來源未涵蓋完整新聞歷史；須核實是否有影響支撐、447.5目標或風險的事件。",
+          "SYSTEM_DATA_GAP：歷史公司行動調整尚未串接驗證，原始未調整日線及歷史目標價的可比性待核實。"
+        ],
+        "packet_id": "384b4133651b2aeea449d964bfb09c2f3885d0e10bf2ff92b1808d3852813a3a",
+        "selected_route_id": null,
+        "symbol": "3680",
+        "thesis": "S05均線訊號已觸發，盤中價格也已越過前日高點358.5，反彈假說值得追蹤；但目前的分鐘表現與五日目標所需漲幅，尚不足以支持掛出既有375.5或368限價計畫。已收到11:34至12:52的60列完成分鐘資料，可觀察局部形態，但未認證連續涵蓋全部成交。",
+        "verdict": "WATCH",
+        "wait_conditions": [
+          "若今日13:00後收到的完成分鐘顯示價格越過377，並進一步收復384.175，且盤中未跌破既有失效價348，重審375.5路徑及其五日目標可達性。",
+          "若價格回測368，待收到的完成分鐘顯示重新收復368，且盤中未跌破348，再重審368路徑；今日曾低於368，不能直接視作支撐已守住。",
+          "若盤中跌破348，兩條現有路徑的失效條件即成立。"
+        ]
+      },
+      "challenger": {
+        "counterevidence": "S05 均線交叉已觸發，盤中也已站上前一日高點；但近20日跌幅約29.24%，現價仍低於20日均線。已收到的完成分鐘在12:18至12:29曾達376.5，12:52收375.0，尚未突破當日高點377.0。兩條路徑到447.5的目標分別需上漲19.17%與21.60%、跨越2.48與2.74 ATR；已成熟的五日歷史高點變幅中位數4.93%、第75百分位7.80%，不能因目標曾出現就認定期限內可重到。這些重疊視窗不是勝率或預測。",
+        "evidence_ids": [
+          "E_FEATURES",
+          "E_DAILY_HISTORY",
+          "E_INTRADAY",
+          "E_ECONOMICS",
+          "E_LEVELS",
+          "E_DATA_LIMITS"
+        ],
+        "execution_missing": [
+          "送單前需更新奇數股即時報價、可成交數量、帳戶可用資金與未結委託。",
+          "需核對最新公司公告及可能影響支撐、目標或失效價的公司行動；SYSTEM_DATA_GAP：historical_corporate_action_adjustment 未串接，原始未調整日線未獲認證。",
+          "盤中分鐘資料僅涵蓋已收到的成交，缺分鐘未補值，不能據此認定全時段連續站穩。"
+        ],
+        "packet_id": "384b4133651b2aeea449d964bfb09c2f3885d0e10bf2ff92b1808d3852813a3a",
+        "selected_route_id": null,
+        "symbol": "3680",
+        "thesis": "均線交叉與盤中收復前高支持反彈研究，但目前反彈強度及費後目標的期限可達性，尚不足以同意任一既有限價計畫；兩條路徑的數值資格仍有效，尚無明確反證可判定假說失效。",
+        "verdict": "WATCH",
+        "wait_conditions": [
+          "以後續已收到的完成分鐘檢查：375.5 路徑需收越當日高點377.0，且後續完成分鐘維持在375.5之上；若價格跌破既有失效價348.0，重審該路徑。",
+          "368.0 回測路徑需觀察價格回到368.0附近後，已收到的完成分鐘重新站上368.0，且未跌破既有失效價348.0；目前收到的分鐘自11:34起，無法證實早段低點363.5之後的回測形態。",
+          "出現能改變447.5目標期限判斷的後續完成分鐘走勢，或完成公司行動核對後發現既有歷史價位受影響時，重新審查原路徑與費後條件。"
+        ]
+      }
+    },
+    {
+      "at": "2026-11-30T12:58:13.037845+08:00",
+      "validation_status": "VALID",
+      "state": "RESEARCH_WATCH",
+      "selected_route_id": null,
+      "symbol": "3680",
+      "packet_id": "db3a1f62ccb2cc4a85f3433a687e4246cbd6cf1e64cbef8f4387d9f92972c4db",
+      "completed_through": "2026-11-27",
+      "execution_context": {
+        "pricing_policy": "PLANNED_LIMIT",
+        "research_support_policy": "advisory",
+        "source": "LIVE_ACCOUNT_CONTEXT"
+      },
+      "intraday": {
+        "last_price": 374.5,
+        "bid": 375.0,
+        "ask": 375.5,
+        "low": 363.5,
+        "high": 377.0,
+        "quote_timestamp": "2026-11-30T12:57:10+08:00",
+        "session_date": "2026-11-30"
+      },
+      "history": {
+        "history_status": "RECEIVED_TICKS_PARTIAL_COVERAGE",
+        "tick_count": 410,
+        "observation_count": 12,
+        "continuous_coverage_verified": false,
+        "coverage": "RECEIVED_TICKS_ONLY_NOT_CERTIFIED_COMPLETE",
+        "storage_error": null,
+        "completed_minute_rows": 60
+      },
+      "economics": [
+        {
+          "allocation_remaining_twd": 5000.0,
+          "blockers": [],
+          "economics": {
+            "entry": 375.5,
+            "invested_twd": 376.8755,
+            "modeled_loss_twd": 32.723,
+            "net_profit_twd": 66.6775,
+            "net_return": 0.176922,
+            "quantity": 1,
+            "reward_risk": 2.037634,
+            "slippage_bps_each_side": 10,
+            "spread_reserve": 0.5,
+            "stop": 348.0,
+            "target": 447.5
+          },
+          "eligible": true,
+          "entry": 375.5,
+          "existing_modeled_risk_twd": 0.0,
+          "kind": "CURRENT_ASK",
+          "route_id": "e9ee781fced67bfa",
+          "stop": {
+            "date": "2026-11-27",
+            "kind": "LAST_COMPLETED_LOW",
+            "known_on": "2026-11-27",
+            "price": 348.0
+          },
+          "target": {
+            "date": "2026-11-10",
+            "kind": "CONFIRMED_SWING_HIGH",
+            "known_on": "2026-11-11",
+            "price": 447.5
+          },
+          "target_distance_atr": 2.4797,
+          "target_required_return": 0.191744,
+          "waiting_for": "RESEARCH_AND_EXECUTION_DATA"
+        },
+        {
+          "allocation_remaining_twd": 5000.0,
+          "blockers": [],
+          "economics": {
+            "entry": 368.0,
+            "invested_twd": 737.736,
+            "modeled_loss_twd": 47.431,
+            "net_profit_twd": 151.37,
+            "net_return": 0.205182,
+            "quantity": 2,
+            "reward_risk": 3.191373,
+            "slippage_bps_each_side": 10,
+            "spread_reserve": 0.5,
+            "stop": 348.0,
+            "target": 447.5
+          },
+          "eligible": true,
+          "entry": 368.0,
+          "existing_modeled_risk_twd": 0.0,
+          "kind": "OBSERVED_SUPPORT_PULLBACK",
+          "route_id": "5c9010265e97458e",
+          "stop": {
+            "date": "2026-11-27",
+            "kind": "LAST_COMPLETED_LOW",
+            "known_on": "2026-11-27",
+            "price": 348.0
+          },
+          "target": {
+            "date": "2026-11-10",
+            "kind": "CONFIRMED_SWING_HIGH",
+            "known_on": "2026-11-11",
+            "price": 447.5
+          },
+          "target_distance_atr": 2.738,
+          "target_required_return": 0.216033,
+          "waiting_for": "PRICE_AT_OR_BELOW_ENTRY"
+        }
+      ],
+      "researcher": {
+        "counterevidence": "近20日跌幅29.24%，盤中仍低於20日均線384.175。447.5目標距375.5入場價2.48 ATR、需上漲19.17%，明顯高於已成熟五日歷史高點變幅的中位數4.93%及第75百分位7.80%；歷史曾到447.5不等於持有期限內可重到。這些重疊視窗不是勝率或預測。",
+        "evidence_ids": [
+          "E_FEATURES",
+          "E_DAILY_HISTORY",
+          "E_INTRADAY",
+          "E_ECONOMICS",
+          "E_DATA_LIMITS"
+        ],
+        "execution_missing": [
+          "送單前重核即時零股報價及帳戶狀態。",
+          "核對最新公司公告與事件；目前官方現況揭露不涵蓋完整新聞歷史。",
+          "SYSTEM_DATA_GAP：historical_corporate_action_adjustment 未串接，原始未調整日線的價位可比性尚未核實。"
+        ],
+        "packet_id": "db3a1f62ccb2cc4a85f3433a687e4246cbd6cf1e64cbef8f4387d9f92972c4db",
+        "selected_route_id": null,
+        "symbol": "3680",
+        "thesis": "S05均線交叉已觸發，盤中價格已收復前一日高點358.5及五日均線；既有375.5限價與368回測路徑均通過費後數值條件。但現有局部盤中整理尚不足以支持五日內觸及447.5的假說，先觀察突破延續或回測承接。",
+        "verdict": "WATCH",
+        "wait_conditions": [
+          "若已收到的後續完成分鐘顯示價格收復並維持在既有20日均線384.175之上，且當日低點未跌破348，重審375.5限價路徑及447.5目標的可達性。",
+          "若價格回測既有368入場價，檢查後續完成分鐘能否維持在前一日高點358.5之上；跌破348則既有失效條件成立，須重審路徑。",
+          "目前已有11:38至12:56的60列完成分鐘彙整，但涵蓋未認證為完整成交；後續重審以實際收到的完成分鐘與最新報價為準。"
+        ]
+      },
+      "challenger": {
+        "counterevidence": "20日報酬為-29.24%，盤中仍低於20日均線384.175；近段完成分鐘多在374.5至376.5間，尚未顯示足以支撐五日內上探447.5的延續。兩條路徑所需漲幅19.17%及21.60%、目標距離2.48及2.74 ATR，均明顯高於55個重疊歷史五日視窗的高點變幅中位數4.93%及第75百分位7.80%；這些歷史視窗不是勝率或預測。",
+        "evidence_ids": [
+          "E_FEATURES",
+          "E_LEVELS",
+          "E_ECONOMICS",
+          "E_DAILY_HISTORY",
+          "E_INTRADAY",
+          "E_DATA_LIMITS"
+        ],
+        "execution_missing": [
+          "送單前重新核實即時零股報價與帳戶狀態。",
+          "核實最新公司事件及公司行動；目前官方揭露查核沒有列出阻礙，但新聞歷史不完整。",
+          "SYSTEM_DATA_GAP：historical_corporate_action_adjustment 未串接，原始未調整日線未認證；若曾影響348失效位或447.5目標，須取得調整證據。",
+          "盤中僅收到11:38至12:56的60筆完成分鐘彙整，成交覆蓋未認證完整。"
+        ],
+        "packet_id": "db3a1f62ccb2cc4a85f3433a687e4246cbd6cf1e64cbef8f4387d9f92972c4db",
+        "selected_route_id": null,
+        "symbol": "3680",
+        "thesis": "S05均線訊號已觸發，盤中價格也已站上前高358.5與11月24日高點361.5；兩條既有路徑的費後數值均合格。惟目前反彈仍在20日均線下，五日期限內達到447.5的價格延續證據不足，暫不認可375.5買1股或368買2股的當日限價計畫。",
+        "verdict": "WATCH",
+        "wait_conditions": [
+          "檢查13:00至13:20實際收到的完成分鐘：價格能否維持在既有前高358.5及361.5之上，並向20日均線384.175推進；若跌破既有失效位348，原路徑須重新審查。",
+          "若價格回到368附近，檢查當時已收到的完成分鐘是否呈現守住348後的回升；368尚未成交或現價未回到限價，本身不是此判斷的理由。",
+          "取得會影響348失效位或447.5目標的公司行動調整證據，或有新的官方事件揭露時重審。"
+        ]
+      }
+    },
+    {
+      "at": "2026-11-30T13:03:51.765043+08:00",
+      "validation_status": "VALID",
+      "state": "RESEARCH_WATCH",
+      "selected_route_id": null,
+      "symbol": "6584",
+      "packet_id": "1ed4f0eb540e9276e9b16df6d5f4c361fe5c2bbcc4159edbe4ed7fe09d19b74f",
+      "completed_through": "2026-11-27",
+      "execution_context": {
+        "pricing_policy": "PLANNED_LIMIT",
+        "research_support_policy": "advisory",
+        "source": "LIVE_ACCOUNT_CONTEXT"
+      },
+      "intraday": {
+        "last_price": 298.0,
+        "bid": 298.5,
+        "ask": 299.0,
+        "low": 294.0,
+        "high": 307.0,
+        "quote_timestamp": "2026-11-30T13:01:56+08:00",
+        "session_date": "2026-11-30"
+      },
+      "history": {
+        "history_status": "RECEIVED_TICKS_PARTIAL_COVERAGE",
+        "tick_count": 263,
+        "observation_count": 3,
+        "continuous_coverage_verified": false,
+        "coverage": "RECEIVED_TICKS_ONLY_NOT_CERTIFIED_COMPLETE",
+        "storage_error": null,
+        "completed_minute_rows": 60
+      },
+      "economics": [
+        {
+          "allocation_remaining_twd": 5000.0,
+          "blockers": [],
+          "economics": {
+            "entry": 299.0,
+            "invested_twd": 599.598,
+            "modeled_loss_twd": 37.164,
+            "net_profit_twd": 61.737,
+            "net_return": 0.102964,
+            "quantity": 2,
+            "reward_risk": 1.661204,
+            "slippage_bps_each_side": 10,
+            "spread_reserve": 0.5,
+            "stop": 283.5,
+            "target": 333.0
+          },
+          "eligible": true,
+          "entry": 299.0,
+          "existing_modeled_risk_twd": 0.0,
+          "kind": "CURRENT_ASK",
+          "route_id": "03d2d91b44b1b8bc",
+          "stop": {
+            "date": "2026-11-27",
+            "kind": "LAST_COMPLETED_LOW",
+            "known_on": "2026-11-27",
+            "price": 283.5
+          },
+          "target": {
+            "date": "2026-11-12",
+            "kind": "CONFIRMED_SWING_HIGH",
+            "known_on": "2026-11-13",
+            "price": 333.0
+          },
+          "target_distance_atr": 1.3797,
+          "target_required_return": 0.113712,
+          "waiting_for": "RESEARCH_AND_EXECUTION_DATA"
+        },
+        {
+          "allocation_remaining_twd": 5000.0,
+          "blockers": [
+            "CAPITAL_OR_RISK_CAP",
+            "REWARD_RISK_BELOW_FLOOR",
+            "NET_PROFIT_BELOW_FLOOR"
+          ],
+          "economics": {
+            "entry": 297.5,
+            "invested_twd": 298.7975,
+            "modeled_loss_twd": 54.0445,
+            "net_profit_twd": 31.37,
+            "net_return": 0.104987,
+            "quantity": 1,
+            "reward_risk": 0.580448,
+            "slippage_bps_each_side": 10,
+            "spread_reserve": 0.5,
+            "stop": 247.5,
+            "target": 333.0
+          },
+          "eligible": false,
+          "entry": 297.5,
+          "existing_modeled_risk_twd": 0.0,
+          "kind": "OBSERVED_SUPPORT_PULLBACK",
+          "route_id": "4a64d5df63fe4986",
+          "stop": {
+            "date": "2026-11-25",
+            "kind": "CONFIRMED_SWING_LOW",
+            "known_on": "2026-11-26",
+            "price": 247.5
+          },
+          "target": {
+            "date": "2026-11-12",
+            "kind": "CONFIRMED_SWING_HIGH",
+            "known_on": "2026-11-13",
+            "price": 333.0
+          },
+          "target_distance_atr": 1.4406,
+          "target_required_return": 0.119328,
+          "waiting_for": "PRICE_AT_OR_BELOW_ENTRY"
+        },
+        {
+          "allocation_remaining_twd": 5000.0,
+          "blockers": [
+            "REWARD_RISK_BELOW_FLOOR",
+            "NET_PROFIT_BELOW_FLOOR"
+          ],
+          "economics": {
+            "entry": 289.0,
+            "invested_twd": 290.289,
+            "modeled_loss_twd": 45.536,
+            "net_profit_twd": 39.8785,
+            "net_return": 0.137375,
+            "quantity": 1,
+            "reward_risk": 0.875758,
+            "slippage_bps_each_side": 10,
+            "spread_reserve": 0.5,
+            "stop": 247.5,
+            "target": 333.0
+          },
+          "eligible": false,
+          "entry": 289.0,
+          "existing_modeled_risk_twd": 0.0,
+          "kind": "OBSERVED_SUPPORT_PULLBACK",
+          "route_id": "acb3b086d0d29ce5",
+          "stop": {
+            "date": "2026-11-25",
+            "kind": "CONFIRMED_SWING_LOW",
+            "known_on": "2026-11-26",
+            "price": 247.5
+          },
+          "target": {
+            "date": "2026-11-12",
+            "kind": "CONFIRMED_SWING_HIGH",
+            "known_on": "2026-11-13",
+            "price": 333.0
+          },
+          "target_distance_atr": 1.7855,
+          "target_required_return": 0.152249,
+          "waiting_for": "PRICE_AT_OR_BELOW_ENTRY"
+        }
+      ],
+      "researcher": {
+        "counterevidence": "11/27 日線反彈後收在前高 302.5 下方；今日盤中最高 307，但已收到的完成分鐘顯示價格由 303 一帶回落，13:00 收 298，最新報價 298 亦低於 MA20 的 298.5。目標距離 1.38 ATR、需漲 11.37%，高於已成熟五日歷史高點變幅中位數 2.62% 與第 75 百分位 5.23%；這些重疊視窗不能當成勝率或預測。",
+        "evidence_ids": [
+          "E_FEATURES",
+          "E_DAILY_HISTORY",
+          "E_INTRADAY",
+          "E_ECONOMICS",
+          "E_DATA_LIMITS"
+        ],
+        "execution_missing": [
+          "即時行情：送單前核實報價、價差與當日低點。",
+          "公司事件：核實可能影響支撐、333 目標或風險的最新公告；目前官方現況來源沒有列出阻礙，但不涵蓋完整新聞歷史。",
+          "SYSTEM_DATA_GAP：歷史公司行動調整未串接；原始未調整日線的價位可比性尚未核實。"
+        ],
+        "packet_id": "1ed4f0eb540e9276e9b16df6d5f4c361fe5c2bbcc4159edbe4ed7fe09d19b74f",
+        "selected_route_id": null,
+        "symbol": "6584",
+        "thesis": "S05 日線均線交叉與近期反彈支持續查，但現有盤中回落尚不足以同意 299 元、2 股、283.5 失效、333 目標的當日限價計畫。",
+        "verdict": "WATCH",
+        "wait_conditions": [
+          "於當日後續已收到的完成分鐘，核對價格重新站上 298.5 並收復 302.5；若仍回落至其下，重審反彈假說。",
+          "若盤中價格嚴格跌破既有失效價 283.5，重審或推翻此路徑；若價位或報價改變，依原系統重算。"
+        ]
+      },
+      "challenger": {
+        "counterevidence": "11/27 高點 302.5 後收在 286；今日盤中高點 307，但已收到的完成分鐘顯示尾段回落，13:00 收在 298，低於既有入場價 299。目標 333 距入場 1.3797 ATR、須上漲 11.37%，高於已成熟五日歷史高點變幅的第 75 百分位 5.23%；曾到達該高點不代表本次能在期限內重到。",
+        "evidence_ids": [
+          "E_DAILY_HISTORY",
+          "E_INTRADAY",
+          "E_ECONOMICS",
+          "E_FEATURES",
+          "E_DATA_LIMITS"
+        ],
+        "execution_missing": [
+          "送單前重新核實即時零股報價、可用資金及委託狀態。",
+          "核實可能影響 283.5 失效價或 333 目標的公司事件；SYSTEM_DATA_GAP：歷史公司行動調整未串接，原始日線價位尚未認證。"
+        ],
+        "packet_id": "1ed4f0eb540e9276e9b16df6d5f4c361fe5c2bbcc4159edbe4ed7fe09d19b74f",
+        "selected_route_id": null,
+        "symbol": "6584",
+        "thesis": "S05 均線訊號已觸發，299 買入 2 股、283.5 失效、333 目標的既有路徑費後合格；但今日突破後回落，尚不足以同意先掛該限價計畫。已收到 11:26–13:00 的 60 列完成分鐘，僅涵蓋部分成交，不能推定整日連續站穩。",
+        "verdict": "WATCH",
+        "wait_conditions": [
+          "當日後續已收到的完成分鐘重新站上並維持既有 299 入場價，且再檢查能否收復 302.5 前高；若跌破 283.5，原路徑須重新審查。",
+          "如上述價格形態出現，重審 299、2 股、283.5、333 的同一路徑及當時報價。"
+        ]
+      }
+    },
+    {
+      "at": "2026-11-30T13:03:51.769860+08:00",
+      "validation_status": "VALID",
+      "state": "RESEARCH_WATCH",
+      "selected_route_id": null,
+      "symbol": "3680",
+      "packet_id": "c423459a91b526ea6d42a5249f830fd23cd1569645f84676f61375d42a011343",
+      "completed_through": "2026-11-27",
+      "execution_context": {
+        "pricing_policy": "PLANNED_LIMIT",
+        "research_support_policy": "advisory",
+        "source": "LIVE_ACCOUNT_CONTEXT"
+      },
+      "intraday": {
+        "last_price": 375.5,
+        "bid": 374.5,
+        "ask": 375.5,
+        "low": 363.5,
+        "high": 377.0,
+        "quote_timestamp": "2026-11-30T13:02:16+08:00",
+        "session_date": "2026-11-30"
+      },
+      "history": {
+        "history_status": "RECEIVED_TICKS_PARTIAL_COVERAGE",
+        "tick_count": 421,
+        "observation_count": 15,
+        "continuous_coverage_verified": false,
+        "coverage": "RECEIVED_TICKS_ONLY_NOT_CERTIFIED_COMPLETE",
+        "storage_error": null,
+        "completed_minute_rows": 60
+      },
+      "economics": [
+        {
+          "allocation_remaining_twd": 5000.0,
+          "blockers": [],
+          "economics": {
+            "entry": 375.5,
+            "invested_twd": 376.8755,
+            "modeled_loss_twd": 33.2225,
+            "net_profit_twd": 66.178,
+            "net_return": 0.175596,
+            "quantity": 1,
+            "reward_risk": 1.991963,
+            "slippage_bps_each_side": 10,
+            "spread_reserve": 1.0,
+            "stop": 348.0,
+            "target": 447.5
+          },
+          "eligible": true,
+          "entry": 375.5,
+          "existing_modeled_risk_twd": 0.0,
+          "kind": "CURRENT_ASK",
+          "route_id": "9946fb4910909717",
+          "stop": {
+            "date": "2026-11-27",
+            "kind": "LAST_COMPLETED_LOW",
+            "known_on": "2026-11-27",
+            "price": 348.0
+          },
+          "target": {
+            "date": "2026-11-10",
+            "kind": "CONFIRMED_SWING_HIGH",
+            "known_on": "2026-11-11",
+            "price": 447.5
+          },
+          "target_distance_atr": 2.4797,
+          "target_required_return": 0.191744,
+          "waiting_for": "RESEARCH_AND_EXECUTION_DATA"
+        },
+        {
+          "allocation_remaining_twd": 5000.0,
+          "blockers": [],
+          "economics": {
+            "entry": 368.0,
+            "invested_twd": 737.736,
+            "modeled_loss_twd": 48.43,
+            "net_profit_twd": 150.371,
+            "net_return": 0.203828,
+            "quantity": 2,
+            "reward_risk": 3.104914,
+            "slippage_bps_each_side": 10,
+            "spread_reserve": 1.0,
+            "stop": 348.0,
+            "target": 447.5
+          },
+          "eligible": true,
+          "entry": 368.0,
+          "existing_modeled_risk_twd": 0.0,
+          "kind": "OBSERVED_SUPPORT_PULLBACK",
+          "route_id": "6632d77914327199",
+          "stop": {
+            "date": "2026-11-27",
+            "kind": "LAST_COMPLETED_LOW",
+            "known_on": "2026-11-27",
+            "price": 348.0
+          },
+          "target": {
+            "date": "2026-11-10",
+            "kind": "CONFIRMED_SWING_HIGH",
+            "known_on": "2026-11-11",
+            "price": 447.5
+          },
+          "target_distance_atr": 2.738,
+          "target_required_return": 0.216033,
+          "waiting_for": "PRICE_AT_OR_BELOW_ENTRY"
+        }
+      ],
+      "researcher": {
+        "counterevidence": "今日雖已站上前高 358.5，最新 375.5 仍低於 MA20 的 384.175。447.5 目標對 375.5 路徑需漲 19.17%、距離 2.48 ATR；對 368 回測路徑需漲 21.60%、距離 2.74 ATR，均明顯高於已成熟五日歷史高點變幅中位數 4.93% 與第 75 百分位 7.80%。重疊歷史視窗不是勝率或經校準預測。",
+        "evidence_ids": [
+          "E_FEATURES",
+          "E_DAILY_HISTORY",
+          "E_INTRADAY",
+          "E_ECONOMICS",
+          "E_DATA_LIMITS"
+        ],
+        "execution_missing": [
+          "即時行情：送單前核實報價、價差與當日低點。",
+          "公司事件：核實可能影響 348 支撐、447.5 目標或風險的最新公告；目前官方現況來源沒有列出阻礙，但不涵蓋完整新聞歷史。",
+          "SYSTEM_DATA_GAP：歷史公司行動調整未串接；原始未調整日線的價位可比性尚未核實。"
+        ],
+        "packet_id": "c423459a91b526ea6d42a5249f830fd23cd1569645f84676f61375d42a011343",
+        "selected_route_id": null,
+        "symbol": "3680",
+        "thesis": "S05 日線均線交叉與今日收復前高支持續查。已收到 11:44 至 13:01 的 60 筆完成分鐘多在 374.5 至 376.5，提供局部支撐證據，但有缺分鐘且未認證涵蓋全部成交；MA20 尚未收復，五日內重到目標的價格證據仍不足以同意任一既有限價計畫。",
+        "verdict": "WATCH",
+        "wait_conditions": [
+          "於當日後續已收到的完成分鐘，核對價格能否收復 384.175，並持續維持在既有前高 358.5 之上；若再失守 358.5，重審突破假說。",
+          "對 368 回測路徑，若當日價格回到既有入場價 368，核對其後完成分鐘能否守住 368；現價未回到限價本身不是 WATCH 理由。",
+          "若盤中價格嚴格跌破兩條路徑共同的既有失效價 348，重審或推翻路徑；報價或股數改變時依原系統重算。"
+        ]
+      },
+      "challenger": {
+        "counterevidence": "今日已越過前日高點 358.5，11:44–13:01 已收到的 60 列完成分鐘多在 374.5–376.5，顯示局部維持；但現價 375.5 仍低於 MA20 384.175。375.5 路徑至 447.5 須上漲 19.17%、距目標 2.4797 ATR；368 路徑須上漲 21.60%、距目標 2.738 ATR，均明顯超過已成熟五日歷史高點變幅第 75 百分位 7.80%。",
+        "evidence_ids": [
+          "E_INTRADAY",
+          "E_ECONOMICS",
+          "E_FEATURES",
+          "E_DAILY_HISTORY",
+          "E_DATA_LIMITS"
+        ],
+        "execution_missing": [
+          "送單前重新核實即時零股報價、可用資金及委託狀態。",
+          "核實可能影響 348 失效價或 447.5 目標的公司事件；SYSTEM_DATA_GAP：歷史公司行動調整未串接，原始日線價位尚未認證。"
+        ],
+        "packet_id": "c423459a91b526ea6d42a5249f830fd23cd1569645f84676f61375d42a011343",
+        "selected_route_id": null,
+        "symbol": "3680",
+        "thesis": "S05 均線訊號已觸發，兩條既有路徑均費後合格；盤中收復前日高點也支持反彈假說。不過 MA20 是近端壓力，447.5 目標相對五日期限及歷史變幅偏遠，目前局部橫盤不足以同意 375.5 的當日限價計畫；368 回測路徑亦須重新觀察回測形態。",
+        "verdict": "WATCH",
+        "wait_conditions": [
+          "當日後續已收到的完成分鐘維持在既有前高 358.5 之上，並觀察能否越過 MA20 384.175；若回測既有 368 入場價，檢查完成分鐘是否守住 358.5。跌破 348 則重審兩條路徑。",
+          "出現上述形態時，按當時報價分別重審 375.5、1 股或 368、2 股的原路徑，失效價 348、目標 447.5 不變。"
+        ]
+      }
+    },
+    {
+      "at": "2026-11-30T13:07:33.171413+08:00",
+      "validation_status": "VALID",
+      "state": "RESEARCH_WATCH",
+      "selected_route_id": null,
+      "symbol": "6584",
+      "packet_id": "161ae4710e24525ba9f5effda11d5b683fcab23bd5c1ff6e9c81b995cec710eb",
+      "completed_through": "2026-11-27",
+      "execution_context": {
+        "pricing_policy": "PLANNED_LIMIT",
+        "research_support_policy": "advisory",
+        "source": "LIVE_ACCOUNT_CONTEXT"
+      },
+      "intraday": {
+        "last_price": 298.5,
+        "bid": 298.5,
+        "ask": 299.0,
+        "low": 294.0,
+        "high": 307.0,
+        "quote_timestamp": "2026-11-30T13:05:52+08:00",
+        "session_date": "2026-11-30"
+      },
+      "history": {
+        "history_status": "RECEIVED_TICKS_PARTIAL_COVERAGE",
+        "tick_count": 265,
+        "observation_count": 5,
+        "continuous_coverage_verified": false,
+        "coverage": "RECEIVED_TICKS_ONLY_NOT_CERTIFIED_COMPLETE",
+        "storage_error": null,
+        "completed_minute_rows": 60
+      },
+      "economics": [
+        {
+          "allocation_remaining_twd": 5000.0,
+          "blockers": [],
+          "economics": {
+            "entry": 299.0,
+            "invested_twd": 599.598,
+            "modeled_loss_twd": 37.164,
+            "net_profit_twd": 61.737,
+            "net_return": 0.102964,
+            "quantity": 2,
+            "reward_risk": 1.661204,
+            "slippage_bps_each_side": 10,
+            "spread_reserve": 0.5,
+            "stop": 283.5,
+            "target": 333.0
+          },
+          "eligible": true,
+          "entry": 299.0,
+          "existing_modeled_risk_twd": 0.0,
+          "kind": "CURRENT_ASK",
+          "route_id": "03d2d91b44b1b8bc",
+          "stop": {
+            "date": "2026-11-27",
+            "kind": "LAST_COMPLETED_LOW",
+            "known_on": "2026-11-27",
+            "price": 283.5
+          },
+          "target": {
+            "date": "2026-11-12",
+            "kind": "CONFIRMED_SWING_HIGH",
+            "known_on": "2026-11-13",
+            "price": 333.0
+          },
+          "target_distance_atr": 1.3797,
+          "target_required_return": 0.113712,
+          "waiting_for": "RESEARCH_AND_EXECUTION_DATA"
+        },
+        {
+          "allocation_remaining_twd": 5000.0,
+          "blockers": [
+            "CAPITAL_OR_RISK_CAP",
+            "REWARD_RISK_BELOW_FLOOR",
+            "NET_PROFIT_BELOW_FLOOR"
+          ],
+          "economics": {
+            "entry": 297.5,
+            "invested_twd": 298.7975,
+            "modeled_loss_twd": 54.0445,
+            "net_profit_twd": 31.37,
+            "net_return": 0.104987,
+            "quantity": 1,
+            "reward_risk": 0.580448,
+            "slippage_bps_each_side": 10,
+            "spread_reserve": 0.5,
+            "stop": 247.5,
+            "target": 333.0
+          },
+          "eligible": false,
+          "entry": 297.5,
+          "existing_modeled_risk_twd": 0.0,
+          "kind": "OBSERVED_SUPPORT_PULLBACK",
+          "route_id": "4a64d5df63fe4986",
+          "stop": {
+            "date": "2026-11-25",
+            "kind": "CONFIRMED_SWING_LOW",
+            "known_on": "2026-11-26",
+            "price": 247.5
+          },
+          "target": {
+            "date": "2026-11-12",
+            "kind": "CONFIRMED_SWING_HIGH",
+            "known_on": "2026-11-13",
+            "price": 333.0
+          },
+          "target_distance_atr": 1.4406,
+          "target_required_return": 0.119328,
+          "waiting_for": "PRICE_AT_OR_BELOW_ENTRY"
+        },
+        {
+          "allocation_remaining_twd": 5000.0,
+          "blockers": [
+            "REWARD_RISK_BELOW_FLOOR",
+            "NET_PROFIT_BELOW_FLOOR"
+          ],
+          "economics": {
+            "entry": 289.0,
+            "invested_twd": 290.289,
+            "modeled_loss_twd": 45.536,
+            "net_profit_twd": 39.8785,
+            "net_return": 0.137375,
+            "quantity": 1,
+            "reward_risk": 0.875758,
+            "slippage_bps_each_side": 10,
+            "spread_reserve": 0.5,
+            "stop": 247.5,
+            "target": 333.0
+          },
+          "eligible": false,
+          "entry": 289.0,
+          "existing_modeled_risk_twd": 0.0,
+          "kind": "OBSERVED_SUPPORT_PULLBACK",
+          "route_id": "acb3b086d0d29ce5",
+          "stop": {
+            "date": "2026-11-25",
+            "kind": "CONFIRMED_SWING_LOW",
+            "known_on": "2026-11-26",
+            "price": 247.5
+          },
+          "target": {
+            "date": "2026-11-12",
+            "kind": "CONFIRMED_SWING_HIGH",
+            "known_on": "2026-11-13",
+            "price": 333.0
+          },
+          "target_distance_atr": 1.7855,
+          "target_required_return": 0.152249,
+          "waiting_for": "PRICE_AT_OR_BELOW_ENTRY"
+        }
+      ],
+      "researcher": {
+        "counterevidence": "11/27日線仍低於20日均線；今日盤中雖觸及302.5，已收到的完成分鐘從較早的301至303區間回落，13:00至13:04約在298至299，尚未顯示回測後轉強。333目標距入場1.3797 ATR，所需漲幅11.37%，高於已成熟五日歷史高點變幅的中位數2.62%與第75百分位5.23%；重到目標的時間證據偏弱。",
+        "evidence_ids": [
+          "E_FEATURES",
+          "E_DAILY_HISTORY",
+          "E_INTRADAY",
+          "E_ECONOMICS",
+          "E_DATA_LIMITS"
+        ],
+        "execution_missing": [
+          "送單前須重新核實即時零股報價、可用資金及委託狀態。",
+          "公司事件現況與可能影響283.5失效價或333目標的公司行動仍須核實；SYSTEM_DATA_GAP：historical_corporate_action_adjustment未串接，原始未調整日線未經認證；現況揭露來源不涵蓋完整新聞歷史。"
+        ],
+        "packet_id": "161ae4710e24525ba9f5effda11d5b683fcab23bd5c1ff6e9c81b995cec710eb",
+        "selected_route_id": null,
+        "symbol": "6584",
+        "thesis": "S05均線交叉已觸發，今日價格高於前日收盤及5日均線，且盤中低點294未跌破既有283.5失效價。唯一選定路徑的299限價、2股、283.5失效及333目標通過程式費後條件；但盤中回落使此刻掛單所需的局部轉強證據不足。",
+        "verdict": "WATCH",
+        "wait_conditions": [
+          "今日已收到的後續完成分鐘若重新站上既有302.5前高，且回測時維持在298.5的20日均線附近或其上，可重審299限價計畫；持續低於298.5則維持觀察。",
+          "今日價格若跌破283.5，原選定路徑的失效條件成立，須重審假說與路徑。"
+        ]
+      },
+      "challenger": {
+        "counterevidence": "盤中曾達307後回落；12:39至13:04已收到的完成分鐘由300附近走低至298.5，現價低於前日高302.5。333目標距入場1.38 ATR、需上漲11.37%，高於已成熟五日歷史高點變幅的中位數2.62%及第75百分位5.23%；這些重疊視窗不能視為勝率或預測。",
+        "evidence_ids": [
+          "E_FEATURES",
+          "E_LEVELS",
+          "E_ECONOMICS",
+          "E_INTRADAY",
+          "E_DAILY_HISTORY",
+          "E_DATA_LIMITS"
+        ],
+        "execution_missing": [
+          "送單前核實即時零股報價、帳戶狀態及公司事件。",
+          "SYSTEM_DATA_GAP：歷史公司行動調整未串接；若影響原始日線的283.5支撐或333目標，須取得調整證據。"
+        ],
+        "packet_id": "161ae4710e24525ba9f5effda11d5b683fcab23bd5c1ff6e9c81b995cec710eb",
+        "selected_route_id": null,
+        "symbol": "6584",
+        "thesis": "S05均線交叉已觸發，299元、2股、283.5元失效、333元目標的路徑費後合格；但目前盤中回落，尚不足以同意掛此限價計畫。",
+        "verdict": "WATCH",
+        "wait_conditions": [
+          "後續已收到的完成分鐘重新收復302.5，且回測299附近時仍守住298.5；屆時重審原299元限價計畫。",
+          "若盤中跌破283.5，原路徑失效；若報價或公司行動改變原條件，重新取價及重算。"
+        ]
+      }
+    },
+    {
+      "at": "2026-11-30T13:07:33.176250+08:00",
+      "validation_status": "VALID",
+      "state": "RESEARCH_WATCH",
+      "selected_route_id": null,
+      "symbol": "3680",
+      "packet_id": "bca34966e62a53f053967e3d4b8850bb564d45a9c9b12403eb60fec17cd8f1a1",
+      "completed_through": "2026-11-27",
+      "execution_context": {
+        "pricing_policy": "PLANNED_LIMIT",
+        "research_support_policy": "advisory",
+        "source": "LIVE_ACCOUNT_CONTEXT"
+      },
+      "intraday": {
+        "last_price": 375.0,
+        "bid": 374.5,
+        "ask": 375.5,
+        "low": 363.5,
+        "high": 377.0,
+        "quote_timestamp": "2026-11-30T13:05:58+08:00",
+        "session_date": "2026-11-30"
+      },
+      "history": {
+        "history_status": "RECEIVED_TICKS_PARTIAL_COVERAGE",
+        "tick_count": 427,
+        "observation_count": 17,
+        "continuous_coverage_verified": false,
+        "coverage": "RECEIVED_TICKS_ONLY_NOT_CERTIFIED_COMPLETE",
+        "storage_error": null,
+        "completed_minute_rows": 60
+      },
+      "economics": [
+        {
+          "allocation_remaining_twd": 5000.0,
+          "blockers": [],
+          "economics": {
+            "entry": 375.5,
+            "invested_twd": 376.8755,
+            "modeled_loss_twd": 33.2225,
+            "net_profit_twd": 66.178,
+            "net_return": 0.175596,
+            "quantity": 1,
+            "reward_risk": 1.991963,
+            "slippage_bps_each_side": 10,
+            "spread_reserve": 1.0,
+            "stop": 348.0,
+            "target": 447.5
+          },
+          "eligible": true,
+          "entry": 375.5,
+          "existing_modeled_risk_twd": 0.0,
+          "kind": "CURRENT_ASK",
+          "route_id": "9946fb4910909717",
+          "stop": {
+            "date": "2026-11-27",
+            "kind": "LAST_COMPLETED_LOW",
+            "known_on": "2026-11-27",
+            "price": 348.0
+          },
+          "target": {
+            "date": "2026-11-10",
+            "kind": "CONFIRMED_SWING_HIGH",
+            "known_on": "2026-11-11",
+            "price": 447.5
+          },
+          "target_distance_atr": 2.4797,
+          "target_required_return": 0.191744,
+          "waiting_for": "RESEARCH_AND_EXECUTION_DATA"
+        },
+        {
+          "allocation_remaining_twd": 5000.0,
+          "blockers": [],
+          "economics": {
+            "entry": 368.0,
+            "invested_twd": 737.736,
+            "modeled_loss_twd": 48.43,
+            "net_profit_twd": 150.371,
+            "net_return": 0.203828,
+            "quantity": 2,
+            "reward_risk": 3.104914,
+            "slippage_bps_each_side": 10,
+            "spread_reserve": 1.0,
+            "stop": 348.0,
+            "target": 447.5
+          },
+          "eligible": true,
+          "entry": 368.0,
+          "existing_modeled_risk_twd": 0.0,
+          "kind": "OBSERVED_SUPPORT_PULLBACK",
+          "route_id": "6632d77914327199",
+          "stop": {
+            "date": "2026-11-27",
+            "kind": "LAST_COMPLETED_LOW",
+            "known_on": "2026-11-27",
+            "price": 348.0
+          },
+          "target": {
+            "date": "2026-11-10",
+            "kind": "CONFIRMED_SWING_HIGH",
+            "known_on": "2026-11-11",
+            "price": 447.5
+          },
+          "target_distance_atr": 2.738,
+          "target_required_return": 0.216033,
+          "waiting_for": "PRICE_AT_OR_BELOW_ENTRY"
+        }
+      ],
+      "researcher": {
+        "counterevidence": "今日盤中已收復前日高點358.5，但仍低於20日均線384.175；完成分鐘11:49至13:05主要停在374.5至376.5附近，未形成向447.5推進的局部趨勢。兩條路徑到447.5分別需上漲19.17%及21.60%、跨越2.4797及2.738 ATR，均遠高於已成熟五日歷史高點變幅中位數4.93%與第75百分位7.80%；這些重疊視窗僅描述歷史，不是勝率。",
+        "evidence_ids": [
+          "E_FEATURES",
+          "E_DAILY_HISTORY",
+          "E_INTRADAY",
+          "E_ECONOMICS",
+          "E_DATA_LIMITS"
+        ],
+        "execution_missing": [
+          "送單前須重新核實即時零股報價、可用資金及委託狀態。",
+          "公司事件現況與可能影響348失效價或447.5目標的公司行動仍須核實；SYSTEM_DATA_GAP：historical_corporate_action_adjustment未串接，原始未調整日線未經認證；現況揭露來源不涵蓋完整新聞歷史。"
+        ],
+        "packet_id": "bca34966e62a53f053967e3d4b8850bb564d45a9c9b12403eb60fec17cd8f1a1",
+        "selected_route_id": null,
+        "symbol": "3680",
+        "thesis": "S05均線交叉已觸發，今日盤中站上前日高點且低點363.5高於既有348失效價。375.5限價1股與368限價2股均符合程式費後條件；然而447.5目標在五日持有期限內所需的漲幅缺少相稱的當前推進證據，兩條計畫暫待重審。",
+        "verdict": "WATCH",
+        "wait_conditions": [
+          "今日後續已收到的完成分鐘若越過並維持在既有384.175的20日均線之上，同時仍守住358.5前日高點，可重審兩條既有當日限價計畫；368路徑另須價格回到其既有368限價才可能成交。",
+          "今日價格若跌破348，兩條選定路徑的失效條件成立，須重審假說與路徑。"
+        ]
+      },
+      "challenger": {
+        "counterevidence": "現價仍低於20日均線384.175；447.5目標距375.5入場2.48 ATR、需上漲19.17%，明顯高於已成熟五日歷史高點變幅中位數4.93%及第75百分位7.80%。歷史視窗不能當作勝率或期限內可達的預測。",
+        "evidence_ids": [
+          "E_FEATURES",
+          "E_LEVELS",
+          "E_ECONOMICS",
+          "E_INTRADAY",
+          "E_DAILY_HISTORY",
+          "E_DATA_LIMITS"
+        ],
+        "execution_missing": [
+          "送單前核實即時零股報價、帳戶狀態及公司事件。",
+          "SYSTEM_DATA_GAP：歷史公司行動調整未串接；若影響348支撐或447.5目標，須取得調整證據。"
+        ],
+        "packet_id": "bca34966e62a53f053967e3d4b8850bb564d45a9c9b12403eb60fec17cd8f1a1",
+        "selected_route_id": "9946fb4910909717",
+        "symbol": "3680",
+        "thesis": "S05均線交叉已觸發；盤中收復前日高358.5，11:49至13:05收到的60筆完成分鐘大致維持在374.5至376.5附近。可繼續檢查375.5元限價、1股、348元失效、447.5元目標的既有路徑；費後淨利66.178元、報酬17.56%、報酬風險比1.99。目標在五日內達成的證據偏弱，須保留此限制。",
+        "verdict": "RESEARCH",
+        "wait_conditions": [
+          "掛單前核實原375.5元限價、1股、348元失效及447.5元目標仍適用；若報價有實質變動，重新取價及重審。",
+          "若後續已收到的完成分鐘跌回358.5以下，或盤中跌破348，重新審查或撤銷原假說。"
+        ]
+      }
+    },
+    {
+      "at": "2026-11-30T13:11:17.123219+08:00",
+      "validation_status": "VALID",
+      "state": "RESEARCH_WATCH",
+      "selected_route_id": null,
+      "symbol": "6584",
+      "packet_id": "83429740ed6f6511863304b86508c22aa9b5cbbf428da25fbc4028114bf9331f",
+      "completed_through": "2026-11-27",
+      "execution_context": {
+        "pricing_policy": "PLANNED_LIMIT",
+        "research_support_policy": "advisory",
+        "source": "LIVE_ACCOUNT_CONTEXT"
+      },
+      "intraday": {
+        "last_price": 298.5,
+        "bid": 298.5,
+        "ask": 299.0,
+        "low": 294.0,
+        "high": 307.0,
+        "quote_timestamp": "2026-11-30T13:09:38+08:00",
+        "session_date": "2026-11-30"
+      },
+      "history": {
+        "history_status": "RECEIVED_TICKS_PARTIAL_COVERAGE",
+        "tick_count": 265,
+        "observation_count": 7,
+        "continuous_coverage_verified": false,
+        "coverage": "RECEIVED_TICKS_ONLY_NOT_CERTIFIED_COMPLETE",
+        "storage_error": null,
+        "completed_minute_rows": 60
+      },
+      "economics": [
+        {
+          "allocation_remaining_twd": 5000.0,
+          "blockers": [],
+          "economics": {
+            "entry": 299.0,
+            "invested_twd": 599.598,
+            "modeled_loss_twd": 37.164,
+            "net_profit_twd": 61.737,
+            "net_return": 0.102964,
+            "quantity": 2,
+            "reward_risk": 1.661204,
+            "slippage_bps_each_side": 10,
+            "spread_reserve": 0.5,
+            "stop": 283.5,
+            "target": 333.0
+          },
+          "eligible": true,
+          "entry": 299.0,
+          "existing_modeled_risk_twd": 0.0,
+          "kind": "CURRENT_ASK",
+          "route_id": "03d2d91b44b1b8bc",
+          "stop": {
+            "date": "2026-11-27",
+            "kind": "LAST_COMPLETED_LOW",
+            "known_on": "2026-11-27",
+            "price": 283.5
+          },
+          "target": {
+            "date": "2026-11-12",
+            "kind": "CONFIRMED_SWING_HIGH",
+            "known_on": "2026-11-13",
+            "price": 333.0
+          },
+          "target_distance_atr": 1.3797,
+          "target_required_return": 0.113712,
+          "waiting_for": "RESEARCH_AND_EXECUTION_DATA"
+        },
+        {
+          "allocation_remaining_twd": 5000.0,
+          "blockers": [
+            "CAPITAL_OR_RISK_CAP",
+            "REWARD_RISK_BELOW_FLOOR",
+            "NET_PROFIT_BELOW_FLOOR"
+          ],
+          "economics": {
+            "entry": 297.5,
+            "invested_twd": 298.7975,
+            "modeled_loss_twd": 54.0445,
+            "net_profit_twd": 31.37,
+            "net_return": 0.104987,
+            "quantity": 1,
+            "reward_risk": 0.580448,
+            "slippage_bps_each_side": 10,
+            "spread_reserve": 0.5,
+            "stop": 247.5,
+            "target": 333.0
+          },
+          "eligible": false,
+          "entry": 297.5,
+          "existing_modeled_risk_twd": 0.0,
+          "kind": "OBSERVED_SUPPORT_PULLBACK",
+          "route_id": "4a64d5df63fe4986",
+          "stop": {
+            "date": "2026-11-25",
+            "kind": "CONFIRMED_SWING_LOW",
+            "known_on": "2026-11-26",
+            "price": 247.5
+          },
+          "target": {
+            "date": "2026-11-12",
+            "kind": "CONFIRMED_SWING_HIGH",
+            "known_on": "2026-11-13",
+            "price": 333.0
+          },
+          "target_distance_atr": 1.4406,
+          "target_required_return": 0.119328,
+          "waiting_for": "PRICE_AT_OR_BELOW_ENTRY"
+        },
+        {
+          "allocation_remaining_twd": 5000.0,
+          "blockers": [
+            "REWARD_RISK_BELOW_FLOOR",
+            "NET_PROFIT_BELOW_FLOOR"
+          ],
+          "economics": {
+            "entry": 289.0,
+            "invested_twd": 290.289,
+            "modeled_loss_twd": 45.536,
+            "net_profit_twd": 39.8785,
+            "net_return": 0.137375,
+            "quantity": 1,
+            "reward_risk": 0.875758,
+            "slippage_bps_each_side": 10,
+            "spread_reserve": 0.5,
+            "stop": 247.5,
+            "target": 333.0
+          },
+          "eligible": false,
+          "entry": 289.0,
+          "existing_modeled_risk_twd": 0.0,
+          "kind": "OBSERVED_SUPPORT_PULLBACK",
+          "route_id": "acb3b086d0d29ce5",
+          "stop": {
+            "date": "2026-11-25",
+            "kind": "CONFIRMED_SWING_LOW",
+            "known_on": "2026-11-26",
+            "price": 247.5
+          },
+          "target": {
+            "date": "2026-11-12",
+            "kind": "CONFIRMED_SWING_HIGH",
+            "known_on": "2026-11-13",
+            "price": 333.0
+          },
+          "target_distance_atr": 1.7855,
+          "target_required_return": 0.152249,
+          "waiting_for": "PRICE_AT_OR_BELOW_ENTRY"
+        }
+      ],
+      "researcher": {
+        "counterevidence": "S05 均線交叉買進條件已觸發，299 元入場、2 股、283.5 元失效、333 元目標的路徑通過數值檢查；但盤中最高 307 元後回落至 298.5 元，已收到的完成分鐘收盤由 303.5 元降至 298.5 元，現價仍低於前高 302.5 元。目標距離 1.3797 ATR、需上漲 11.37%，高於已成熟五日歷史高點變幅中位數 2.62%及第 75 百分位 5.23%；重疊視窗不能視為勝率或預測。",
+        "evidence_ids": [
+          "E_FEATURES",
+          "E_LEVELS",
+          "E_ECONOMICS",
+          "E_INTRADAY",
+          "E_DAILY_HISTORY",
+          "E_DATA_LIMITS"
+        ],
+        "execution_missing": [
+          "送單前須重新核實即時零股報價、帳戶可用資金及未結委託。",
+          "公司事件與歷史公司行動尚未完整核實；SYSTEM_DATA_GAP：歷史公司行動調整未串接，原始未調整日線若受除權息等事件影響，支撐與目標的可比性需重審。"
+        ],
+        "packet_id": "83429740ed6f6511863304b86508c22aa9b5cbbf428da25fbc4028114bf9331f",
+        "selected_route_id": null,
+        "symbol": "6584",
+        "thesis": "短線反彈及 S05 訊號支持續查，但目前的盤中回落尚不足以同意既有當日限價計畫。",
+        "verdict": "WATCH",
+        "wait_conditions": [
+          "在當日已收到的後續完成分鐘中，觀察價格能否重新收復前高 302.5 元，並維持在 MA20 298.5 元之上；若盤中跌破已核實低點 294 元，重審限價計畫與失效位置。",
+          "若後續價格跌破原路徑失效價 283.5 元，該路徑假說失效；若取得會改變歷史價位可比性的公司行動資料，也須重審。"
+        ]
+      },
+      "challenger": {
+        "counterevidence": "近60根完成日線仍呈大幅下跌；盤中曾到307元，隨後已收到的完成分鐘由303元附近滑至298.5元，未顯示302.5元前高已守住。299元至333元需上漲11.37%、約1.38 ATR，高於已成熟五日歷史高點變幅第75百分位5.23%；曾觸及333元不代表五日內可重到。唯一合格路徑費後獲利61.737元、報酬10.30%、報酬風險比1.66，空間合格但餘裕有限。",
+        "evidence_ids": [
+          "E_FEATURES",
+          "E_LEVELS",
+          "E_ECONOMICS",
+          "E_DAILY_HISTORY",
+          "E_INTRADAY",
+          "E_DATA_LIMITS"
+        ],
+        "execution_missing": [
+          "送單前更新零股即時報價、可用資金與未結委託。",
+          "SYSTEM_DATA_GAP：historical_corporate_action_adjustment 未串接；須核對公司行動是否改變未調整日線中的283.5元失效或333元目標之可比性。",
+          "官方現況揭露並非完整新聞歷史；送單前核對是否有影響本計畫的公司事件。"
+        ],
+        "packet_id": "83429740ed6f6511863304b86508c22aa9b5cbbf428da25fbc4028114bf9331f",
+        "selected_route_id": null,
+        "symbol": "6584",
+        "thesis": "S05均線訊號已觸發，盤中價格也已回到20日均線附近；但目前收到的分鐘形態轉弱，尚不足以同意299元、2股、283.5元失效及333元目標的當日限價計畫。分鐘資料涵蓋11:28至13:04的60列，缺分鐘未補，不能據此推稱全時段走勢。",
+        "verdict": "WATCH",
+        "wait_conditions": [
+          "後續收到的完成分鐘重新站上302.5元前高，且回測既有299元入場價時守住；屆時重審同一路徑。",
+          "若盤中跌破283.5元既有失效價，重審假說及路徑有效性。"
+        ]
+      }
+    },
+    {
+      "at": "2026-11-30T13:11:17.128829+08:00",
+      "validation_status": "VALID",
+      "state": "RESEARCH_WATCH",
+      "selected_route_id": null,
+      "symbol": "3680",
+      "packet_id": "e2839eb13adcf11baeb1dcd7553b6e2eef360d5976471fe96a9b7d09a3a09794",
+      "completed_through": "2026-11-27",
+      "execution_context": {
+        "pricing_policy": "PLANNED_LIMIT",
+        "research_support_policy": "advisory",
+        "source": "LIVE_ACCOUNT_CONTEXT"
+      },
+      "intraday": {
+        "last_price": 375.0,
+        "bid": 374.5,
+        "ask": 375.0,
+        "low": 363.5,
+        "high": 377.0,
+        "quote_timestamp": "2026-11-30T13:09:38+08:00",
+        "session_date": "2026-11-30"
+      },
+      "history": {
+        "history_status": "RECEIVED_TICKS_PARTIAL_COVERAGE",
+        "tick_count": 433,
+        "observation_count": 19,
+        "continuous_coverage_verified": false,
+        "coverage": "RECEIVED_TICKS_ONLY_NOT_CERTIFIED_COMPLETE",
+        "storage_error": null,
+        "completed_minute_rows": 60
+      },
+      "economics": [
+        {
+          "allocation_remaining_twd": 5000.0,
+          "blockers": [],
+          "economics": {
+            "entry": 375.0,
+            "invested_twd": 376.375,
+            "modeled_loss_twd": 32.2225,
+            "net_profit_twd": 67.178,
+            "net_return": 0.178487,
+            "quantity": 1,
+            "reward_risk": 2.084817,
+            "slippage_bps_each_side": 10,
+            "spread_reserve": 0.5,
+            "stop": 348.0,
+            "target": 447.5
+          },
+          "eligible": true,
+          "entry": 375.0,
+          "existing_modeled_risk_twd": 0.0,
+          "kind": "CURRENT_ASK",
+          "route_id": "325a50b1f8297058",
+          "stop": {
+            "date": "2026-11-27",
+            "kind": "LAST_COMPLETED_LOW",
+            "known_on": "2026-11-27",
+            "price": 348.0
+          },
+          "target": {
+            "date": "2026-11-10",
+            "kind": "CONFIRMED_SWING_HIGH",
+            "known_on": "2026-11-11",
+            "price": 447.5
+          },
+          "target_distance_atr": 2.4969,
+          "target_required_return": 0.193333,
+          "waiting_for": "RESEARCH_AND_EXECUTION_DATA"
+        },
+        {
+          "allocation_remaining_twd": 5000.0,
+          "blockers": [],
+          "economics": {
+            "entry": 368.0,
+            "invested_twd": 737.736,
+            "modeled_loss_twd": 47.431,
+            "net_profit_twd": 151.37,
+            "net_return": 0.205182,
+            "quantity": 2,
+            "reward_risk": 3.191373,
+            "slippage_bps_each_side": 10,
+            "spread_reserve": 0.5,
+            "stop": 348.0,
+            "target": 447.5
+          },
+          "eligible": true,
+          "entry": 368.0,
+          "existing_modeled_risk_twd": 0.0,
+          "kind": "OBSERVED_SUPPORT_PULLBACK",
+          "route_id": "5c9010265e97458e",
+          "stop": {
+            "date": "2026-11-27",
+            "kind": "LAST_COMPLETED_LOW",
+            "known_on": "2026-11-27",
+            "price": 348.0
+          },
+          "target": {
+            "date": "2026-11-10",
+            "kind": "CONFIRMED_SWING_HIGH",
+            "known_on": "2026-11-11",
+            "price": 447.5
+          },
+          "target_distance_atr": 2.738,
+          "target_required_return": 0.216033,
+          "waiting_for": "PRICE_AT_OR_BELOW_ENTRY"
+        }
+      ],
+      "researcher": {
+        "counterevidence": "S05 均線交叉買進條件已觸發；盤中價格已高於前高 358.5 元，收到的 60 根完成分鐘涵蓋 11:51 至 13:07，後段多在 374.5 至 376.5 元附近。但現價 375 元仍低於 MA20 384.175 元。375 元路徑的 447.5 元目標距離 2.4969 ATR、需上漲 19.33%；368 元回檔路徑需上漲 21.60%，均遠高於已成熟五日歷史高點變幅中位數 4.93%及第 75 百分位 7.80%。這些重疊視窗不能視為勝率或經校準預測。",
+        "evidence_ids": [
+          "E_FEATURES",
+          "E_LEVELS",
+          "E_ECONOMICS",
+          "E_INTRADAY",
+          "E_DAILY_HISTORY",
+          "E_DATA_LIMITS"
+        ],
+        "execution_missing": [
+          "送單前須重新核實即時零股報價、帳戶可用資金及未結委託。",
+          "公司事件與歷史公司行動尚未完整核實；SYSTEM_DATA_GAP：歷史公司行動調整未串接，原始未調整日線若受除權息等事件影響，前高與目標的可比性需重審。"
+        ],
+        "packet_id": "e2839eb13adcf11baeb1dcd7553b6e2eef360d5976471fe96a9b7d09a3a09794",
+        "selected_route_id": null,
+        "symbol": "3680",
+        "thesis": "收復前高使反彈假說值得追蹤，兩條既有路徑也通過數值檢查；但距目標的五日漲幅要求偏大，且尚未收復 MA20，暫不認同掛出任一路徑的當日限價計畫。",
+        "verdict": "WATCH",
+        "wait_conditions": [
+          "檢查當日後續收到的完成分鐘能否收復 MA20 384.175 元，同時維持在前高 358.5 元之上；若回到既有 368 元入場價，須核對當時價格仍未跌破已核實日低 363.5 元，再重審原路徑。",
+          "若盤中跌破已核實低點 363.5 元，重審兩條路徑；若跌破兩條路徑共同失效價 348 元，原假說失效。取得影響歷史價位可比性的公司行動資料時亦須重審。"
+        ]
+      },
+      "challenger": {
+        "counterevidence": "盤中已越過358.5元前高及361.5元近端高點，但375元仍低於384.175元的20日均線。已收到的完成分鐘多在374.5至376.5元橫向，尚未顯示穿越該壓力。375元至447.5元需上漲19.33%、約2.50 ATR；368元路徑需上漲21.60%、約2.74 ATR，均遠高於已成熟五日歷史高點變幅第75百分位7.80%。這些重疊視窗不是勝率或校準預測。",
+        "evidence_ids": [
+          "E_FEATURES",
+          "E_LEVELS",
+          "E_ECONOMICS",
+          "E_DAILY_HISTORY",
+          "E_INTRADAY",
+          "E_DATA_LIMITS"
+        ],
+        "execution_missing": [
+          "送單前更新零股即時報價、可用資金與未結委託。",
+          "SYSTEM_DATA_GAP：historical_corporate_action_adjustment 未串接；須核對公司行動是否影響348元失效及447.5元目標的可比性。",
+          "官方現況揭露並非完整新聞歷史；送單前核對是否有影響本計畫的公司事件。"
+        ],
+        "packet_id": "e2839eb13adcf11baeb1dcd7553b6e2eef360d5976471fe96a9b7d09a3a09794",
+        "selected_route_id": null,
+        "symbol": "3680",
+        "thesis": "S05均線訊號已觸發，375元與368元兩條既有路徑均通過數值門檻，且盤中已收復前高；但20日均線仍是近端壓力，五日目標要求的漲幅偏大，暫不足以同意任一路徑的限價計畫。已收到11:51至13:07的60列完成分鐘，可評估局部盤整，不能視為全時段完整成交。",
+        "verdict": "WATCH",
+        "wait_conditions": [
+          "後續收到的完成分鐘突破384.175元20日均線，並在回測既有375元入場價時守住，重審375元路徑。",
+          "若回測既有368元入場價後，後續完成分鐘重新站回375元，重審368元路徑；若跌破348元既有失效價，重審路徑有效性。"
+        ]
+      }
+    },
+    {
+      "at": "2026-11-30T13:15:05.092599+08:00",
+      "validation_status": "VALID",
+      "state": "RESEARCH_WATCH",
+      "selected_route_id": null,
+      "symbol": "6584",
+      "packet_id": "8b6dc574d7d5e5c76c207af05f45b3b6f2dcc67c02d536b433ff53c07f91aa00",
+      "completed_through": "2026-11-27",
+      "execution_context": {
+        "pricing_policy": "PLANNED_LIMIT",
+        "research_support_policy": "advisory",
+        "source": "LIVE_ACCOUNT_CONTEXT"
+      },
+      "intraday": {
+        "last_price": 299.0,
+        "bid": 298.5,
+        "ask": 299.0,
+        "low": 294.0,
+        "high": 307.0,
+        "quote_timestamp": "2026-11-30T13:13:29+08:00",
+        "session_date": "2026-11-30"
+      },
+      "history": {
+        "history_status": "RECEIVED_TICKS_PARTIAL_COVERAGE",
+        "tick_count": 269,
+        "observation_count": 9,
+        "continuous_coverage_verified": false,
+        "coverage": "RECEIVED_TICKS_ONLY_NOT_CERTIFIED_COMPLETE",
+        "storage_error": null,
+        "completed_minute_rows": 60
+      },
+      "economics": [
+        {
+          "allocation_remaining_twd": 5000.0,
+          "blockers": [],
+          "economics": {
+            "entry": 299.0,
+            "invested_twd": 599.598,
+            "modeled_loss_twd": 37.164,
+            "net_profit_twd": 61.737,
+            "net_return": 0.102964,
+            "quantity": 2,
+            "reward_risk": 1.661204,
+            "slippage_bps_each_side": 10,
+            "spread_reserve": 0.5,
+            "stop": 283.5,
+            "target": 333.0
+          },
+          "eligible": true,
+          "entry": 299.0,
+          "existing_modeled_risk_twd": 0.0,
+          "kind": "CURRENT_ASK",
+          "route_id": "03d2d91b44b1b8bc",
+          "stop": {
+            "date": "2026-11-27",
+            "kind": "LAST_COMPLETED_LOW",
+            "known_on": "2026-11-27",
+            "price": 283.5
+          },
+          "target": {
+            "date": "2026-11-12",
+            "kind": "CONFIRMED_SWING_HIGH",
+            "known_on": "2026-11-13",
+            "price": 333.0
+          },
+          "target_distance_atr": 1.3797,
+          "target_required_return": 0.113712,
+          "waiting_for": "RESEARCH_AND_EXECUTION_DATA"
+        },
+        {
+          "allocation_remaining_twd": 5000.0,
+          "blockers": [
+            "CAPITAL_OR_RISK_CAP",
+            "REWARD_RISK_BELOW_FLOOR",
+            "NET_PROFIT_BELOW_FLOOR"
+          ],
+          "economics": {
+            "entry": 297.5,
+            "invested_twd": 298.7975,
+            "modeled_loss_twd": 54.0445,
+            "net_profit_twd": 31.37,
+            "net_return": 0.104987,
+            "quantity": 1,
+            "reward_risk": 0.580448,
+            "slippage_bps_each_side": 10,
+            "spread_reserve": 0.5,
+            "stop": 247.5,
+            "target": 333.0
+          },
+          "eligible": false,
+          "entry": 297.5,
+          "existing_modeled_risk_twd": 0.0,
+          "kind": "OBSERVED_SUPPORT_PULLBACK",
+          "route_id": "4a64d5df63fe4986",
+          "stop": {
+            "date": "2026-11-25",
+            "kind": "CONFIRMED_SWING_LOW",
+            "known_on": "2026-11-26",
+            "price": 247.5
+          },
+          "target": {
+            "date": "2026-11-12",
+            "kind": "CONFIRMED_SWING_HIGH",
+            "known_on": "2026-11-13",
+            "price": 333.0
+          },
+          "target_distance_atr": 1.4406,
+          "target_required_return": 0.119328,
+          "waiting_for": "PRICE_AT_OR_BELOW_ENTRY"
+        },
+        {
+          "allocation_remaining_twd": 5000.0,
+          "blockers": [
+            "REWARD_RISK_BELOW_FLOOR",
+            "NET_PROFIT_BELOW_FLOOR"
+          ],
+          "economics": {
+            "entry": 289.0,
+            "invested_twd": 290.289,
+            "modeled_loss_twd": 45.536,
+            "net_profit_twd": 39.8785,
+            "net_return": 0.137375,
+            "quantity": 1,
+            "reward_risk": 0.875758,
+            "slippage_bps_each_side": 10,
+            "spread_reserve": 0.5,
+            "stop": 247.5,
+            "target": 333.0
+          },
+          "eligible": false,
+          "entry": 289.0,
+          "existing_modeled_risk_twd": 0.0,
+          "kind": "OBSERVED_SUPPORT_PULLBACK",
+          "route_id": "acb3b086d0d29ce5",
+          "stop": {
+            "date": "2026-11-25",
+            "kind": "CONFIRMED_SWING_LOW",
+            "known_on": "2026-11-26",
+            "price": 247.5
+          },
+          "target": {
+            "date": "2026-11-12",
+            "kind": "CONFIRMED_SWING_HIGH",
+            "known_on": "2026-11-13",
+            "price": 333.0
+          },
+          "target_distance_atr": 1.7855,
+          "target_required_return": 0.152249,
+          "waiting_for": "PRICE_AT_OR_BELOW_ENTRY"
+        }
+      ],
+      "researcher": {
+        "counterevidence": "近60根完成日線呈長期下跌；今日盤中雖一度達307元，13:13報價299元已低於前高302.5元，已收到的完成分鐘也由約303元回落至298至299元。333元目標距入場價11.37%、1.38 ATR，明顯高於歷史五日高點變幅中位數2.62%及第75百分位5.23%；重疊視窗僅供描述，不能視為勝率或期限內到價預測。若跌破既有失效價283.5元，假說即被推翻。",
+        "evidence_ids": [
+          "E_FEATURES",
+          "E_DAILY_HISTORY",
+          "E_INTRADAY",
+          "E_ECONOMICS",
+          "E_DATA_LIMITS"
+        ],
+        "execution_missing": [
+          "即時行情：執行前須重取報價並核對299元限價計畫。",
+          "公司事件：官方現況揭露不含完整新聞歷史，須核對會影響支撐、目標或風險的新事件。",
+          "SYSTEM_DATA_GAP: historical_corporate_action_adjustment；原始未調整日線尚未核實公司行動。"
+        ],
+        "packet_id": "8b6dc574d7d5e5c76c207af05f45b3b6f2dcc67c02d536b433ff53c07f91aa00",
+        "selected_route_id": null,
+        "symbol": "6584",
+        "thesis": "S05均線交叉已觸發，盤中價也已回到20日線298.5元之上；299元、2股、失效283.5元、目標333元的既有路徑費後合格。但前高302.5元尚未重新站回，五日目標所需漲幅相對歷史描述偏大，當日限價研究仍待價格確認。",
+        "verdict": "WATCH",
+        "wait_conditions": [
+          "觀察當日後續已收到的完成分鐘是否重新收於前高302.5元之上，且維持在20日線298.5元之上；若再回落，重審反彈假說。",
+          "若當日價格嚴格跌破既有失效價283.5元，重審並視為此路徑失效；若報價或公司事件改變，按原路徑重新核對。"
+        ]
+      },
+      "challenger": {
+        "counterevidence": "盤中曾到307元，但13:11完成分鐘收於298.5元，最新價299元，回落至前高302.5元及20日均線298.5元附近。333元目標距入場價1.3797 ATR、需上漲11.37%；已成熟的五日歷史高點變幅第75百分位為5.23%，期限內重到目標仍缺支持。",
+        "evidence_ids": [
+          "E_INTRADAY",
+          "E_FEATURES",
+          "E_ECONOMICS",
+          "E_LEVELS",
+          "E_DAILY_HISTORY",
+          "E_DATA_LIMITS"
+        ],
+        "execution_missing": [
+          "送單前核實即時零股報價及帳戶狀態",
+          "SYSTEM_DATA_GAP：歷史公司行動調整未串接；須查明是否影響283.5元失效價或333元目標"
+        ],
+        "packet_id": "8b6dc574d7d5e5c76c207af05f45b3b6f2dcc67c02d536b433ff53c07f91aa00",
+        "selected_route_id": null,
+        "symbol": "6584",
+        "thesis": "S05均線交叉已觸發，299元、2股、283.5元失效及333元目標的路徑費後數值合格；但本次衝過前高後回落，現有盤中形態尚不足以支持掛該限價計畫。",
+        "verdict": "WATCH",
+        "wait_conditions": [
+          "重審後續收到的完成分鐘是否重新收在302.5元以上，且其後收到的完成分鐘仍維持在302.5元以上；若跌破283.5元，原路徑失效。",
+          "若報價或公司行動查核改變原路徑的入場、失效或目標依據，依原系統重新計算及審查。"
+        ]
+      }
+    },
+    {
+      "at": "2026-11-30T13:15:05.100311+08:00",
+      "validation_status": "VALID",
+      "state": "RESEARCH_WATCH",
+      "selected_route_id": null,
+      "symbol": "3680",
+      "packet_id": "494539c86ec101b29f39365d96dea07372cff24918ad92c77045becafd42ecfc",
+      "completed_through": "2026-11-27",
+      "execution_context": {
+        "pricing_policy": "PLANNED_LIMIT",
+        "research_support_policy": "advisory",
+        "source": "LIVE_ACCOUNT_CONTEXT"
+      },
+      "intraday": {
+        "last_price": 374.5,
+        "bid": 374.0,
+        "ask": 375.0,
+        "low": 363.5,
+        "high": 377.0,
+        "quote_timestamp": "2026-11-30T13:13:29+08:00",
+        "session_date": "2026-11-30"
+      },
+      "history": {
+        "history_status": "RECEIVED_TICKS_PARTIAL_COVERAGE",
+        "tick_count": 436,
+        "observation_count": 21,
+        "continuous_coverage_verified": false,
+        "coverage": "RECEIVED_TICKS_ONLY_NOT_CERTIFIED_COMPLETE",
+        "storage_error": null,
+        "completed_minute_rows": 60
+      },
+      "economics": [
+        {
+          "allocation_remaining_twd": 5000.0,
+          "blockers": [],
+          "economics": {
+            "entry": 375.0,
+            "invested_twd": 376.375,
+            "modeled_loss_twd": 32.722,
+            "net_profit_twd": 66.6785,
+            "net_return": 0.17716,
+            "quantity": 1,
+            "reward_risk": 2.037727,
+            "slippage_bps_each_side": 10,
+            "spread_reserve": 1.0,
+            "stop": 348.0,
+            "target": 447.5
+          },
+          "eligible": true,
+          "entry": 375.0,
+          "existing_modeled_risk_twd": 0.0,
+          "kind": "CURRENT_ASK",
+          "route_id": "3629dba98412bddb",
+          "stop": {
+            "date": "2026-11-27",
+            "kind": "LAST_COMPLETED_LOW",
+            "known_on": "2026-11-27",
+            "price": 348.0
+          },
+          "target": {
+            "date": "2026-11-10",
+            "kind": "CONFIRMED_SWING_HIGH",
+            "known_on": "2026-11-11",
+            "price": 447.5
+          },
+          "target_distance_atr": 2.4969,
+          "target_required_return": 0.193333,
+          "waiting_for": "RESEARCH_AND_EXECUTION_DATA"
+        },
+        {
+          "allocation_remaining_twd": 5000.0,
+          "blockers": [],
+          "economics": {
+            "entry": 368.0,
+            "invested_twd": 737.736,
+            "modeled_loss_twd": 48.43,
+            "net_profit_twd": 150.371,
+            "net_return": 0.203828,
+            "quantity": 2,
+            "reward_risk": 3.104914,
+            "slippage_bps_each_side": 10,
+            "spread_reserve": 1.0,
+            "stop": 348.0,
+            "target": 447.5
+          },
+          "eligible": true,
+          "entry": 368.0,
+          "existing_modeled_risk_twd": 0.0,
+          "kind": "OBSERVED_SUPPORT_PULLBACK",
+          "route_id": "6632d77914327199",
+          "stop": {
+            "date": "2026-11-27",
+            "kind": "LAST_COMPLETED_LOW",
+            "known_on": "2026-11-27",
+            "price": 348.0
+          },
+          "target": {
+            "date": "2026-11-10",
+            "kind": "CONFIRMED_SWING_HIGH",
+            "known_on": "2026-11-11",
+            "price": 447.5
+          },
+          "target_distance_atr": 2.738,
+          "target_required_return": 0.216033,
+          "waiting_for": "PRICE_AT_OR_BELOW_ENTRY"
+        }
+      ],
+      "researcher": {
+        "counterevidence": "今日已收復前一日高點358.5元，11:54至13:12收到的60筆完成分鐘多在374.5至376.5元附近，但未認證涵蓋全部成交；現價374.5元仍低於20日線384.175元。447.5元目標距375元入場價19.33%、2.50 ATR，368元路徑則需21.60%、2.74 ATR，均遠高於歷史五日高點變幅中位數4.93%及第75百分位7.80%。這些重疊視窗並非勝率或預測。若跌破兩路徑共同失效價348元，假說即被推翻。",
+        "evidence_ids": [
+          "E_FEATURES",
+          "E_DAILY_HISTORY",
+          "E_INTRADAY",
+          "E_ECONOMICS",
+          "E_DATA_LIMITS"
+        ],
+        "execution_missing": [
+          "即時行情：執行前須重取報價，並核對所選路徑的限價與股數。",
+          "公司事件：官方現況揭露不含完整新聞歷史，須核對會影響支撐、目標或風險的新事件。",
+          "SYSTEM_DATA_GAP: historical_corporate_action_adjustment；原始未調整日線尚未核實公司行動。"
+        ],
+        "packet_id": "494539c86ec101b29f39365d96dea07372cff24918ad92c77045becafd42ecfc",
+        "selected_route_id": null,
+        "symbol": "3680",
+        "thesis": "S05均線交叉已觸發，今日收復前高，375元、1股及368元、2股兩條既有路徑均費後合格，失效價同為348元、目標同為447.5元。已收到的分鐘支持局部維持在前高之上，但尚未收復20日線，且五日目標所需漲幅相對歷史描述偏大，故繼續觀察。",
+        "verdict": "WATCH",
+        "wait_conditions": [
+          "觀察當日後續已收到的完成分鐘是否收於20日線384.175元之上，並維持在前高358.5元之上；若仍受阻於20日線或跌回前高之下，重審突破假說。",
+          "若當日價格嚴格跌破既有失效價348元，兩條路徑均須重審；若再觸及368元，核對收到的完成分鐘是否顯示回穩，不能僅憑觸價批准。"
+        ]
+      },
+      "challenger": {
+        "counterevidence": "前高358.5元已在盤中收復，但現價仍低於20日均線384.175元；375元直接入場有追價壓力。368元路徑到447.5元需上漲21.60%、距離2.738 ATR，明顯高於已成熟的五日歷史高點變幅第75百分位7.80%；歷史視窗不能視為到價機率。",
+        "evidence_ids": [
+          "E_INTRADAY",
+          "E_FEATURES",
+          "E_ECONOMICS",
+          "E_LEVELS",
+          "E_DAILY_HISTORY",
+          "E_DATA_LIMITS"
+        ],
+        "execution_missing": [
+          "送單前核實即時零股報價及帳戶狀態",
+          "SYSTEM_DATA_GAP：歷史公司行動調整未串接；須查明是否影響348元失效價或447.5元目標"
+        ],
+        "packet_id": "494539c86ec101b29f39365d96dea07372cff24918ad92c77045becafd42ecfc",
+        "selected_route_id": "6632d77914327199",
+        "symbol": "3680",
+        "thesis": "S05均線交叉已觸發；盤中收復358.5元前高，收到的11:54至13:12完成分鐘多在374.5至376.5元附近，支持繼續研究既有368元限價、2股、348元失效、447.5元目標的回測路徑。該路徑費後獲利150.371元、報酬20.38%、報酬風險比3.10；同意研究此計畫不等於同意送單或預測五日內到價。",
+        "verdict": "RESEARCH",
+        "wait_conditions": [
+          "價格回到368元時，核對當時收到的完成分鐘及即時報價是否仍支持358.5元前高已收復的形態；若跌破348元，原路徑失效。",
+          "若報價或公司行動查核改變原路徑的入場、失效或目標依據，依原系統重新計算及審查。"
+        ]
+      }
+    },
+    {
+      "at": "2026-11-30T13:26:13.598661+08:00",
+      "validation_status": "VALID",
+      "state": "RESEARCH_WATCH",
+      "selected_route_id": null,
+      "symbol": "3680",
+      "packet_id": "a4361918fd6a91eb1c2fd399e34ba7126c9bff0554b5a7044aa4388c7a816f26",
+      "completed_through": "2026-11-27",
+      "execution_context": {
+        "pricing_policy": "PLANNED_LIMIT",
+        "research_support_policy": "advisory",
+        "source": "LIVE_ACCOUNT_CONTEXT"
+      },
+      "intraday": {
+        "last_price": 374.0,
+        "bid": 374.0,
+        "ask": 375.0,
+        "low": 363.5,
+        "high": 377.0,
+        "quote_timestamp": "2026-11-30T13:25:01+08:00",
+        "session_date": "2026-11-30"
+      },
+      "history": {
+        "history_status": "RECEIVED_TICKS_PARTIAL_COVERAGE",
+        "tick_count": 454,
+        "observation_count": 22,
+        "continuous_coverage_verified": false,
+        "coverage": "RECEIVED_TICKS_ONLY_NOT_CERTIFIED_COMPLETE",
+        "storage_error": null,
+        "completed_minute_rows": 60
+      },
+      "economics": [
+        {
+          "allocation_remaining_twd": 5000.0,
+          "blockers": [],
+          "economics": {
+            "entry": 375.0,
+            "invested_twd": 376.375,
+            "modeled_loss_twd": 32.722,
+            "net_profit_twd": 66.6785,
+            "net_return": 0.17716,
+            "quantity": 1,
+            "reward_risk": 2.037727,
+            "slippage_bps_each_side": 10,
+            "spread_reserve": 1.0,
+            "stop": 348.0,
+            "target": 447.5
+          },
+          "eligible": true,
+          "entry": 375.0,
+          "existing_modeled_risk_twd": 0.0,
+          "kind": "CURRENT_ASK",
+          "route_id": "3629dba98412bddb",
+          "stop": {
+            "date": "2026-11-27",
+            "kind": "LAST_COMPLETED_LOW",
+            "known_on": "2026-11-27",
+            "price": 348.0
+          },
+          "target": {
+            "date": "2026-11-10",
+            "kind": "CONFIRMED_SWING_HIGH",
+            "known_on": "2026-11-11",
+            "price": 447.5
+          },
+          "target_distance_atr": 2.4969,
+          "target_required_return": 0.193333,
+          "waiting_for": "RESEARCH_AND_EXECUTION_DATA"
+        },
+        {
+          "allocation_remaining_twd": 5000.0,
+          "blockers": [],
+          "economics": {
+            "entry": 368.0,
+            "invested_twd": 737.736,
+            "modeled_loss_twd": 48.43,
+            "net_profit_twd": 150.371,
+            "net_return": 0.203828,
+            "quantity": 2,
+            "reward_risk": 3.104914,
+            "slippage_bps_each_side": 10,
+            "spread_reserve": 1.0,
+            "stop": 348.0,
+            "target": 447.5
+          },
+          "eligible": true,
+          "entry": 368.0,
+          "existing_modeled_risk_twd": 0.0,
+          "kind": "OBSERVED_SUPPORT_PULLBACK",
+          "route_id": "6632d77914327199",
+          "stop": {
+            "date": "2026-11-27",
+            "kind": "LAST_COMPLETED_LOW",
+            "known_on": "2026-11-27",
+            "price": 348.0
+          },
+          "target": {
+            "date": "2026-11-10",
+            "kind": "CONFIRMED_SWING_HIGH",
+            "known_on": "2026-11-11",
+            "price": 447.5
+          },
+          "target_distance_atr": 2.738,
+          "target_required_return": 0.216033,
+          "waiting_for": "PRICE_AT_OR_BELOW_ENTRY"
+        }
+      ],
+      "researcher": {
+        "counterevidence": "完整60根日線顯示中期下跌，11/27收盤348.5低於20日均線384.175；盤中雖已站上前高358.5，最新374仍低於20日均線。兩條合格路徑要在五個交易日內達447.5，分別需上漲19.33%與21.60%、跨越2.50與2.74 ATR；55個已成熟重疊視窗的高點變幅中位數為4.93%、第75百分位為7.80%。這不是勝率或預測，但顯示目標要求明顯較高。",
+        "evidence_ids": [
+          "E_DAILY_HISTORY",
+          "E_FEATURES",
+          "E_INTRADAY",
+          "E_ECONOMICS",
+          "E_DATA_LIMITS"
+        ],
+        "execution_missing": [
+          "送單前須重新核實即時零股報價、帳戶可用資金及待成交委託；本判斷未取得之後的狀態。",
+          "須核實最新公司公告及公司行動是否改變348失效位或447.5目標的可比性。",
+          "SYSTEM_DATA_GAP：historical_corporate_action_adjustment 未串接，原始未調整日線的價位可比性尚未認證。"
+        ],
+        "packet_id": "a4361918fd6a91eb1c2fd399e34ba7126c9bff0554b5a7044aa4388c7a816f26",
+        "selected_route_id": null,
+        "symbol": "3680",
+        "thesis": "S05日線均線訊號已觸發；盤中最高377、最新374，已收復前高358.5，提供短線反彈假說。已收到12:09至13:24共60列完成分鐘彙整，多數在374至376.5附近，但僅涵蓋已收到的成交明細，不能證明全日連續站穩。375及368兩條既有路徑費後條件均合格；目前反彈相對於中期跌勢與五日目標仍需價格確認，暫不認同掛出當日限價計畫。",
+        "verdict": "WATCH",
+        "wait_conditions": [
+          "若當日後續收到的完成分鐘在重測既有前高358.5後仍收於其上，且盤中低點未跌破363.5，重審375路徑；同時觀察是否收復既有20日均線384.175。缺漏分鐘不視為連續守住。",
+          "若報價回到既有368入場價或以下，檢查其後收到的完成分鐘是否重新站回368、且盤中未跌破363.5，再重審368路徑。",
+          "若跌破348，兩條路徑的既有失效位遭破壞；若公司行動核實改變歷史價位基準，重新檢查支撐與目標的可比性。"
+        ]
+      },
+      "challenger": {
+        "counterevidence": "近20日報酬為−29.24%，盤中374仍低於20日均線384.175，且447.5目標須自375或368分別上漲19.33%或21.60%、移動2.50或2.74 ATR。已成熟的5日歷史高點變幅中位數4.93%、第75百分位7.80%；重疊視窗不能當作勝率，但不足以支持在5個交易日內重到目標。",
+        "evidence_ids": [
+          "E_FEATURES",
+          "E_ECONOMICS",
+          "E_INTRADAY",
+          "E_DAILY_HISTORY",
+          "E_DATA_LIMITS"
+        ],
+        "execution_missing": [
+          "送單前重新核實即時零股報價、帳戶可用資金與委託狀態。",
+          "核實目前公司公告及可能影響支撐、目標或風險的公司行動；現有官方揭露來源並非完整新聞歷史。",
+          "SYSTEM_DATA_GAP：historical_corporate_action_adjustment 未串接，原始日線的公司行動調整尚未認證。"
+        ],
+        "packet_id": "a4361918fd6a91eb1c2fd399e34ba7126c9bff0554b5a7044aa4388c7a816f26",
+        "selected_route_id": null,
+        "symbol": "3680",
+        "thesis": "S05均線訊號已觸發；盤中已收復前一日高點358.5與5日均線，且當日低點363.5未跌破兩條合格路徑的348失效價。兩條路徑費後條件合格，但目前反彈距447.5目標較遠、384.175近端壓力尚未收復；368回測的局部形態也未由收到的完成分鐘確認，因此暫不認可掛出既有限價計畫。",
+        "verdict": "WATCH",
+        "wait_conditions": [
+          "若後續收到的完成分鐘顯示價格突破並維持在384.175之上，且回到既有375限價時仍守住358.5、當日低點未跌破348，重審375路徑及5日目標可達性。",
+          "若後續收到的完成分鐘顯示回測既有368價位後重新站上368，並維持358.5之上、當日低點未跌破348，重審368路徑；已收到的60列分鐘僅涵蓋12:09至13:24的部分成交，不能據此認定較早的回測已確認。",
+          "若當日價格跌破348，或新公司行動改變原始價位基礎，重新評估兩條路徑。"
+        ]
+      }
+    },
+    {
+      "at": "2026-11-30T13:28:06.663853+08:00",
+      "validation_status": "VALID",
+      "state": "RESEARCH_WATCH",
+      "selected_route_id": null,
+      "symbol": "3680",
+      "packet_id": "4d0b11e767d0a60d2a4cf2a71a62a6e0e46d729f1c850764fda3cf73e49a5e26",
+      "completed_through": "2026-11-27",
+      "execution_context": {
+        "pricing_policy": "PLANNED_LIMIT",
+        "research_support_policy": "advisory",
+        "source": "LIVE_ACCOUNT_CONTEXT"
+      },
+      "intraday": {
+        "last_price": 371.5,
+        "bid": 373.0,
+        "ask": 375.0,
+        "low": 363.5,
+        "high": 377.0,
+        "quote_timestamp": "2026-11-30T13:27:02+08:00",
+        "session_date": "2026-11-30"
+      },
+      "history": {
+        "history_status": "RECEIVED_TICKS_PARTIAL_COVERAGE",
+        "tick_count": 457,
+        "observation_count": 23,
+        "continuous_coverage_verified": false,
+        "coverage": "RECEIVED_TICKS_ONLY_NOT_CERTIFIED_COMPLETE",
+        "storage_error": null,
+        "completed_minute_rows": 60
+      },
+      "economics": [
+        {
+          "allocation_remaining_twd": 5000.0,
+          "blockers": [],
+          "economics": {
+            "entry": 375.0,
+            "invested_twd": 376.375,
+            "modeled_loss_twd": 33.721,
+            "net_profit_twd": 65.6795,
+            "net_return": 0.174505,
+            "quantity": 1,
+            "reward_risk": 1.947733,
+            "slippage_bps_each_side": 10,
+            "spread_reserve": 2.0,
+            "stop": 348.0,
+            "target": 447.5
+          },
+          "eligible": true,
+          "entry": 375.0,
+          "existing_modeled_risk_twd": 0.0,
+          "kind": "CURRENT_ASK",
+          "route_id": "8604406e18d52d9a",
+          "stop": {
+            "date": "2026-11-27",
+            "kind": "LAST_COMPLETED_LOW",
+            "known_on": "2026-11-27",
+            "price": 348.0
+          },
+          "target": {
+            "date": "2026-11-10",
+            "kind": "CONFIRMED_SWING_HIGH",
+            "known_on": "2026-11-11",
+            "price": 447.5
+          },
+          "target_distance_atr": 2.4969,
+          "target_required_return": 0.193333,
+          "waiting_for": "RESEARCH_AND_EXECUTION_DATA"
+        },
+        {
+          "allocation_remaining_twd": 5000.0,
+          "blockers": [],
+          "economics": {
+            "entry": 368.0,
+            "invested_twd": 369.368,
+            "modeled_loss_twd": 26.714,
+            "net_profit_twd": 72.6865,
+            "net_return": 0.196786,
+            "quantity": 1,
+            "reward_risk": 2.720914,
+            "slippage_bps_each_side": 10,
+            "spread_reserve": 2.0,
+            "stop": 348.0,
+            "target": 447.5
+          },
+          "eligible": true,
+          "entry": 368.0,
+          "existing_modeled_risk_twd": 0.0,
+          "kind": "OBSERVED_SUPPORT_PULLBACK",
+          "route_id": "d98275454bf8ec71",
+          "stop": {
+            "date": "2026-11-27",
+            "kind": "LAST_COMPLETED_LOW",
+            "known_on": "2026-11-27",
+            "price": 348.0
+          },
+          "target": {
+            "date": "2026-11-10",
+            "kind": "CONFIRMED_SWING_HIGH",
+            "known_on": "2026-11-11",
+            "price": 447.5
+          },
+          "target_distance_atr": 2.738,
+          "target_required_return": 0.216033,
+          "waiting_for": "PRICE_AT_OR_BELOW_ENTRY"
+        }
+      ],
+      "researcher": {
+        "counterevidence": "11月27日收盤348.5仍低於20日均線384.175，完整日線顯示此前持續下跌；11月30日盤中雖已站上前高358.5，但13:25已收到的完成分鐘收於371.5，低於375。兩條路徑要在五個交易日內到447.5，分別需上漲19.33%與21.60%、距目標2.50與2.74 ATR；已成熟歷史高點變幅的中位數為4.93%、第75百分位為7.80%。重疊視窗只描述歷史變幅，不是勝率。",
+        "evidence_ids": [
+          "E_FEATURES",
+          "E_DAILY_HISTORY",
+          "E_INTRADAY",
+          "E_ECONOMICS",
+          "E_DATA_LIMITS"
+        ],
+        "execution_missing": [
+          "送單前核實即時零股報價、可用資金及委託狀態；13:27報價不能代替送單時狀態。",
+          "SYSTEM_DATA_GAP：historical_corporate_action_adjustment 未串接，原始日線的支撐348、目標447.5是否受公司行動影響尚未認證。",
+          "SOURCE_DATA_GAP：current_disclosures 缺完整新聞歷史；官方現況查詢未列公告或近期公司行動，但仍須核實有無影響本計畫價位或風險的事件。"
+        ],
+        "packet_id": "4d0b11e767d0a60d2a4cf2a71a62a6e0e46d729f1c850764fda3cf73e49a5e26",
+        "selected_route_id": null,
+        "symbol": "3680",
+        "thesis": "S05均線交叉買進條件已觸發，盤中也收復前高；兩條既有路徑費後數值合格。但目前完成分鐘顯示375附近轉弱，且五日目標所需漲幅遠高於所給歷史變幅，暫待可觀測的盤中形態再審。",
+        "verdict": "WATCH",
+        "wait_conditions": [
+          "375路徑：檢查13:25之後收到的完成分鐘能否重新收在既有入場價375以上，並維持至當日交易時段結束；若盤中跌破既有失效價348，該路徑失效。",
+          "368路徑：若價格回到既有入場價368或以下，檢查其後收到的完成分鐘是否重回368以上，且盤中未跌破348；再依剩餘五日目標空間重審。",
+          "若取得顯示348支撐或447.5目標受公司行動影響的證據，重新核對原路徑；不能僅因資料補齊而批准。"
+        ]
+      },
+      "challenger": {
+        "counterevidence": "完整60根日線顯示近20日跌幅29.24%，前一完成日收盤仍低於20日均線；今日盤中雖已站上前日高點358.5，仍低於20日均線384.175。當日低點363.5已跌破368，且13:25完成分鐘收371.5，較先前約375的區間轉弱。兩路徑至447.5分別需上漲19.33%及21.60%、約2.50及2.74 ATR；已成熟的五日歷史高點變幅中位數4.93%、第75百分位7.80%，不足以把期限內重到目標視為已有確認。這些重疊視窗不是勝率或預測。",
+        "evidence_ids": [
+          "E_FEATURES",
+          "E_LEVELS",
+          "E_ECONOMICS",
+          "E_DAILY_HISTORY",
+          "E_INTRADAY",
+          "E_DATA_LIMITS"
+        ],
+        "execution_missing": [
+          "送單前更新零股報價、帳戶可用資金及未結委託狀態。",
+          "SYSTEM_DATA_GAP：historical_corporate_action_adjustment未串接；原始未調整日線的支撐與目標仍須核對公司行動影響。",
+          "SOURCE_DATA_GAP：complete_news_history未完整提供；須核對可能影響本計畫風險的公司事件。"
+        ],
+        "packet_id": "4d0b11e767d0a60d2a4cf2a71a62a6e0e46d729f1c850764fda3cf73e49a5e26",
+        "selected_route_id": null,
+        "symbol": "3680",
+        "thesis": "S05日線買入條件已觸發，兩條既有路徑的費後數值均合格，盤中也已收復前日高點；但尾盤回落與368曾被跌破，使今日掛375或368限價計畫的回測形態尚待確認。這是待查證的反轉假說，尚無足以直接否定假說的反證。",
+        "verdict": "WATCH",
+        "wait_conditions": [
+          "在今日剩餘交易時間，檢查新收到的完成分鐘：375路徑須重新站上並維持375；368路徑須於觸及368後由完成分鐘顯示收復並維持368。兩者均須確認未跌破既定失效價348；若再跌破今日低點363.5，重審回測假說。",
+          "若今日未形成上述可觀測形態，取得下一次完成日線及更新後路徑時重審；公司行動或事件資料到位時，核對其是否改變原始價位的可比性與風險。"
+        ]
+      }
+    },
+    {
+      "at": "2026-11-30T13:30:04.388147+08:00",
+      "validation_status": "VALID",
+      "state": "RESEARCH_WATCH",
+      "selected_route_id": null,
+      "symbol": "3680",
+      "packet_id": "ea2019c75c807d509d5e3c5fe389293f99f66dd17e68e23f21958828e0a507b4",
+      "completed_through": "2026-11-27",
+      "execution_context": {
+        "pricing_policy": "PLANNED_LIMIT",
+        "research_support_policy": "advisory",
+        "source": "LIVE_ACCOUNT_CONTEXT"
+      },
+      "intraday": {
+        "last_price": 375.0,
+        "bid": 374.5,
+        "ask": 375.0,
+        "low": 363.5,
+        "high": 377.0,
+        "quote_timestamp": "2026-11-30T13:28:47+08:00",
+        "session_date": "2026-11-30"
+      },
+      "history": {
+        "history_status": "RECEIVED_TICKS_PARTIAL_COVERAGE",
+        "tick_count": 460,
+        "observation_count": 24,
+        "continuous_coverage_verified": false,
+        "coverage": "RECEIVED_TICKS_ONLY_NOT_CERTIFIED_COMPLETE",
+        "storage_error": null,
+        "completed_minute_rows": 60
+      },
+      "economics": [
+        {
+          "allocation_remaining_twd": 5000.0,
+          "blockers": [],
+          "economics": {
+            "entry": 375.0,
+            "invested_twd": 376.375,
+            "modeled_loss_twd": 32.2225,
+            "net_profit_twd": 67.178,
+            "net_return": 0.178487,
+            "quantity": 1,
+            "reward_risk": 2.084817,
+            "slippage_bps_each_side": 10,
+            "spread_reserve": 0.5,
+            "stop": 348.0,
+            "target": 447.5
+          },
+          "eligible": true,
+          "entry": 375.0,
+          "existing_modeled_risk_twd": 0.0,
+          "kind": "CURRENT_ASK",
+          "route_id": "325a50b1f8297058",
+          "stop": {
+            "date": "2026-11-27",
+            "kind": "LAST_COMPLETED_LOW",
+            "known_on": "2026-11-27",
+            "price": 348.0
+          },
+          "target": {
+            "date": "2026-11-10",
+            "kind": "CONFIRMED_SWING_HIGH",
+            "known_on": "2026-11-11",
+            "price": 447.5
+          },
+          "target_distance_atr": 2.4969,
+          "target_required_return": 0.193333,
+          "waiting_for": "RESEARCH_AND_EXECUTION_DATA"
+        },
+        {
+          "allocation_remaining_twd": 5000.0,
+          "blockers": [],
+          "economics": {
+            "entry": 368.0,
+            "invested_twd": 737.736,
+            "modeled_loss_twd": 47.431,
+            "net_profit_twd": 151.37,
+            "net_return": 0.205182,
+            "quantity": 2,
+            "reward_risk": 3.191373,
+            "slippage_bps_each_side": 10,
+            "spread_reserve": 0.5,
+            "stop": 348.0,
+            "target": 447.5
+          },
+          "eligible": true,
+          "entry": 368.0,
+          "existing_modeled_risk_twd": 0.0,
+          "kind": "OBSERVED_SUPPORT_PULLBACK",
+          "route_id": "5c9010265e97458e",
+          "stop": {
+            "date": "2026-11-27",
+            "kind": "LAST_COMPLETED_LOW",
+            "known_on": "2026-11-27",
+            "price": 348.0
+          },
+          "target": {
+            "date": "2026-11-10",
+            "kind": "CONFIRMED_SWING_HIGH",
+            "known_on": "2026-11-11",
+            "price": 447.5
+          },
+          "target_distance_atr": 2.738,
+          "target_required_return": 0.216033,
+          "waiting_for": "PRICE_AT_OR_BELOW_ENTRY"
+        }
+      ],
+      "researcher": {
+        "counterevidence": "完整60根日線顯示20日跌幅29.24%，11月27日收盤仍低於MA20；今日盤中雖已收復前高與MA5，仍低於MA20。375元路徑須在5個交易日內上探447.5元，距離2.4969 ATR、需漲19.33%；368元路徑需漲21.60%。已成熟的歷史5日高點變幅中位數4.93%、第75百分位7.80%，不足以支持目前就認定目標可及。這些重疊視窗並非勝率或預測。",
+        "evidence_ids": [
+          "E_FEATURES",
+          "E_DAILY_HISTORY",
+          "E_INTRADAY",
+          "E_ECONOMICS",
+          "E_DATA_LIMITS"
+        ],
+        "execution_missing": [
+          "送單前須更新即時零股報價及帳戶可用資金、未結委託狀態。",
+          "SYSTEM_DATA_GAP：歷史公司行動調整未串接，原始未調整日線的支撐與447.5元目標尚未核實可比性。",
+          "SOURCE_DATA_GAP：目前官方揭露資料不含完整新聞歷史；須核對可能影響目標或失效價的公司事件。"
+        ],
+        "packet_id": "ea2019c75c807d509d5e3c5fe389293f99f66dd17e68e23f21958828e0a507b4",
+        "selected_route_id": null,
+        "symbol": "3680",
+        "thesis": "S05日線訊號已觸發，今日盤中價格375元高於前日高點358.5元及MA5；兩條既有路徑均通過數值條件。然而60列已收到的完成分鐘涵蓋12:11至13:28且有缺分鐘，13:25曾跌至371.5元、13:28回到375元，尚不足以確認回升可延續至5日目標，因此暫不認可當日限價計畫。",
+        "verdict": "WATCH",
+        "wait_conditions": [
+          "檢查13:28之後實際收到的完成分鐘與新報價：375元路徑須再見價格維持或收復375元，並進一步收復既有MA20 384.175元；若跌破既有失效價348元，該路徑失效。",
+          "368元拉回路徑若出現價格到達或低於368元，檢查其後收到的完成分鐘是否回升至既有375元價位；若先跌破348元，該路徑失效。",
+          "重審時核對新價格與剩餘5日目標期限，並確認公司行動是否改變348元失效價或447.5元目標的可比性。"
+        ]
+      },
+      "challenger": {
+        "counterevidence": "20日跌幅29.24%，盤中375元仍低於MA20的384.175元；447.5元目標距入場價2.50至2.74 ATR，須上漲19.33%至21.60%，高於已成熟五日歷史高點變幅的中位數4.93%及第75百分位7.80%。這些重疊視窗不代表勝率。已收分鐘顯示13:25曾跌至371.5元，13:28回到375元，但未涵蓋當日363.5元低點附近的回測過程。",
+        "evidence_ids": [
+          "E_FEATURES",
+          "E_LEVELS",
+          "E_ECONOMICS",
+          "E_DAILY_HISTORY",
+          "E_INTRADAY",
+          "E_DATA_LIMITS"
+        ],
+        "execution_missing": [
+          "即時行情與帳戶狀態仍須於執行前核實。",
+          "公司事件及公司行動仍須核實；官方現況揭露不含完整新聞歷史。",
+          "SYSTEM_DATA_GAP：historical_corporate_action_adjustment 未串接，原始日線的歷史價位可比性未認證。",
+          "日內分鐘彙整僅有12:11至13:28的60列已收到成交資料，連續涵蓋未認證。"
+        ],
+        "packet_id": "ea2019c75c807d509d5e3c5fe389293f99f66dd17e68e23f21958828e0a507b4",
+        "selected_route_id": null,
+        "symbol": "3680",
+        "thesis": "S05日線訊號已觸發，盤中也收復前高358.5元；兩條既有路徑均合格且費後數值達標。但MA20近端壓力、五日目標所需漲幅與已成熟歷史變幅的差距，以及368元附近回測的分鐘證據不足，使目前尚不足以同意任一路徑的當日限價計畫。",
+        "verdict": "WATCH",
+        "wait_conditions": [
+          "若評估368元路徑：當日價格再次到達368元或以下後，收到其後完成分鐘回到或維持368元以上的成交資料，且當日低點未跌破既有失效價348元，再重審原路徑與447.5元目標。",
+          "若評估375元路徑：收到完成分鐘顯示價格收復並維持既有MA20價位384.175元，再重審近端壓力及原計畫；若當日低點跌破348元，先依原規則重算路徑，不沿用本次判斷。"
+        ]
+      }
+    }
+  ]
+}
