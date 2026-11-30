@@ -1,0 +1,189 @@
+{
+  "summary": {
+    "system": "TW Opportunity Flow",
+    "as_of": "2026-11-30T11:19:40.362564+08:00",
+    "policy_version": "tw-opportunity-flow-v1-frozen-20261112",
+    "policy_sha256": "e295dc9d546a95617cbe484299853437a0506aba812db94796a69bce828ed6cb",
+    "dataset_manifest_sha256": "695db9ad30c7efdb1b689bcaefec5210727fb6d59fb205311403a8166dfb215e",
+    "universe_scope": "CURRENT_OFFICIAL_TWSE_TPEX_ORDINARY_SHARE_MASTERS_NOT_HISTORICAL_MEMBERSHIP",
+    "review_scope": [
+      "3023",
+      "6199",
+      "7765"
+    ],
+    "symbols_observed": 3,
+    "states": {
+      "MODULAR_STRATEGY_WAIT": 3
+    },
+    "blockers": {
+      "MODULAR_HOLD": 2,
+      "LIVE_NON_TRIAL_QUOTE_REQUIRED": 1
+    },
+    "llm_calls": 0,
+    "cached_theses": 0,
+    "usage": {},
+    "usage_unknown_calls": 0,
+    "information_gap_origins": {},
+    "additional_api_billed_usd": 0,
+    "plan_usage_consumed": false,
+    "orders_sent": 0,
+    "decision_scope": "LIVE_ACCOUNT_RESEARCH_SEPARATE_EXECUTION_HANDOFF",
+    "elapsed_seconds": 0.002,
+    "trading_skill": {
+      "name": "tw-production-decision",
+      "version": 1,
+      "enabled": true,
+      "sha256": "86deda08a05261f7b02b9d3961c1ceeba605b0a5b8616c54fa53bdda871d74b7"
+    }
+  },
+  "candidates": [
+    {
+      "symbol": "3023",
+      "evaluated_at": "2026-11-30T11:19:40.362564+08:00",
+      "state": "MODULAR_STRATEGY_WAIT",
+      "reasons": [
+        "MODULAR_HOLD"
+      ],
+      "packet": null,
+      "modular_strategy": {
+        "version": "6d16678a82d63512cff64a7eeecc65bd6445cde925190d5c9df6e82c62387b6e",
+        "action": "HOLD",
+        "reason": "MODULAR_HOLD",
+        "signals": [
+          {
+            "action": "NONE",
+            "status": "OK",
+            "facts": {
+              "ma20": "262.225",
+              "rising": false,
+              "first_touch": false,
+              "touched": true,
+              "rebound": true
+            },
+            "skill": "S02",
+            "version": 1,
+            "priority": 50,
+            "position_ratio": "0.30"
+          },
+          {
+            "action": "NONE",
+            "status": "OK",
+            "facts": {},
+            "skill": "S04",
+            "version": 1,
+            "priority": 60,
+            "position_ratio": "0.50"
+          },
+          {
+            "action": "NONE",
+            "status": "OK",
+            "facts": {
+              "ma5": "270.3",
+              "ma10": "268.65",
+              "previous_ma5": "269.8",
+              "previous_ma10": "267.9"
+            },
+            "skill": "S05",
+            "version": 1,
+            "priority": 30,
+            "position_ratio": "0.20"
+          },
+          {
+            "action": "NONE",
+            "status": "OK",
+            "facts": {
+              "failed_daily": false,
+              "failed_intraday": false
+            },
+            "skill": "S06",
+            "version": 1,
+            "priority": 70,
+            "position_ratio": "1"
+          }
+        ],
+        "latest_completed_bar": "2026-11-27"
+      }
+    },
+    {
+      "symbol": "6199",
+      "evaluated_at": "2026-11-30T11:19:40.362564+08:00",
+      "state": "MODULAR_STRATEGY_WAIT",
+      "reasons": [
+        "LIVE_NON_TRIAL_QUOTE_REQUIRED"
+      ],
+      "packet": null,
+      "modular_strategy": {
+        "version": "6d16678a82d63512cff64a7eeecc65bd6445cde925190d5c9df6e82c62387b6e",
+        "action": "BLOCK_ENTRY",
+        "reason": "LIVE_NON_TRIAL_QUOTE_REQUIRED"
+      }
+    },
+    {
+      "symbol": "7765",
+      "evaluated_at": "2026-11-30T11:19:40.362564+08:00",
+      "state": "MODULAR_STRATEGY_WAIT",
+      "reasons": [
+        "MODULAR_HOLD"
+      ],
+      "packet": null,
+      "modular_strategy": {
+        "version": "6d16678a82d63512cff64a7eeecc65bd6445cde925190d5c9df6e82c62387b6e",
+        "action": "HOLD",
+        "reason": "MODULAR_HOLD",
+        "signals": [
+          {
+            "action": "NONE",
+            "status": "OK",
+            "facts": {
+              "ma20": "264.075",
+              "rising": true,
+              "first_touch": false,
+              "touched": false,
+              "rebound": false
+            },
+            "skill": "S02",
+            "version": 1,
+            "priority": 50,
+            "position_ratio": "0.30"
+          },
+          {
+            "action": "NONE",
+            "status": "OK",
+            "facts": {},
+            "skill": "S04",
+            "version": 1,
+            "priority": 60,
+            "position_ratio": "0.50"
+          },
+          {
+            "action": "NONE",
+            "status": "OK",
+            "facts": {
+              "ma5": "290.5",
+              "ma10": "286.1",
+              "previous_ma5": "291.1",
+              "previous_ma10": "283.9"
+            },
+            "skill": "S05",
+            "version": 1,
+            "priority": 30,
+            "position_ratio": "0.20"
+          },
+          {
+            "action": "NONE",
+            "status": "OK",
+            "facts": {
+              "failed_daily": false,
+              "failed_intraday": false
+            },
+            "skill": "S06",
+            "version": 1,
+            "priority": 70,
+            "position_ratio": "1"
+          }
+        ],
+        "latest_completed_bar": "2026-11-27"
+      }
+    }
+  ]
+}
