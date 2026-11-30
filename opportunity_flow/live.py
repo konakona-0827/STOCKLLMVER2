@@ -7,7 +7,7 @@ from pathlib import Path
 import threading
 import time
 
-from .common import ROOT,TAIPEI,read,save,stamp
+from .common import ROOT,TAIPEI,read,save,stamp,digest
 from .recovery import observe
 
 
@@ -65,6 +65,7 @@ class LiveCoordinator:
         self.session_reset_failures=0
         self.session_recovery_requested=False
         self.research_refresh_required=False
+        self.modular_rotation_key=None
 
     def check_session_recovery(self,errors):
         failed=any('CapitalReplySessionError' in str(error) and 'Reply reset failed: rc=9999' in str(error)
@@ -165,7 +166,21 @@ class LiveCoordinator:
             held=[s for s,q in self.runtime.store.ai_positions().items() if q>0]
             modular=getattr(self.runtime,'modular_strategy',None)
             if modular is not None:
-                selected=list(modular.watchlist)
+                modular.refresh_candidates(dataset,datetime.now(TAIPEI))
+                rotation_key=digest([modular.version,dataset.get('manifest_sha256'),
+                                     datetime.now(TAIPEI).date().isoformat(),list(modular.watchlist)])
+                if self.modular_rotation_key!=rotation_key:
+                    try:saved=read(self.state/'candidate_rotation.json')
+                    except (OSError,ValueError):saved={}
+                    valid=(isinstance(saved,dict) and saved.get('key')==rotation_key
+                           and all(type(saved.get(k)) is int and saved[k]>=0 for k in ('priority','explore')))
+                    self.priority_quote_cursor=saved['priority'] if valid else 0
+                    self.quote_cursor=saved['explore'] if valid else 0
+                    self.modular_rotation_key=rotation_key
+                by_symbol={c['symbol']:c for c in (previous or {}).get('candidates',[])}
+                research=[by_symbol.get(s,dict(symbol=s,state='MODULAR_STRATEGY_WAIT')) for s in modular.watchlist]
+                selected,self.priority_quote_cursor,self.quote_cursor=quote_rotation(
+                    research,self.priority_quote_cursor,self.quote_cursor,modular.selection['quote_batch_size'])
             else:
                 research=sorted([c for c in (previous or {}).get('candidates',[]) if c.get('packet')],
                     key=lambda c:(c['state'] not in ('RESEARCH_READY','REVIEW_PENDING','REVIEW_IN_FLIGHT','REVIEW_DEFERRED_LIVE_QUOTE'),-c.get('rank_score',0),c['symbol']))
@@ -185,6 +200,10 @@ class LiveCoordinator:
                 with self.lock:
                     self.record_broker_read_error(exc)
                 raise
+            if modular is not None:
+                save(self.state/'candidate_rotation.json',dict(key=self.modular_rotation_key,
+                     priority=self.priority_quote_cursor,explore=self.quote_cursor,
+                     selected=selected,checked_at=datetime.now(TAIPEI).isoformat()))
             source=current_events(self.state/'company_events',datetime.now(TAIPEI))
             markets={s:(dataset.get('master',{}).get(s) or {}).get('exchange') or bars[-1]['exchange']
                      for s,bars in dataset['grouped'].items() if bars}

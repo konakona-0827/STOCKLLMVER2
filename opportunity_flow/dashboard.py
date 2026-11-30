@@ -405,8 +405,13 @@ class FlowDashboard(Dashboard):
                 values[index]=states.get(symbol,'待研究');values[-1]='--';tree.item(item,values=values)
         summary=self.service.flow.get('summary',{});self.flow_rows={c['symbol']:c for c in candidates}
         counts='｜'.join(f'{STATE_LABELS.get(k,k)} {v}' for k,v in summary.get('states',{}).items())
-        self.flow_summary.set(f'全母體 {summary.get("symbols_observed",0)} 檔｜資料時間 {summary.get("as_of") or "待建立"}\n{counts or "等待第一輪資料。"}')
-        self.market_text.set('完整母體數值篩選；公開參考價分批輪替，券商零股報價約每分鐘更新持股及研究子集。\n'+counts)
+        modular=getattr(getattr(self.controller.coordinator,'runtime',None),'modular_strategy',None)
+        discovery=(modular.status.get('candidate_selection') or {}) if modular is not None else {}
+        coverage=(f'日線搜尋 {discovery.get("scanned",0)} 檔｜策略觸發 {discovery.get("entry_signals",0)} 檔｜'
+                  f'零股行情每批最多 {discovery.get("quote_batch_size",10)} 檔輪替；觸發後仍須費後／風險與雙方研究通過。'
+                  if discovery.get('mode')=='COMPLETED_DAILY_UNIVERSE' else '固定名單研究；尚未搜尋完整市場。')
+        self.flow_summary.set(f'{coverage}\n本輪候選 {summary.get("symbols_observed",0)} 檔｜資料時間 {summary.get("as_of") or "待建立"}\n{counts or "等待第一輪資料。"}')
+        self.market_text.set(coverage+'\n'+counts)
         update_detail_text(self.detail,self.flow_detail())
         signature=(summary.get('as_of'),summary.get('policy_sha256'),tuple(sorted(summary.get('states',{}).items())))
         if signature!=self._flow_signature:self._flow_signature=signature;self.render_flow_rows()

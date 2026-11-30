@@ -113,3 +113,84 @@ class ModularLiveTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'MODULAR_BUY_HANDOFF_REQUIRED'):
             runtime.execute(payload,self.case.root/'advice.json')
         runtime.broker.execute_if_active.assert_not_called()
+
+    def test_dynamic_discovery_finds_new_cross_without_live_quote_and_caches_dataset(self):
+        dataset=deepcopy(self.case.ds)
+        bars=deepcopy(dataset['grouped']['1111'])
+        for bar in bars:
+            bar.update(symbol='4444',open=100,high=101,low=99,close=100)
+        bars[-1].update(close=110,high=111)
+        dataset['grouped']['4444']=bars
+        dataset['grouped']['0062']=deepcopy(bars)  # ETFs are outside this stock strategy.
+        self.strategy.refresh_candidates(dataset,self.case.now)
+        self.assertIn('4444',self.strategy.watchlist)
+        self.assertNotIn('0062',self.strategy.watchlist)
+        self.assertIn('4444',self.strategy.discovery['signal_symbols'])
+        # Discovery is a daily shortlist, never substitute execution evidence.
+        self.assertEqual(self.strategy.entry('4444',dataset,None,self.case.now,0)['action'],'BLOCK_ENTRY')
+        with patch.object(self.strategy,'daily_features',side_effect=AssertionError('unnecessary full scan')):
+            self.strategy.refresh_candidates(dataset,self.case.now)
+        # A revised dataset is scanned again and no stale trigger is retained.
+        revised=deepcopy(dataset)
+        revised['grouped']['4444'][-1].update(close=100,high=101)
+        self.strategy.refresh_candidates(revised,self.case.now)
+        self.assertNotIn('4444',self.strategy.watchlist)
+
+    def test_dynamic_discovery_excludes_gapped_history_and_ignores_future_bars(self):
+        dataset=deepcopy(self.case.ds)
+        bars=deepcopy(dataset['grouped']['1111'])
+        for bar in bars:
+            bar.update(symbol='4444',open=100,high=101,low=99,close=100)
+        bars[-1].update(close=110,high=111)
+        dataset['grouped']['4444']=bars
+        self.strategy.refresh_candidates(dataset,self.case.now)
+        self.assertIn('4444',self.strategy.watchlist)
+        revised=deepcopy(dataset)
+        revised['grouped']['4444'].append(dict(bars[-1],date=self.case.now.date().isoformat(),close=1,high=1000))
+        self.strategy.refresh_candidates(revised,self.case.now)
+        self.assertIn('4444',self.strategy.watchlist)
+        revised=deepcopy(dataset)
+        revised['grouped']['4444'].pop(-3)
+        self.strategy.refresh_candidates(revised,self.case.now)
+        self.assertNotIn('4444',self.strategy.watchlist)
+        self.assertGreater(self.strategy.discovery['history_errors'].get('STALE_OR_GAPPED_HISTORY',0),0)
+
+    def test_rotation_visits_candidates_beyond_first_batch(self):
+        from opportunity_flow.live import quote_rotation
+        rows=[dict(symbol=str(4000+i),state='MODULAR_STRATEGY_WAIT') for i in range(27)]
+        cursor=priority=0;seen=set()
+        for _ in range(3):
+            names,priority,cursor=quote_rotation(rows,priority,cursor,10)
+            self.assertLessEqual(len(names),10)
+            seen.update(names)
+        self.assertEqual(seen,{r['symbol'] for r in rows})
+
+    def test_quote_failure_is_not_classified_as_market_watch(self):
+        from opportunity_flow.decision_quality import summarize
+        row=dict(symbol='4444',state='MODULAR_STRATEGY_WAIT',
+                 modular_strategy=dict(reason='QUOTE_STALE_OR_FUTURE'))
+        self.assertEqual(summarize([row],[])['data_blocked'],1)
+        row['modular_strategy']['reason']='MODULAR_HOLD'
+        self.assertEqual(summarize([row],[])['data_blocked'],0)
+
+    def test_restarted_coordinator_resumes_quote_rotation_instead_of_starting_over(self):
+        from types import SimpleNamespace
+        from opportunity_flow.live import LiveCoordinator
+        from opportunity_flow.common import read
+        runtime=self.case.runtime
+        runtime.modular_strategy=SimpleNamespace(version='test-v1',watchlist=[str(4000+i) for i in range(27)],
+            selection={'quote_batch_size':10},status={},refresh_candidates=Mock())
+        state=self.case.root/'rotation'
+        batches=[]
+        with patch('opportunity_flow.company_events.current_events',return_value={}),\
+             patch('opportunity_flow.company_events.for_symbols',return_value={}):
+            for _ in range(3):
+                coordinator=LiveCoordinator('unused',state,self.case.p,runtime=runtime)
+                try:
+                    coordinator.pulse(self.case.ds)
+                    batches.append(set(read(state/'candidate_rotation.json')['selected']))
+                finally:coordinator.close()
+        self.assertEqual(len(batches[0]),10)
+        self.assertFalse(batches[0]&batches[1])
+        self.assertEqual(set.union(*batches),set(runtime.modular_strategy.watchlist))
+        self.assertEqual(runtime.sent,[])

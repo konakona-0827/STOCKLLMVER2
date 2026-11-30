@@ -2,6 +2,8 @@
 from decimal import Decimal
 from datetime import timedelta
 from pathlib import Path
+import re
+from collections import Counter
 
 from research.strategy_skills.engine import StrategyEngine, resolve
 from research.strategy_skills.features import build as build_features, history, observation
@@ -20,16 +22,24 @@ class LiveStrategy:
         self.path = Path(path)
         config = read(self.path)
         self.config_sha256 = digest(config)
-        if set(config) != {'mode','version','watchlist','watchlist_provenance','daily_history_sessions','skills','profiles'} or config['mode'] != 'LIVE':
+        if set(config)-{'candidate_selection'} != {'mode','version','watchlist','watchlist_provenance','daily_history_sessions','skills','profiles'} or config['mode'] != 'LIVE':
             raise ValueError('INVALID_MODULAR_LIVE_CONFIG')
         days = config['daily_history_sessions']
         if type(days) is not int or not 69 <= days <= 120 or len(config['watchlist']) > 20:
             raise ValueError('INVALID_MODULAR_LIVE_HISTORY_OR_WATCHLIST')
         self.days = days
+        self.selection = config.get('candidate_selection', {'mode':'FIXED','quote_batch_size':10})
+        if (set(self.selection) != {'mode','quote_batch_size'} or self.selection['mode'] not in ('FIXED','COMPLETED_DAILY_UNIVERSE')
+                or type(self.selection['quote_batch_size']) is not int or not 1 <= self.selection['quote_batch_size'] <= 20):
+            raise ValueError('INVALID_MODULAR_CANDIDATE_SELECTION')
         # Reuse the numeric registry and validators. It has no execution methods.
-        self.engine = StrategyEngine({k: v for k, v in config.items() if k not in ('mode','daily_history_sessions')}
+        self.engine = StrategyEngine({k: v for k, v in config.items() if k not in ('mode','daily_history_sessions','candidate_selection')}
                                      | dict(mode='PAPER_ONLY',max_observation_age_seconds=60))
         self.watchlist = tuple(self.engine.registry['watchlist'])
+        self.seed_watchlist = self.watchlist
+        self.discovery = dict(mode=self.selection['mode'],scanned=0,entry_signals=0,history_errors={})
+        self._dataset = None
+        self._selection_day = None
         self.adapter_sha256 = sha256(Path(__file__).read_bytes().replace(b'\r\n',b'\n')).hexdigest()
         self.version = digest([self.config_sha256,self.engine.version,self.adapter_sha256])
         self.enabled = {s: self.engine.profile(s) for s in self.watchlist}
@@ -45,11 +55,47 @@ class LiveStrategy:
     @property
     def status(self):
         return dict(version=self.version, watchlist=list(self.watchlist), daily_history_sessions=self.days,
+                    seed_watchlist=list(self.seed_watchlist),candidate_selection=self.discovery,
                     active_skills={s:[k for k,v in p.items() if v['enabled']] for s,p in self.enabled.items()},
                     unavailable_skills={'S03':'FULL_MARKET_VOLUME_AND_EFFECTIVE_SHARE_CAPITAL_UNVERIFIED'})
 
-    def features(self, symbol, dataset, quote, at):
+    def refresh_candidates(self, dataset, at):
+        """Find daily entry signals before requesting scarce live quotes; never approve orders."""
         self.verify()
+        at = stamp(at)
+        if self.selection['mode'] == 'FIXED' or (self._dataset is dataset and self._selection_day == at.date()):
+            return
+        hits, errors, scanned = [], Counter(), 0
+        held = dict(quantity=0,sellable_quantity=0)
+        for symbol in sorted(dataset['grouped']):
+            if not re.fullmatch(r'[1-9][0-9]{3}',symbol):
+                continue
+            scanned += 1
+            try:
+                features = self.daily_features(symbol,dataset,at)
+                profile = self.engine.profile(symbol)
+                if profile['S03']['enabled']:
+                    raise ValueError('S03_LIVE_DATA_UNVERIFIED')
+                signals = [dict(self.engine.modules[k].evaluate(features,held,c['parameters']),skill=k,
+                                priority=c['priority'],position_ratio=c['position_ratio'])
+                           for k,c in profile.items() if c['enabled'] and k not in ('S01','S03')]
+                intent = resolve(signals,held)
+                if intent['action'] == 'BUY':
+                    hits.append(symbol)
+            except (ValueError,KeyError,TypeError,ArithmeticError) as exc:
+                errors[str(exc)] += 1
+        # Stable order and a rotating quote queue prevent one unavailable symbol
+        # from excluding later signals. Seeds remain visible for comparison.
+        watchlist = tuple(dict.fromkeys([*hits,*self.seed_watchlist]))
+        enabled = {s:self.engine.profile(s) for s in watchlist}
+        self.watchlist,self.enabled = watchlist,enabled
+        self.discovery = dict(mode=self.selection['mode'],scanned=scanned,entry_signals=len(hits),
+            signal_symbols=hits,history_errors=dict(errors),evaluated_at=at.isoformat(),
+            quote_batch_size=self.selection['quote_batch_size'],scope='VERIFIED_DATASET_COMMON_STOCKS',
+            order_permission=False)
+        self._dataset,self._selection_day = dataset,at.date()
+
+    def daily_features(self, symbol, dataset, at):
         at = stamp(at)
         day = at.date().isoformat()
         required_through = (at.date()-timedelta(days=1)).isoformat()
@@ -60,7 +106,14 @@ class LiveStrategy:
         original = dataset['grouped'].get(symbol, [])
         bars = [dict(b, volume_unit='shares', available_at=b['retrieved_at'], received_at=b['retrieved_at'])
                 for b in original if b['date'] in sessions]
-        return build_features(history(bars,symbol,at,sessions),self.market_observation(symbol,quote,at))
+        completed = history(bars,symbol,at,sessions)
+        return build_features(completed,{})
+
+    def features(self, symbol, dataset, quote, at):
+        self.verify()
+        at = stamp(at)
+        daily = self.daily_features(symbol,dataset,at)
+        return build_features(daily['bars'],self.market_observation(symbol,quote,at))
 
     @staticmethod
     def market_observation(symbol, quote, at, for_sell=False):
