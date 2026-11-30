@@ -12,7 +12,7 @@ from config import ROOT, TAIPEI, now
 from capital_check import find_dll, unpack, error_info
 from market import quality
 from execution.capital_session_audit import record_capital_event
-from execution.com_lifetime import pump_events,stock_record
+from execution.com_lifetime import pump_events,stock_record,quote_lifecycle
 
 
 def normalize_stock(stock, received_at):
@@ -168,6 +168,8 @@ class CapitalMarket:
         # Keep the same SKQuoteLib object when a previous batch left the
         # monitor cleanly. Re-entering it was verified in an isolated probe.
         if self.objects and self.login_session is not None:
+            if self.entered:
+                raise RuntimeError('BROKER_QUOTE_DISCONNECTED_REQUIRES_CLEANUP')
             self.pending_indices, self.quotes = set(), {}
             self._enter_monitor()
             return
@@ -237,6 +239,7 @@ class CapitalMarket:
             return_code=rc,
         )
         self.entered = rc == 0
+        if self.entered:quote_lifecycle('monitor_enters')
         if rc or not self.wait(lambda: self.ready, 30):
             raise RuntimeError('BROKER_QUOTE_NOT_READY')
         quote_status = self.quote_connection_status()
@@ -280,7 +283,11 @@ class CapitalMarket:
         self.entered = self.connected = self.ready = False
         self.subscribed = ()
         self.pending_indices.clear()
+        self.callback_times.clear()
+        self.active_stock_indices = set()
+        self.active_tick_symbols = set()
         self.retry_at = 0
+        quote_lifecycle('monitor_leaves')
         return rc
 
     def quote_connection_status(self, phase='PRE_SUBSCRIBE'):

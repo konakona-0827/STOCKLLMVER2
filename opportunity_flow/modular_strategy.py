@@ -18,11 +18,12 @@ ENTRY_FAMILIES = {'S02': 'TREND_SKILL_S02_MA20_PULLBACK', 'S04': 'BREAKOUT_SKILL
 
 
 class LiveStrategy:
-    def __init__(self, path=CONFIG):
+    def __init__(self, path=CONFIG, *, research=False):
         self.path = Path(path)
         config = read(self.path)
         self.config_sha256 = digest(config)
-        if set(config)-{'candidate_selection'} != {'mode','version','watchlist','watchlist_provenance','daily_history_sessions','skills','profiles'} or config['mode'] != 'LIVE':
+        expected_mode = 'PAPER_ONLY' if research else 'LIVE'
+        if set(config)-{'candidate_selection'} != {'mode','version','watchlist','watchlist_provenance','daily_history_sessions','skills','profiles'} or config['mode'] != expected_mode:
             raise ValueError('INVALID_MODULAR_LIVE_CONFIG')
         days = config['daily_history_sessions']
         if type(days) is not int or not 69 <= days <= 120 or len(config['watchlist']) > 20:
@@ -138,6 +139,8 @@ class LiveStrategy:
             return dict(result,reason='OUTSIDE_MODULAR_WATCHLIST')
         if quantity:
             return dict(result,reason='MODULAR_NEW_ENTRIES_ONLY')
+        if not quote:
+            return dict(result,reason='MODULAR_QUOTE_NOT_IN_CURRENT_BATCH')
         try:
             features = self.features(symbol,dataset,quote,at)
             if features['observation'].get('session_high') is None:

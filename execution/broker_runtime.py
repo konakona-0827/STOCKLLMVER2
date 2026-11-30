@@ -284,6 +284,7 @@ class BrokerRuntime:
                                 raise RuntimeError(connection_error)
                             from capital_multi_quote import MultiCapitalMarket
                             requested_symbols = tuple(dict.fromkeys(args[0]))
+                            persistent = len(args)>4 and args[4] in (5,6)
                             if (quote_market is not None
                                     and quote_symbols != requested_symbols):
                                 quote_market.audit = args[1]
@@ -298,7 +299,8 @@ class BrokerRuntime:
                                 # the first AUTO scan (2026-10-12 and 10-14).
                                 # LeaveMonitor clears the subscription; the same
                                 # monitor/sink can then subscribe to the new set.
-                                quote_market.leave_monitor()
+                                if not persistent:
+                                    quote_market.leave_monitor()
                                 quote_market.stopped = args[2]
                                 quote_symbols = requested_symbols
                             if quote_market is None:
@@ -315,6 +317,7 @@ class BrokerRuntime:
                             try:
                                 quote_market.flow_market_override=args[4] if len(args)>4 else None
                                 quote_market.flow_require_complete_buy=args[5] if len(args)>5 else False
+                                quote_market.flow_keep_monitor=persistent
                                 result = quote_market.fetch_batch(
                                     requested_symbols, timeout=args[3],
                                 )

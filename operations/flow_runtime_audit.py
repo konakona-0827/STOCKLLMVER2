@@ -225,7 +225,8 @@ class RuntimeAudit:
                 safe={k:v for k,v in detail.items() if k in ('private_commit_bytes','working_set_bytes',
                     'python_allocated_blocks','private_delta_since_same_stage') and type(v) is int}
                 native=detail.get('com') or {}
-                safe['com']={k:v for k,v in native.items() if k in ('stock_records','bstr_freed','bstr_bytes_freed','sta_waits')
+                safe['com']={k:v for k,v in native.items() if k in ('stock_records','bstr_freed','bstr_bytes_freed','sta_waits',
+                    'monitor_enters','monitor_leaves','stock_unsubscribes','tick_unsubscribes')
                     and type(v) is int and v>=0}
                 report['memory_diagnostics']=dict(stage=detail['stage'],**safe)
         except (OSError,ValueError,TypeError,AttributeError):pass

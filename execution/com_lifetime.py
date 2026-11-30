@@ -9,10 +9,17 @@ from threading import Lock
 
 _lock=Lock()
 _counters=dict(stock_records=0,bstr_freed=0,bstr_bytes_freed=0,sta_waits=0)
+_counters.update(monitor_enters=0,monitor_leaves=0,stock_unsubscribes=0,tick_unsubscribes=0)
 
 
 def counters():
     with _lock:return dict(_counters)
+
+
+def quote_lifecycle(name):
+    if name not in ('monitor_enters','monitor_leaves','stock_unsubscribes','tick_unsubscribes'):
+        raise ValueError('UNKNOWN_QUOTE_LIFECYCLE_COUNTER')
+    with _lock:_counters[name]+=1
 
 
 @lru_cache(maxsize=1)
