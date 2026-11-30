@@ -1,0 +1,1536 @@
+{
+  "captured_at": "2026-11-30T11:42:40.138347+08:00",
+  "deployment_commit": "aa3dea1b68ad06d68e0ed7f58a9277987e46c86f",
+  "source_fingerprint": "7f3659f453dbd5f4e61426e1f3016df8cfbdf96513c634f60b7ac889f2218a2b",
+  "source_matches_running": true,
+  "runtime": {
+    "state": "AUTOMATION_ACTIVE",
+    "checks": {
+      "startup_verified": true,
+      "current_process_heartbeat": true,
+      "running_version_verified": true,
+      "fresh_account_reconciled": true,
+      "watch_loop_running": true,
+      "automatic_execution_enabled": true,
+      "research_cycle_observed": true
+    },
+    "windows": {
+      "startup_verified": true,
+      "task_present": true,
+      "task_definition_verified": true,
+      "task_enabled": true,
+      "shortcut_verified": false,
+      "conflicting_task": false,
+      "requires_logged_on_owner": true,
+      "current_session_is_interactive": true,
+      "credentials_saved": false,
+      "automatic_force_kill": false,
+      "task_trigger_count": 2,
+      "task_last_result": -2147020576,
+      "inspected_at": "2026-11-30T03:42:01.584784+00:00",
+      "boot_at": "2026-11-21T12:01:49.500000+00:00",
+      "task_last_run_at": "2026-11-30T03:41:57+00:00",
+      "effective_triggers": [
+        "OWNER_LOGON",
+        "EVERY_MINUTE"
+      ]
+    },
+    "stages": {
+      "ACCOUNT_CHECK_STARTED": {
+        "first_at": 1796009879.8786926,
+        "last_at": 1796010092.0442214,
+        "count": 3,
+        "detail": {}
+      },
+      "ACCOUNT_RECONCILED": {
+        "first_at": 1796009899.6061456,
+        "last_at": 1796010106.3838375,
+        "count": 3,
+        "detail": {}
+      },
+      "WATCH_STARTED": {
+        "first_at": 1796009899.6113117,
+        "last_at": 1796009899.6113117,
+        "count": 1,
+        "detail": {}
+      },
+      "RESEARCH_CYCLE_COMPLETED": {
+        "first_at": 1796009945.7450788,
+        "last_at": 1796010062.0238216,
+        "count": 2,
+        "detail": {
+          "count": 168,
+          "eligible_count": 0,
+          "ready_count": 0
+        }
+      }
+    },
+    "events": [
+      {
+        "at": 1796009879.8786926,
+        "stage": "ACCOUNT_CHECK_STARTED"
+      },
+      {
+        "at": 1796009899.6061456,
+        "stage": "ACCOUNT_RECONCILED"
+      },
+      {
+        "at": 1796009899.6113117,
+        "stage": "WATCH_STARTED"
+      },
+      {
+        "at": 1796009945.7450788,
+        "stage": "RESEARCH_CYCLE_COMPLETED",
+        "count": 168,
+        "eligible_count": 0,
+        "ready_count": 0
+      },
+      {
+        "at": 1796009975.797089,
+        "stage": "ACCOUNT_CHECK_STARTED"
+      },
+      {
+        "at": 1796009987.744853,
+        "stage": "ACCOUNT_RECONCILED"
+      },
+      {
+        "at": 1796010062.0238216,
+        "stage": "RESEARCH_CYCLE_COMPLETED",
+        "count": 168,
+        "eligible_count": 0,
+        "ready_count": 0
+      },
+      {
+        "at": 1796010092.0442214,
+        "stage": "ACCOUNT_CHECK_STARTED"
+      },
+      {
+        "at": 1796010106.3838375,
+        "stage": "ACCOUNT_RECONCILED"
+      }
+    ],
+    "diagnostics": {
+      "heartbeat_read_degraded": false,
+      "heartbeat_write_failures": 0,
+      "last_write_failed_at": null,
+      "last_write_succeeded_at": "2026-11-30T03:42:21.690934+00:00"
+    },
+    "runtime_source_revision": "2a054f73b3230d7ca4563e3a57d122e1326b7b79",
+    "account": {
+      "checked_at": "2026-11-30T03:41:32+00:00",
+      "budget_ready": true,
+      "cash_reserve_twd": "5000",
+      "ai_cap_twd": "10000",
+      "current_buy_budget_twd": "10000",
+      "daily_buy_cap_twd": "30000"
+    },
+    "execution_block_reasons": [],
+    "conditional_trading": "ORIGINAL_RESEARCH_PRETRADE_AND_RISK_GATES_APPLY",
+    "order_evidence": {
+      "sent_events": 0,
+      "fill_events": 0,
+      "unknown_events": 0
+    },
+    "position_management_observed": false,
+    "schema_version": 1,
+    "source": "LIVE_RUNTIME_OBSERVATION",
+    "source_revision": "2a054f73b3230d7ca4563e3a57d122e1326b7b79",
+    "exported_at": "2026-11-30T03:42:25.840236+00:00",
+    "supervisor_pid": 24864,
+    "runtime_pid": 28328,
+    "run_id": "39bc2bb3c4cd49509de67c7b5cc94586",
+    "source_fingerprint": "7f3659f453dbd5f4e61426e1f3016df8cfbdf96513c634f60b7ac889f2218a2b",
+    "resources": {
+      "private_commit_bytes": 881053696,
+      "working_set_bytes": 767533056,
+      "available_commit_bytes": 28290408448,
+      "available_physical_bytes": 3261485056,
+      "total_physical_bytes": 16869146624,
+      "system_memory_load_pct": 80,
+      "pressure_reason": null,
+      "private_limit_bytes": 2147483648,
+      "sampled_at": "2026-11-30T03:42:20.728986+00:00"
+    },
+    "decision_quality": {
+      "as_of": "2026-11-30T11:41:01.971942+08:00",
+      "symbols_observed": 168,
+      "paired_research_candidates": 0,
+      "research_pending": 0,
+      "research_errors_or_backoff": 0,
+      "deferred_candidates": 0,
+      "data_blocked": 164,
+      "model_call_errors": 0,
+      "eligible_routes_above_descriptive_historical_p75": 0,
+      "market_opportunity_absence_verified": false
+    },
+    "memory_diagnostics": {
+      "stage": "broker_quotes_before",
+      "private_commit_bytes": 816013312,
+      "working_set_bytes": 704507904,
+      "private_delta_since_same_stage": 63275008,
+      "python_allocated_blocks": 2719654,
+      "com": {
+        "stock_records": 42,
+        "bstr_freed": 126,
+        "bstr_bytes_freed": 604,
+        "sta_waits": 1182
+      }
+    },
+    "decision_path_export": {
+      "date": "2026-11-30",
+      "count": 0,
+      "truncated": false
+    }
+  },
+  "selection": {
+    "mode": "COMPLETED_DAILY_UNIVERSE",
+    "scanned": 1991,
+    "entry_signals": 165,
+    "signal_symbols": [
+      "1210",
+      "1264",
+      "1268",
+      "1294",
+      "1414",
+      "1442",
+      "1466",
+      "1468",
+      "1477",
+      "1521",
+      "1537",
+      "1560",
+      "1580",
+      "1708",
+      "1712",
+      "1733",
+      "2015",
+      "2020",
+      "2059",
+      "2204",
+      "2211",
+      "2231",
+      "2308",
+      "2316",
+      "2330",
+      "2338",
+      "2355",
+      "2368",
+      "2373",
+      "2376",
+      "2377",
+      "2383",
+      "2393",
+      "2395",
+      "2412",
+      "2414",
+      "2424",
+      "2441",
+      "2444",
+      "2454",
+      "2460",
+      "2461",
+      "2464",
+      "2496",
+      "2504",
+      "2534",
+      "2613",
+      "2633",
+      "2643",
+      "2727",
+      "2732",
+      "2740",
+      "2762",
+      "3005",
+      "3011",
+      "3014",
+      "3017",
+      "3030",
+      "3044",
+      "3073",
+      "3152",
+      "3169",
+      "3218",
+      "3227",
+      "3231",
+      "3349",
+      "3357",
+      "3466",
+      "3492",
+      "3494",
+      "3551",
+      "3588",
+      "3592",
+      "3596",
+      "3609",
+      "3661",
+      "3680",
+      "3686",
+      "3715",
+      "4163",
+      "4173",
+      "4401",
+      "4432",
+      "4442",
+      "4554",
+      "4571",
+      "4576",
+      "4583",
+      "4739",
+      "4907",
+      "4967",
+      "5009",
+      "5203",
+      "5210",
+      "5258",
+      "5312",
+      "5351",
+      "5356",
+      "5469",
+      "5481",
+      "5483",
+      "5521",
+      "5701",
+      "5871",
+      "6023",
+      "6111",
+      "6138",
+      "6139",
+      "6140",
+      "6151",
+      "6190",
+      "6203",
+      "6285",
+      "6292",
+      "6405",
+      "6419",
+      "6438",
+      "6508",
+      "6516",
+      "6525",
+      "6526",
+      "6556",
+      "6576",
+      "6578",
+      "6584",
+      "6613",
+      "6654",
+      "6657",
+      "6664",
+      "6667",
+      "6669",
+      "6670",
+      "6679",
+      "6691",
+      "6732",
+      "6739",
+      "6754",
+      "6770",
+      "6803",
+      "6870",
+      "6894",
+      "6908",
+      "6913",
+      "6922",
+      "6931",
+      "6953",
+      "6957",
+      "7556",
+      "7689",
+      "7722",
+      "7744",
+      "7803",
+      "8016",
+      "8040",
+      "8081",
+      "8112",
+      "8201",
+      "8271",
+      "8299",
+      "8436",
+      "8442",
+      "8446",
+      "8466",
+      "9925",
+      "9939"
+    ],
+    "history_errors": {
+      "STALE_OR_GAPPED_HISTORY": 284
+    },
+    "evaluated_at": "2026-11-30T11:38:21.464054+08:00",
+    "quote_batch_size": 10,
+    "scope": "VERIFIED_DATASET_COMMON_STOCKS",
+    "order_permission": false
+  },
+  "quote_rotation": {
+    "key": "3d3e3bca97cec2d0abe4e0784c1aab9a7d3be49507dbc38ab5d26cc02e495e7d",
+    "priority": 0,
+    "explore": 30,
+    "selected": [
+      "2211",
+      "2231",
+      "2308",
+      "2316",
+      "2330",
+      "2338",
+      "2355",
+      "2368",
+      "2373",
+      "2376"
+    ],
+    "checked_at": "2026-11-30T11:42:36.684834+08:00"
+  },
+  "candidate_summary": {
+    "system": "TW Opportunity Flow",
+    "as_of": "2026-11-30T11:42:38.354777+08:00",
+    "policy_version": "tw-opportunity-flow-v1-frozen-20261112",
+    "policy_sha256": "e295dc9d546a95617cbe484299853437a0506aba812db94796a69bce828ed6cb",
+    "dataset_manifest_sha256": "695db9ad30c7efdb1b689bcaefec5210727fb6d59fb205311403a8166dfb215e",
+    "universe_scope": "CURRENT_OFFICIAL_TWSE_TPEX_ORDINARY_SHARE_MASTERS_NOT_HISTORICAL_MEMBERSHIP",
+    "review_scope": [
+      "1210",
+      "1264",
+      "1268",
+      "1294",
+      "1414",
+      "1442",
+      "1466",
+      "1468",
+      "1477",
+      "1521",
+      "1537",
+      "1560",
+      "1580",
+      "1708",
+      "1712",
+      "1733",
+      "2015",
+      "2020",
+      "2059",
+      "2204",
+      "2211",
+      "2231",
+      "2308",
+      "2316",
+      "2330",
+      "2338",
+      "2355",
+      "2368",
+      "2373",
+      "2376",
+      "2377",
+      "2383",
+      "2393",
+      "2395",
+      "2412",
+      "2414",
+      "2424",
+      "2441",
+      "2444",
+      "2454",
+      "2460",
+      "2461",
+      "2464",
+      "2496",
+      "2504",
+      "2534",
+      "2613",
+      "2633",
+      "2643",
+      "2727",
+      "2732",
+      "2740",
+      "2762",
+      "3005",
+      "3011",
+      "3014",
+      "3017",
+      "3023",
+      "3030",
+      "3044",
+      "3073",
+      "3152",
+      "3169",
+      "3218",
+      "3227",
+      "3231",
+      "3349",
+      "3357",
+      "3466",
+      "3492",
+      "3494",
+      "3551",
+      "3588",
+      "3592",
+      "3596",
+      "3609",
+      "3661",
+      "3680",
+      "3686",
+      "3715",
+      "4163",
+      "4173",
+      "4401",
+      "4432",
+      "4442",
+      "4554",
+      "4571",
+      "4576",
+      "4583",
+      "4739",
+      "4907",
+      "4967",
+      "5009",
+      "5203",
+      "5210",
+      "5258",
+      "5312",
+      "5351",
+      "5356",
+      "5469",
+      "5481",
+      "5483",
+      "5521",
+      "5701",
+      "5871",
+      "6023",
+      "6111",
+      "6138",
+      "6139",
+      "6140",
+      "6151",
+      "6190",
+      "6199",
+      "6203",
+      "6285",
+      "6292",
+      "6405",
+      "6419",
+      "6438",
+      "6508",
+      "6516",
+      "6525",
+      "6526",
+      "6556",
+      "6576",
+      "6578",
+      "6584",
+      "6613",
+      "6654",
+      "6657",
+      "6664",
+      "6667",
+      "6669",
+      "6670",
+      "6679",
+      "6691",
+      "6732",
+      "6739",
+      "6754",
+      "6770",
+      "6803",
+      "6870",
+      "6894",
+      "6908",
+      "6913",
+      "6922",
+      "6931",
+      "6953",
+      "6957",
+      "7556",
+      "7689",
+      "7722",
+      "7744",
+      "7765",
+      "7803",
+      "8016",
+      "8040",
+      "8081",
+      "8112",
+      "8201",
+      "8271",
+      "8299",
+      "8436",
+      "8442",
+      "8446",
+      "8466",
+      "9925",
+      "9939"
+    ],
+    "symbols_observed": 168,
+    "states": {
+      "MODULAR_STRATEGY_WAIT": 162,
+      "ECONOMIC_BLOCKED": 5,
+      "REVIEW_DEFERRED_EVENT_RISK": 1
+    },
+    "blockers": {
+      "MODULAR_VERIFIED_CAPITAL_ODDLOT_REQUIRED": 158,
+      "MODULAR_BLOCK_ENTRY": 1,
+      "QUOTE_STALE_OR_FUTURE": 1,
+      "CAPITAL_OR_RISK_CAP": 2,
+      "REWARD_RISK_BELOW_FLOOR": 5,
+      "NET_PROFIT_BELOW_FLOOR": 4,
+      "NET_RETURN_BELOW_FLOOR": 2,
+      "UPCOMING_CORPORATE_ACTION_REQUIRES_NEW_PLAN": 1,
+      "ODDLOT_ASK_MISSING": 1,
+      "REVIEWED_TARGET_ALREADY_REACHED": 1,
+      "LIVE_NON_TRIAL_QUOTE_REQUIRED": 1
+    },
+    "llm_calls": 0,
+    "cached_theses": 0,
+    "usage": {},
+    "usage_unknown_calls": 0,
+    "information_gap_origins": {},
+    "additional_api_billed_usd": 0,
+    "plan_usage_consumed": false,
+    "orders_sent": 0,
+    "decision_scope": "LIVE_ACCOUNT_RESEARCH_SEPARATE_EXECUTION_HANDOFF",
+    "elapsed_seconds": 0.015,
+    "trading_skill": {
+      "name": "tw-production-decision",
+      "version": 1,
+      "enabled": true,
+      "sha256": "86deda08a05261f7b02b9d3961c1ceeba605b0a5b8616c54fa53bdda871d74b7"
+    }
+  },
+  "current_batch_plans": [
+    {
+      "symbol": "2211",
+      "state": "MODULAR_STRATEGY_WAIT",
+      "reasons": [
+        "MODULAR_BLOCK_ENTRY"
+      ],
+      "modular_strategy": {
+        "version": "364b025e99cb46ec9cba571fc3d4831d711acea62e3111a09675993a64e9bb2f",
+        "action": "BLOCK_ENTRY",
+        "blockers": [
+          "S06"
+        ],
+        "reason": "MODULAR_BLOCK_ENTRY",
+        "signals": [
+          {
+            "action": "NONE",
+            "status": "OK",
+            "facts": {
+              "ma20": "77.57",
+              "rising": false,
+              "first_touch": false,
+              "touched": false,
+              "rebound": true
+            },
+            "skill": "S02",
+            "version": 1,
+            "priority": 50,
+            "position_ratio": "0.30"
+          },
+          {
+            "action": "NONE",
+            "status": "OK",
+            "facts": {},
+            "skill": "S04",
+            "version": 1,
+            "priority": 60,
+            "position_ratio": "0.50"
+          },
+          {
+            "action": "BUY",
+            "status": "OK",
+            "facts": {
+              "ma5": "78.26",
+              "ma10": "77.95",
+              "previous_ma5": "77.36",
+              "previous_ma10": "77.92"
+            },
+            "skill": "S05",
+            "version": 1,
+            "priority": 30,
+            "position_ratio": "0.20"
+          },
+          {
+            "action": "BLOCK_ENTRY",
+            "status": "OK",
+            "facts": {
+              "failed_daily": false,
+              "failed_intraday": true
+            },
+            "skill": "S06",
+            "version": 1,
+            "priority": 70,
+            "position_ratio": "1"
+          }
+        ],
+        "latest_completed_bar": "2026-11-27"
+      },
+      "economics": []
+    },
+    {
+      "symbol": "2231",
+      "state": "MODULAR_STRATEGY_WAIT",
+      "reasons": [
+        "QUOTE_STALE_OR_FUTURE"
+      ],
+      "modular_strategy": {
+        "version": "364b025e99cb46ec9cba571fc3d4831d711acea62e3111a09675993a64e9bb2f",
+        "action": "BLOCK_ENTRY",
+        "reason": "QUOTE_STALE_OR_FUTURE"
+      },
+      "economics": []
+    },
+    {
+      "symbol": "2308",
+      "state": "ECONOMIC_BLOCKED",
+      "reasons": [
+        "CAPITAL_OR_RISK_CAP",
+        "REWARD_RISK_BELOW_FLOOR"
+      ],
+      "modular_strategy": {
+        "version": "364b025e99cb46ec9cba571fc3d4831d711acea62e3111a09675993a64e9bb2f",
+        "action": "BUY",
+        "selected_skill": "S05",
+        "position_ratio": "0.20",
+        "reason": "MODULAR_BUY",
+        "signals": [
+          {
+            "action": "NONE",
+            "status": "OK",
+            "facts": {
+              "ma20": "1137.5",
+              "rising": false,
+              "first_touch": false,
+              "touched": false,
+              "rebound": false
+            },
+            "skill": "S02",
+            "version": 1,
+            "priority": 50,
+            "position_ratio": "0.30"
+          },
+          {
+            "action": "NONE",
+            "status": "OK",
+            "facts": {},
+            "skill": "S04",
+            "version": 1,
+            "priority": 60,
+            "position_ratio": "0.50"
+          },
+          {
+            "action": "BUY",
+            "status": "OK",
+            "facts": {
+              "ma5": "1075.0",
+              "ma10": "1051.0",
+              "previous_ma5": "1030.0",
+              "previous_ma10": "1062.5"
+            },
+            "skill": "S05",
+            "version": 1,
+            "priority": 30,
+            "position_ratio": "0.20"
+          },
+          {
+            "action": "NONE",
+            "status": "OK",
+            "facts": {
+              "failed_daily": false,
+              "failed_intraday": false
+            },
+            "skill": "S06",
+            "version": 1,
+            "priority": 70,
+            "position_ratio": "1"
+          }
+        ],
+        "latest_completed_bar": "2026-11-27"
+      },
+      "economics": [
+        {
+          "entry": 1180.0,
+          "stop": {
+            "price": 1095.0,
+            "date": "2026-11-27",
+            "known_on": "2026-11-27",
+            "kind": "LAST_COMPLETED_LOW"
+          },
+          "target": {
+            "price": 1335.0,
+            "date": "2026-11-12",
+            "known_on": "2026-11-13",
+            "kind": "CONFIRMED_SWING_HIGH"
+          },
+          "kind": "CURRENT_ASK",
+          "economics": {
+            "quantity": 1,
+            "entry": 1180.0,
+            "stop": 1095.0,
+            "target": 1335.0,
+            "invested_twd": 1182.18,
+            "net_profit_twd": 141.49,
+            "modeled_loss_twd": 98.27,
+            "net_return": 0.119686,
+            "reward_risk": 1.439809,
+            "spread_reserve": 5.0,
+            "slippage_bps_each_side": 10
+          },
+          "existing_modeled_risk_twd": 0.0,
+          "allocation_remaining_twd": 5000.0,
+          "target_distance_atr": 1.5747,
+          "target_required_return": 0.131356,
+          "eligible": false,
+          "blockers": [
+            "CAPITAL_OR_RISK_CAP",
+            "REWARD_RISK_BELOW_FLOOR"
+          ],
+          "waiting_for": "RESEARCH_AND_EXECUTION_DATA",
+          "route_id": "0878b6a80b6d2eda"
+        }
+      ]
+    },
+    {
+      "symbol": "2316",
+      "state": "ECONOMIC_BLOCKED",
+      "reasons": [
+        "NET_PROFIT_BELOW_FLOOR",
+        "NET_RETURN_BELOW_FLOOR",
+        "REWARD_RISK_BELOW_FLOOR"
+      ],
+      "modular_strategy": {
+        "version": "364b025e99cb46ec9cba571fc3d4831d711acea62e3111a09675993a64e9bb2f",
+        "action": "BUY",
+        "selected_skill": "S05",
+        "position_ratio": "0.20",
+        "reason": "MODULAR_BUY",
+        "signals": [
+          {
+            "action": "NONE",
+            "status": "OK",
+            "facts": {
+              "ma20": "111.61",
+              "rising": false,
+              "first_touch": false,
+              "touched": false,
+              "rebound": true
+            },
+            "skill": "S02",
+            "version": 1,
+            "priority": 50,
+            "position_ratio": "0.30"
+          },
+          {
+            "action": "NONE",
+            "status": "OK",
+            "facts": {},
+            "skill": "S04",
+            "version": 1,
+            "priority": 60,
+            "position_ratio": "0.50"
+          },
+          {
+            "action": "BUY",
+            "status": "OK",
+            "facts": {
+              "ma5": "108.46",
+              "ma10": "105.87",
+              "previous_ma5": "102.24",
+              "previous_ma10": "105.77"
+            },
+            "skill": "S05",
+            "version": 1,
+            "priority": 30,
+            "position_ratio": "0.20"
+          },
+          {
+            "action": "NONE",
+            "status": "OK",
+            "facts": {
+              "failed_daily": false,
+              "failed_intraday": false
+            },
+            "skill": "S06",
+            "version": 1,
+            "priority": 70,
+            "position_ratio": "1"
+          }
+        ],
+        "latest_completed_bar": "2026-11-27"
+      },
+      "economics": [
+        {
+          "entry": 132.5,
+          "stop": {
+            "price": 109.5,
+            "date": "2026-11-27",
+            "known_on": "2026-11-27",
+            "kind": "LAST_COMPLETED_LOW"
+          },
+          "target": {
+            "price": 136.0,
+            "date": "2026-11-12",
+            "known_on": "2026-11-27",
+            "kind": "OBSERVED_20D_HIGH"
+          },
+          "kind": "CURRENT_ASK",
+          "economics": {
+            "quantity": 1,
+            "entry": 132.5,
+            "stop": 109.5,
+            "target": 136.0,
+            "invested_twd": 133.6325,
+            "net_profit_twd": -0.268,
+            "modeled_loss_twd": 26.7415,
+            "net_return": -0.002006,
+            "reward_risk": -0.010022,
+            "spread_reserve": 0.5,
+            "slippage_bps_each_side": 10
+          },
+          "existing_modeled_risk_twd": 0.0,
+          "allocation_remaining_twd": 5000.0,
+          "target_distance_atr": 0.3209,
+          "target_required_return": 0.026415,
+          "eligible": false,
+          "blockers": [
+            "NET_RETURN_BELOW_FLOOR",
+            "REWARD_RISK_BELOW_FLOOR",
+            "NET_PROFIT_BELOW_FLOOR"
+          ],
+          "waiting_for": "RESEARCH_AND_EXECUTION_DATA",
+          "route_id": "1031cd86a42392a7"
+        },
+        {
+          "entry": 130.0,
+          "stop": {
+            "price": 109.5,
+            "date": "2026-11-27",
+            "known_on": "2026-11-27",
+            "kind": "LAST_COMPLETED_LOW"
+          },
+          "target": {
+            "price": 136.0,
+            "date": "2026-11-12",
+            "known_on": "2026-11-27",
+            "kind": "OBSERVED_20D_HIGH"
+          },
+          "kind": "OBSERVED_SUPPORT_PULLBACK",
+          "economics": {
+            "quantity": 2,
+            "entry": 130.0,
+            "stop": 109.5,
+            "target": 136.0,
+            "invested_twd": 261.26,
+            "net_profit_twd": 7.469,
+            "modeled_loss_twd": 45.478,
+            "net_return": 0.028588,
+            "reward_risk": 0.164233,
+            "spread_reserve": 0.5,
+            "slippage_bps_each_side": 10
+          },
+          "existing_modeled_risk_twd": 0.0,
+          "allocation_remaining_twd": 5000.0,
+          "target_distance_atr": 0.5501,
+          "target_required_return": 0.046154,
+          "eligible": false,
+          "blockers": [
+            "REWARD_RISK_BELOW_FLOOR",
+            "NET_PROFIT_BELOW_FLOOR"
+          ],
+          "waiting_for": "PRICE_AT_OR_BELOW_ENTRY",
+          "route_id": "697468bf1b721f21"
+        }
+      ]
+    },
+    {
+      "symbol": "2330",
+      "state": "REVIEW_DEFERRED_EVENT_RISK",
+      "reasons": [
+        "UPCOMING_CORPORATE_ACTION_REQUIRES_NEW_PLAN"
+      ],
+      "modular_strategy": {
+        "version": "364b025e99cb46ec9cba571fc3d4831d711acea62e3111a09675993a64e9bb2f",
+        "action": "BUY",
+        "selected_skill": "S05",
+        "position_ratio": "0.20",
+        "reason": "MODULAR_BUY",
+        "signals": [
+          {
+            "action": "NONE",
+            "status": "OK",
+            "facts": {
+              "ma20": "2213.0",
+              "rising": false,
+              "first_touch": false,
+              "touched": false,
+              "rebound": false
+            },
+            "skill": "S02",
+            "version": 1,
+            "priority": 50,
+            "position_ratio": "0.30"
+          },
+          {
+            "action": "NONE",
+            "status": "OK",
+            "facts": {},
+            "skill": "S04",
+            "version": 1,
+            "priority": 60,
+            "position_ratio": "0.50"
+          },
+          {
+            "action": "BUY",
+            "status": "OK",
+            "facts": {
+              "ma5": "2147.0",
+              "ma10": "2139.5",
+              "previous_ma5": "2111.0",
+              "previous_ma10": "2156.5"
+            },
+            "skill": "S05",
+            "version": 1,
+            "priority": 30,
+            "position_ratio": "0.20"
+          },
+          {
+            "action": "NONE",
+            "status": "OK",
+            "facts": {
+              "failed_daily": false,
+              "failed_intraday": false
+            },
+            "skill": "S06",
+            "version": 1,
+            "priority": 70,
+            "position_ratio": "1"
+          }
+        ],
+        "latest_completed_bar": "2026-11-27"
+      },
+      "economics": [
+        {
+          "entry": 2270.0,
+          "stop": {
+            "price": 2135.0,
+            "date": "2026-11-27",
+            "known_on": "2026-11-27",
+            "kind": "LAST_COMPLETED_LOW"
+          },
+          "target": {
+            "price": 2290.0,
+            "date": "2026-11-09",
+            "known_on": "2026-11-10",
+            "kind": "CONFIRMED_SWING_HIGH"
+          },
+          "kind": "CURRENT_ASK",
+          "economics": {
+            "quantity": 1,
+            "entry": 2270.0,
+            "stop": 2135.0,
+            "target": 2290.0,
+            "invested_twd": 2275.27,
+            "net_profit_twd": -2.555,
+            "modeled_loss_twd": 157.4,
+            "net_return": -0.001123,
+            "reward_risk": -0.016233,
+            "spread_reserve": 5.0,
+            "slippage_bps_each_side": 10
+          },
+          "existing_modeled_risk_twd": 0.0,
+          "allocation_remaining_twd": 5000.0,
+          "target_distance_atr": 0.1986,
+          "target_required_return": 0.008811,
+          "eligible": false,
+          "blockers": [
+            "CAPITAL_OR_RISK_CAP",
+            "NET_RETURN_BELOW_FLOOR",
+            "REWARD_RISK_BELOW_FLOOR",
+            "NET_PROFIT_BELOW_FLOOR"
+          ],
+          "waiting_for": "RESEARCH_AND_EXECUTION_DATA",
+          "route_id": "d2317096b7122832"
+        },
+        {
+          "entry": 2235.0,
+          "stop": {
+            "price": 2135.0,
+            "date": "2026-11-27",
+            "known_on": "2026-11-27",
+            "kind": "LAST_COMPLETED_LOW"
+          },
+          "target": {
+            "price": 2290.0,
+            "date": "2026-11-09",
+            "known_on": "2026-11-10",
+            "kind": "CONFIRMED_SWING_HIGH"
+          },
+          "kind": "OBSERVED_SUPPORT_PULLBACK",
+          "economics": {
+            "quantity": 1,
+            "entry": 2235.0,
+            "stop": 2135.0,
+            "target": 2290.0,
+            "invested_twd": 2240.235,
+            "net_profit_twd": 32.48,
+            "modeled_loss_twd": 122.365,
+            "net_return": 0.014498,
+            "reward_risk": 0.265435,
+            "spread_reserve": 5.0,
+            "slippage_bps_each_side": 10
+          },
+          "existing_modeled_risk_twd": 0.0,
+          "allocation_remaining_twd": 5000.0,
+          "target_distance_atr": 0.5461,
+          "target_required_return": 0.024609,
+          "eligible": false,
+          "blockers": [
+            "CAPITAL_OR_RISK_CAP",
+            "NET_RETURN_BELOW_FLOOR",
+            "REWARD_RISK_BELOW_FLOOR",
+            "NET_PROFIT_BELOW_FLOOR"
+          ],
+          "waiting_for": "PRICE_AT_OR_BELOW_ENTRY",
+          "route_id": "801fa726ea853d7f"
+        }
+      ]
+    },
+    {
+      "symbol": "2338",
+      "state": "ECONOMIC_BLOCKED",
+      "reasons": [
+        "NET_PROFIT_BELOW_FLOOR",
+        "REWARD_RISK_BELOW_FLOOR"
+      ],
+      "modular_strategy": {
+        "version": "364b025e99cb46ec9cba571fc3d4831d711acea62e3111a09675993a64e9bb2f",
+        "action": "BUY",
+        "selected_skill": "S05",
+        "position_ratio": "0.20",
+        "reason": "MODULAR_BUY",
+        "signals": [
+          {
+            "action": "NONE",
+            "status": "OK",
+            "facts": {
+              "ma20": "36.265",
+              "rising": false,
+              "first_touch": false,
+              "touched": false,
+              "rebound": false
+            },
+            "skill": "S02",
+            "version": 1,
+            "priority": 50,
+            "position_ratio": "0.30"
+          },
+          {
+            "action": "NONE",
+            "status": "OK",
+            "facts": {},
+            "skill": "S04",
+            "version": 1,
+            "priority": 60,
+            "position_ratio": "0.50"
+          },
+          {
+            "action": "BUY",
+            "status": "OK",
+            "facts": {
+              "ma5": "33.71",
+              "ma10": "33.645",
+              "previous_ma5": "32.68",
+              "previous_ma10": "34.035"
+            },
+            "skill": "S05",
+            "version": 1,
+            "priority": 30,
+            "position_ratio": "0.20"
+          },
+          {
+            "action": "NONE",
+            "status": "OK",
+            "facts": {
+              "failed_daily": false,
+              "failed_intraday": false
+            },
+            "skill": "S06",
+            "version": 1,
+            "priority": 70,
+            "position_ratio": "1"
+          }
+        ],
+        "latest_completed_bar": "2026-11-27"
+      },
+      "economics": [
+        {
+          "entry": 36.0,
+          "stop": {
+            "price": 33.35,
+            "date": "2026-11-06",
+            "known_on": "2026-11-09",
+            "kind": "CONFIRMED_SWING_LOW"
+          },
+          "target": {
+            "price": 39.2,
+            "date": "2026-09-07",
+            "known_on": "2026-09-08",
+            "kind": "CONFIRMED_SWING_HIGH"
+          },
+          "kind": "CURRENT_ASK",
+          "economics": {
+            "quantity": 16,
+            "entry": 36.0,
+            "stop": 33.35,
+            "target": 39.2,
+            "invested_twd": 577.576,
+            "net_profit_twd": 45.1976,
+            "modeled_loss_twd": 48.3088,
+            "net_return": 0.078254,
+            "reward_risk": 0.935598,
+            "spread_reserve": 0.04999999999999716,
+            "slippage_bps_each_side": 10
+          },
+          "existing_modeled_risk_twd": 0.0,
+          "allocation_remaining_twd": 5000.0,
+          "target_distance_atr": 1.1606,
+          "target_required_return": 0.088889,
+          "eligible": false,
+          "blockers": [
+            "REWARD_RISK_BELOW_FLOOR",
+            "NET_PROFIT_BELOW_FLOOR"
+          ],
+          "waiting_for": "RESEARCH_AND_EXECUTION_DATA",
+          "route_id": "ab984c9f275769b5"
+        },
+        {
+          "entry": 34.5,
+          "stop": {
+            "price": 31.15,
+            "date": "2026-11-25",
+            "known_on": "2026-11-26",
+            "kind": "CONFIRMED_SWING_LOW"
+          },
+          "target": {
+            "price": 39.2,
+            "date": "2026-09-07",
+            "known_on": "2026-09-08",
+            "kind": "CONFIRMED_SWING_HIGH"
+          },
+          "kind": "OBSERVED_SUPPORT_PULLBACK",
+          "economics": {
+            "quantity": 13,
+            "entry": 34.5,
+            "stop": 31.15,
+            "target": 39.2,
+            "invested_twd": 449.9485,
+            "net_profit_twd": 55.4926,
+            "modeled_loss_twd": 49.0528,
+            "net_return": 0.123331,
+            "reward_risk": 1.131282,
+            "spread_reserve": 0.04999999999999716,
+            "slippage_bps_each_side": 10
+          },
+          "existing_modeled_risk_twd": 0.0,
+          "allocation_remaining_twd": 5000.0,
+          "target_distance_atr": 1.7047,
+          "target_required_return": 0.136232,
+          "eligible": false,
+          "blockers": [
+            "REWARD_RISK_BELOW_FLOOR"
+          ],
+          "waiting_for": "PRICE_AT_OR_BELOW_ENTRY",
+          "route_id": "591f77aaa744b1f3"
+        }
+      ]
+    },
+    {
+      "symbol": "2355",
+      "state": "MODULAR_STRATEGY_WAIT",
+      "reasons": [
+        "ODDLOT_ASK_MISSING"
+      ],
+      "modular_strategy": {
+        "version": "364b025e99cb46ec9cba571fc3d4831d711acea62e3111a09675993a64e9bb2f",
+        "action": "BLOCK_ENTRY",
+        "reason": "ODDLOT_ASK_MISSING"
+      },
+      "economics": []
+    },
+    {
+      "symbol": "2368",
+      "state": "ECONOMIC_BLOCKED",
+      "reasons": [
+        "CAPITAL_OR_RISK_CAP",
+        "NET_PROFIT_BELOW_FLOOR",
+        "NET_RETURN_BELOW_FLOOR",
+        "REVIEWED_TARGET_ALREADY_REACHED",
+        "REWARD_RISK_BELOW_FLOOR"
+      ],
+      "modular_strategy": {
+        "version": "364b025e99cb46ec9cba571fc3d4831d711acea62e3111a09675993a64e9bb2f",
+        "action": "BUY",
+        "selected_skill": "S05",
+        "position_ratio": "0.20",
+        "reason": "MODULAR_BUY",
+        "signals": [
+          {
+            "action": "NONE",
+            "status": "OK",
+            "facts": {
+              "ma20": "910.9",
+              "rising": false,
+              "first_touch": false,
+              "touched": false,
+              "rebound": false
+            },
+            "skill": "S02",
+            "version": 1,
+            "priority": 50,
+            "position_ratio": "0.30"
+          },
+          {
+            "action": "NONE",
+            "status": "OK",
+            "facts": {},
+            "skill": "S04",
+            "version": 1,
+            "priority": 60,
+            "position_ratio": "0.50"
+          },
+          {
+            "action": "BUY",
+            "status": "OK",
+            "facts": {
+              "ma5": "894.2",
+              "ma10": "861.1",
+              "previous_ma5": "850.6",
+              "previous_ma10": "871.2"
+            },
+            "skill": "S05",
+            "version": 1,
+            "priority": 30,
+            "position_ratio": "0.20"
+          },
+          {
+            "action": "NONE",
+            "status": "OK",
+            "facts": {
+              "failed_daily": false,
+              "failed_intraday": false
+            },
+            "skill": "S06",
+            "version": 1,
+            "priority": 70,
+            "position_ratio": "1"
+          }
+        ],
+        "latest_completed_bar": "2026-11-27"
+      },
+      "economics": [
+        {
+          "entry": 1010.0,
+          "stop": {
+            "price": 923.0,
+            "date": "2026-11-27",
+            "known_on": "2026-11-27",
+            "kind": "LAST_COMPLETED_LOW"
+          },
+          "target": {
+            "price": 1080.0,
+            "date": "2026-11-02",
+            "known_on": "2026-11-03",
+            "kind": "CONFIRMED_SWING_HIGH"
+          },
+          "kind": "CURRENT_ASK",
+          "economics": {
+            "quantity": 1,
+            "entry": 1010.0,
+            "stop": 923.0,
+            "target": 1080.0,
+            "invested_twd": 1012.01,
+            "net_profit_twd": 56.915,
+            "modeled_loss_twd": 98.928,
+            "net_return": 0.05624,
+            "reward_risk": 0.575317,
+            "spread_reserve": 5.0,
+            "slippage_bps_each_side": 10
+          },
+          "existing_modeled_risk_twd": 0.0,
+          "allocation_remaining_twd": 5000.0,
+          "target_distance_atr": 0.7352,
+          "target_required_return": 0.069307,
+          "eligible": false,
+          "blockers": [
+            "CAPITAL_OR_RISK_CAP",
+            "REWARD_RISK_BELOW_FLOOR"
+          ],
+          "waiting_for": "RESEARCH_AND_EXECUTION_DATA",
+          "route_id": "94febf296f091c7a"
+        },
+        {
+          "entry": 968.0,
+          "stop": {
+            "price": 827.0,
+            "date": "2026-11-25",
+            "known_on": "2026-11-26",
+            "kind": "CONFIRMED_SWING_LOW"
+          },
+          "target": {
+            "price": 995.0,
+            "date": "2026-11-26",
+            "known_on": "2026-11-27",
+            "kind": "CONFIRMED_SWING_HIGH"
+          },
+          "kind": "OBSERVED_SUPPORT_PULLBACK",
+          "economics": {
+            "quantity": 1,
+            "entry": 968.0,
+            "stop": 827.0,
+            "target": 995.0,
+            "invested_twd": 969.968,
+            "net_profit_twd": 15.042,
+            "modeled_loss_twd": 152.79,
+            "net_return": 0.015508,
+            "reward_risk": 0.098449,
+            "spread_reserve": 5.0,
+            "slippage_bps_each_side": 10
+          },
+          "existing_modeled_risk_twd": 0.0,
+          "allocation_remaining_twd": 5000.0,
+          "target_distance_atr": 0.2836,
+          "target_required_return": 0.027893,
+          "eligible": false,
+          "blockers": [
+            "CAPITAL_OR_RISK_CAP",
+            "NET_RETURN_BELOW_FLOOR",
+            "REWARD_RISK_BELOW_FLOOR",
+            "NET_PROFIT_BELOW_FLOOR",
+            "REVIEWED_TARGET_ALREADY_REACHED"
+          ],
+          "waiting_for": "NEW_VALID_MARKET_STRUCTURE",
+          "route_id": "812169507d60df5b"
+        }
+      ]
+    },
+    {
+      "symbol": "2373",
+      "state": "MODULAR_STRATEGY_WAIT",
+      "reasons": [
+        "LIVE_NON_TRIAL_QUOTE_REQUIRED"
+      ],
+      "modular_strategy": {
+        "version": "364b025e99cb46ec9cba571fc3d4831d711acea62e3111a09675993a64e9bb2f",
+        "action": "BLOCK_ENTRY",
+        "reason": "LIVE_NON_TRIAL_QUOTE_REQUIRED"
+      },
+      "economics": []
+    },
+    {
+      "symbol": "2376",
+      "state": "ECONOMIC_BLOCKED",
+      "reasons": [
+        "NET_PROFIT_BELOW_FLOOR",
+        "REWARD_RISK_BELOW_FLOOR"
+      ],
+      "modular_strategy": {
+        "version": "364b025e99cb46ec9cba571fc3d4831d711acea62e3111a09675993a64e9bb2f",
+        "action": "BUY",
+        "selected_skill": "S05",
+        "position_ratio": "0.20",
+        "reason": "MODULAR_BUY",
+        "signals": [
+          {
+            "action": "NONE",
+            "status": "OK",
+            "facts": {
+              "ma20": "288.5",
+              "rising": false,
+              "first_touch": false,
+              "touched": false,
+              "rebound": false
+            },
+            "skill": "S02",
+            "version": 1,
+            "priority": 50,
+            "position_ratio": "0.30"
+          },
+          {
+            "action": "NONE",
+            "status": "OK",
+            "facts": {},
+            "skill": "S04",
+            "version": 1,
+            "priority": 60,
+            "position_ratio": "0.50"
+          },
+          {
+            "action": "BUY",
+            "status": "OK",
+            "facts": {
+              "ma5": "267.8",
+              "ma10": "267.55",
+              "previous_ma5": "262.7",
+              "previous_ma10": "268.6"
+            },
+            "skill": "S05",
+            "version": 1,
+            "priority": 30,
+            "position_ratio": "0.20"
+          },
+          {
+            "action": "NONE",
+            "status": "OK",
+            "facts": {
+              "failed_daily": false,
+              "failed_intraday": false
+            },
+            "skill": "S06",
+            "version": 1,
+            "priority": 70,
+            "position_ratio": "1"
+          }
+        ],
+        "latest_completed_bar": "2026-11-27"
+      },
+      "economics": [
+        {
+          "entry": 265.5,
+          "stop": {
+            "price": 250.5,
+            "date": "2026-11-25",
+            "known_on": "2026-11-26",
+            "kind": "CONFIRMED_SWING_LOW"
+          },
+          "target": {
+            "price": 274.0,
+            "date": "2026-11-26",
+            "known_on": "2026-11-27",
+            "kind": "CONFIRMED_SWING_HIGH"
+          },
+          "kind": "CURRENT_ASK",
+          "economics": {
+            "quantity": 2,
+            "entry": 265.5,
+            "stop": 250.5,
+            "target": 274.0,
+            "invested_twd": 532.531,
+            "net_profit_twd": 10.922,
+            "modeled_loss_twd": 36.031,
+            "net_return": 0.02051,
+            "reward_risk": 0.303128,
+            "spread_reserve": 0.5,
+            "slippage_bps_each_side": 10
+          },
+          "existing_modeled_risk_twd": 0.0,
+          "allocation_remaining_twd": 5000.0,
+          "target_distance_atr": 0.5301,
+          "target_required_return": 0.032015,
+          "eligible": false,
+          "blockers": [
+            "REWARD_RISK_BELOW_FLOOR",
+            "NET_PROFIT_BELOW_FLOOR"
+          ],
+          "waiting_for": "RESEARCH_AND_EXECUTION_DATA",
+          "route_id": "d8d94e83aee03d98"
+        }
+      ]
+    }
+  ],
+  "chronology": "Windows 排程在正常交接後於日本 12:37:57 啟動此完整原碼，Git 於 12:38:25 提交 aa3dea1。因此程序快取的 Git 名稱仍為 2a054f7；逐檔原碼指紋與提交後工作樹相同。"
+}
