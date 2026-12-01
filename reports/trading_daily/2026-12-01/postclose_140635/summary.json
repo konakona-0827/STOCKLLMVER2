@@ -1,0 +1,2193 @@
+{
+  "trade_date": "2026-12-01",
+  "report_type": "POST_CLOSE",
+  "cutoff_taipei": "2026-12-01T14:06:35.257057+08:00",
+  "cutoff_japan": "2026-12-01T15:06:35.257057+09:00",
+  "market_status": "CONFIRMED_BY_DATED_NON_TRIAL_BROKER_QUOTES",
+  "market_evidence": "LATEST_BROKER_BATCH",
+  "market_calendar": {
+    "status": "NOT_RECHECKED_IN_THIS_SNAPSHOT",
+    "source": "https://www.twse.com.tw/zh/trading/holiday.html",
+    "limitation": "This report did not query the annual holiday table. Market activity is evidenced separately by dated non-trial broker quotes."
+  },
+  "git": {
+    "branch": "codex/modular-strategy-skills",
+    "head": "5b87fd4681e064997cada0d706a603074feec2d2",
+    "runtime_source_revision": "5b87fd4681e064997cada0d706a603074feec2d2",
+    "source_fingerprint": "7f3659f453dbd5f4e61426e1f3016df8cfbdf96513c634f60b7ac889f2218a2b",
+    "matches_live": true
+  },
+  "runtime": {
+    "state": "AWAITING_FRESH_ACCOUNT",
+    "checks": {
+      "startup_verified": true,
+      "current_process_heartbeat": true,
+      "running_version_verified": true,
+      "fresh_account_reconciled": false,
+      "watch_loop_running": true,
+      "automatic_execution_enabled": false,
+      "research_cycle_observed": false
+    },
+    "heartbeat_age_seconds": 3.4,
+    "supervisor_pid": 24864,
+    "runtime_pid": 20436,
+    "observed_at": "2026-12-01T06:06:29.497242+00:00",
+    "stage_counts_scope": "CUMULATIVE_SINCE_LAUNCH_NOT_TODAY_COUNTS",
+    "stages": {
+      "ACCOUNT_CHECK_STARTED": {
+        "first_at": 1796103038.3221738,
+        "last_at": 1796105128.4254303,
+        "count": 25,
+        "detail": {}
+      },
+      "ACCOUNT_RECONCILED": {
+        "first_at": 1796103059.551362,
+        "last_at": 1796105068.2722769,
+        "count": 21,
+        "detail": {}
+      },
+      "WATCH_STARTED": {
+        "first_at": 1796103059.555365,
+        "last_at": 1796103059.555365,
+        "count": 1,
+        "detail": {}
+      },
+      "WAITING_RESEARCH_WINDOW": {
+        "first_at": 1796103061.3221796,
+        "last_at": 1796105188.6292043,
+        "count": 49,
+        "detail": {}
+      },
+      "ACCOUNT_CHECK_FAILED": {
+        "first_at": 1796103334.2752523,
+        "last_at": 1796105188.452603,
+        "count": 4,
+        "detail": {}
+      }
+    },
+    "order_evidence_scope": "CURRENT_RUN_ONLY_NOT_TODAY_LEDGER",
+    "order_evidence": {
+      "sent_events": 0,
+      "fill_events": 0,
+      "unknown_events": 0
+    }
+  },
+  "health": {
+    "checked_at": "2026-12-01T14:03:46+08:00",
+    "status": "PENDING_ORDER",
+    "inventory_checked": true,
+    "budget_status": "READY",
+    "current_buy_budget_twd": "8848.5",
+    "minimum_balance_twd": "5000",
+    "strategy_cap_twd": "10000",
+    "daily_buy_limit_twd": "30000",
+    "buy_block_reasons": [],
+    "errors": []
+  },
+  "daily_dataset": {
+    "end": "2026-11-30",
+    "calendar_verified_through": "2026-11-30",
+    "rows": 156275,
+    "rejected_rows": 1832
+  },
+  "model": {
+    "calls": 135,
+    "by_role": {
+      "researcher": 65,
+      "challenger": 57,
+      "pretrade": 13
+    },
+    "by_status": {
+      "VALID": 127,
+      "ERROR": 8
+    },
+    "prompt_versions": {
+      "flow-review-v4-actionable-plan": 114,
+      "null": 21
+    },
+    "paired_reviews": 106,
+    "paired_states": {
+      "RESEARCH_WATCH": 81,
+      "RESEARCH_READY": 22,
+      "RESEARCH_REJECT": 3
+    },
+    "reviews_with_received_minutes": 106,
+    "max_completed_minute_rows": 60
+  },
+  "flow": {
+    "recorded_cycles": 211,
+    "latest_completed_cycle": {
+      "additional_api_billed_usd": 0,
+      "as_of": "2026-12-01T13:29:44.285585+08:00",
+      "blockers": {
+        "RuntimeError:CODEX_REVIEW_STOPPED": 1
+      },
+      "cached_theses": 0,
+      "dataset_manifest_sha256": "91a16379ee23ac9148f834a25192c2e4017abe0e89434cf331469c205f87eda4",
+      "decision_scope": "LIVE_ACCOUNT_RESEARCH_SEPARATE_EXECUTION_HANDOFF",
+      "elapsed_seconds": 23.527,
+      "information_gap_origins": {},
+      "llm_calls": 1,
+      "orders_sent": 0,
+      "plan_usage_consumed": true,
+      "policy_sha256": "e295dc9d546a95617cbe484299853437a0506aba812db94796a69bce828ed6cb",
+      "policy_version": "tw-opportunity-flow-v1-frozen-20261112",
+      "review_scope": [
+        "3090"
+      ],
+      "states": {
+        "REVIEW_ERROR": 1
+      },
+      "symbols_observed": 1,
+      "system": "TW Opportunity Flow",
+      "trading_skill": {
+        "enabled": true,
+        "name": "tw-production-decision",
+        "sha256": "86deda08a05261f7b02b9d3961c1ceeba605b0a5b8616c54fa53bdda871d74b7",
+        "version": 1
+      },
+      "universe_scope": "CURRENT_OFFICIAL_TWSE_TPEX_ORDINARY_SHARE_MASTERS_NOT_HISTORICAL_MEMBERSHIP",
+      "usage": {},
+      "usage_unknown_calls": 1
+    },
+    "latest_file_summary": {
+      "system": "TW Opportunity Flow",
+      "as_of": "2026-12-01T13:29:44.285585+08:00",
+      "policy_version": "tw-opportunity-flow-v1-frozen-20261112",
+      "policy_sha256": "e295dc9d546a95617cbe484299853437a0506aba812db94796a69bce828ed6cb",
+      "dataset_manifest_sha256": "91a16379ee23ac9148f834a25192c2e4017abe0e89434cf331469c205f87eda4",
+      "universe_scope": "CURRENT_OFFICIAL_TWSE_TPEX_ORDINARY_SHARE_MASTERS_NOT_HISTORICAL_MEMBERSHIP",
+      "review_scope": [
+        "1104",
+        "1108",
+        "1201",
+        "1215",
+        "1216",
+        "1231",
+        "1233",
+        "1256",
+        "1303",
+        "1336",
+        "1342",
+        "1402",
+        "1409",
+        "1432",
+        "1437",
+        "1444",
+        "1445",
+        "1446",
+        "1456",
+        "1459",
+        "1503",
+        "1504",
+        "1513",
+        "1514",
+        "1519",
+        "1524",
+        "1540",
+        "1565",
+        "1568",
+        "1569",
+        "1582",
+        "1590",
+        "1591",
+        "1595",
+        "1597",
+        "1605",
+        "1608",
+        "1612",
+        "1615",
+        "1707",
+        "1713",
+        "1717",
+        "1722",
+        "1727",
+        "1730",
+        "1732",
+        "1735",
+        "1773",
+        "1785",
+        "2002",
+        "2006",
+        "2008",
+        "2012",
+        "2022",
+        "2049",
+        "2105",
+        "2107",
+        "2109",
+        "2207",
+        "2208",
+        "2228",
+        "2247",
+        "2249",
+        "2301",
+        "2303",
+        "2305",
+        "2312",
+        "2313",
+        "2317",
+        "2327",
+        "2328",
+        "2329",
+        "2332",
+        "2337",
+        "2342",
+        "2344",
+        "2347",
+        "2349",
+        "2356",
+        "2357",
+        "2360",
+        "2363",
+        "2365",
+        "2367",
+        "2369",
+        "2371",
+        "2375",
+        "2379",
+        "2390",
+        "2392",
+        "2401",
+        "2404",
+        "2408",
+        "2413",
+        "2419",
+        "2420",
+        "2421",
+        "2423",
+        "2428",
+        "2440",
+        "2449",
+        "2450",
+        "2453",
+        "2462",
+        "2467",
+        "2471",
+        "2472",
+        "2476",
+        "2478",
+        "2480",
+        "2484",
+        "2485",
+        "2486",
+        "2489",
+        "2491",
+        "2493",
+        "2495",
+        "2497",
+        "2505",
+        "2515",
+        "2516",
+        "2524",
+        "2527",
+        "2530",
+        "2542",
+        "2545",
+        "2546",
+        "2548",
+        "2596",
+        "2603",
+        "2605",
+        "2606",
+        "2612",
+        "2617",
+        "2618",
+        "2636",
+        "2641",
+        "2645",
+        "2702",
+        "2707",
+        "2731",
+        "2743",
+        "2745",
+        "2753",
+        "2836",
+        "2838",
+        "2850",
+        "2852",
+        "2855",
+        "2885",
+        "3004",
+        "3008",
+        "3010",
+        "3015",
+        "3023",
+        "3028",
+        "3034",
+        "3037",
+        "3042",
+        "3048",
+        "3056",
+        "3059",
+        "3066",
+        "3083",
+        "3088",
+        "3090",
+        "3105",
+        "3114",
+        "3130",
+        "3131",
+        "3135",
+        "3138",
+        "3147",
+        "3167",
+        "3178",
+        "3189",
+        "3205",
+        "3206",
+        "3217",
+        "3221",
+        "3230",
+        "3236",
+        "3260",
+        "3264",
+        "3266",
+        "3272",
+        "3289",
+        "3293",
+        "3303",
+        "3305",
+        "3317",
+        "3360",
+        "3372",
+        "3380",
+        "3388",
+        "3402",
+        "3406",
+        "3413",
+        "3416",
+        "3419",
+        "3430",
+        "3447",
+        "3450",
+        "3479",
+        "3484",
+        "3485",
+        "3491",
+        "3501",
+        "3508",
+        "3512",
+        "3515",
+        "3518",
+        "3520",
+        "3526",
+        "3537",
+        "3543",
+        "3550",
+        "3552",
+        "3555",
+        "3563",
+        "3567",
+        "3583",
+        "3587",
+        "3611",
+        "3622",
+        "3624",
+        "3628",
+        "3645",
+        "3653",
+        "3663",
+        "3669",
+        "3673",
+        "3675",
+        "3689",
+        "3691",
+        "3694",
+        "3706",
+        "3708",
+        "3711",
+        "3718",
+        "4102",
+        "4104",
+        "4105",
+        "4108",
+        "4109",
+        "4119",
+        "4157",
+        "4166",
+        "4169",
+        "4205",
+        "4440",
+        "4441",
+        "4503",
+        "4538",
+        "4540",
+        "4551",
+        "4561",
+        "4566",
+        "4569",
+        "4585",
+        "4702",
+        "4721",
+        "4735",
+        "4737",
+        "4767",
+        "4768",
+        "4772",
+        "4906",
+        "4909",
+        "4912",
+        "4919",
+        "4927",
+        "4934",
+        "4938",
+        "4946",
+        "4949",
+        "4951",
+        "4952",
+        "4956",
+        "4958",
+        "4966",
+        "4972",
+        "4973",
+        "4974",
+        "4976",
+        "4995",
+        "5222",
+        "5223",
+        "5228",
+        "5230",
+        "5236",
+        "5243",
+        "5269",
+        "5274",
+        "5284",
+        "5285",
+        "5289",
+        "5291",
+        "5292",
+        "5299",
+        "5306",
+        "5328",
+        "5347",
+        "5381",
+        "5403",
+        "5410",
+        "5425",
+        "5439",
+        "5443",
+        "5460",
+        "5468",
+        "5471",
+        "5488",
+        "5490",
+        "5508",
+        "5515",
+        "5534",
+        "5604",
+        "5607",
+        "5609",
+        "5706",
+        "5907",
+        "6024",
+        "6026",
+        "6109",
+        "6113",
+        "6116",
+        "6121",
+        "6125",
+        "6126",
+        "6136",
+        "6141",
+        "6147",
+        "6153",
+        "6155",
+        "6156",
+        "6158",
+        "6160",
+        "6164",
+        "6165",
+        "6166",
+        "6175",
+        "6177",
+        "6182",
+        "6183",
+        "6186",
+        "6187",
+        "6188",
+        "6191",
+        "6192",
+        "6194",
+        "6196",
+        "6197",
+        "6199",
+        "6202",
+        "6206",
+        "6208",
+        "6213",
+        "6215",
+        "6216",
+        "6223",
+        "6224",
+        "6225",
+        "6227",
+        "6239",
+        "6240",
+        "6248",
+        "6257",
+        "6261",
+        "6263",
+        "6265",
+        "6266",
+        "6269",
+        "6270",
+        "6271",
+        "6274",
+        "6277",
+        "6278",
+        "6279",
+        "6281",
+        "6282",
+        "6284",
+        "6290",
+        "6409",
+        "6414",
+        "6415",
+        "6417",
+        "6426",
+        "6431",
+        "6432",
+        "6435",
+        "6442",
+        "6443",
+        "6449",
+        "6465",
+        "6485",
+        "6488",
+        "6494",
+        "6499",
+        "6504",
+        "6515",
+        "6517",
+        "6532",
+        "6548",
+        "6568",
+        "6573",
+        "6577",
+        "6579",
+        "6585",
+        "6588",
+        "6592",
+        "6603",
+        "6640",
+        "6645",
+        "6651",
+        "6667",
+        "6672",
+        "6690",
+        "6698",
+        "6703",
+        "6716",
+        "6733",
+        "6735",
+        "6776",
+        "6781",
+        "6788",
+        "6789",
+        "6805",
+        "6811",
+        "6825",
+        "6829",
+        "6831",
+        "6834",
+        "6840",
+        "6841",
+        "6861",
+        "6862",
+        "6869",
+        "6877",
+        "6902",
+        "6903",
+        "6914",
+        "6924",
+        "6933",
+        "6936",
+        "6944",
+        "6947",
+        "6961",
+        "6982",
+        "7703",
+        "7712",
+        "7714",
+        "7717",
+        "7721",
+        "7730",
+        "7734",
+        "7760",
+        "7765",
+        "7768",
+        "7780",
+        "7792",
+        "7795",
+        "7806",
+        "7810",
+        "7821",
+        "8045",
+        "8046",
+        "8048",
+        "8050",
+        "8070",
+        "8072",
+        "8076",
+        "8083",
+        "8086",
+        "8091",
+        "8092",
+        "8103",
+        "8109",
+        "8110",
+        "8114",
+        "8121",
+        "8131",
+        "8147",
+        "8150",
+        "8155",
+        "8162",
+        "8182",
+        "8210",
+        "8213",
+        "8234",
+        "8249",
+        "8261",
+        "8284",
+        "8289",
+        "8367",
+        "8401",
+        "8421",
+        "8438",
+        "8440",
+        "8462",
+        "8467",
+        "8926",
+        "8930",
+        "9136",
+        "9904",
+        "9907",
+        "9908",
+        "9911",
+        "9917",
+        "9924",
+        "9930",
+        "9931",
+        "9935",
+        "9937",
+        "9942",
+        "9951",
+        "9955",
+        "9962"
+      ],
+      "symbols_observed": 518,
+      "states": {
+        "MODULAR_STRATEGY_WAIT": 516,
+        "REVIEW_PENDING": 1,
+        "ECONOMIC_BLOCKED": 1
+      },
+      "blockers": {
+        "MODULAR_VERIFIED_CAPITAL_ODDLOT_REQUIRED": 507,
+        "MODULAR_NEW_ENTRIES_ONLY": 1,
+        "LIVE_NON_TRIAL_QUOTE_REQUIRED": 6,
+        "REWARD_RISK_BELOW_FLOOR": 1,
+        "QUOTE_STALE_OR_FUTURE": 2
+      },
+      "llm_calls": 0,
+      "cached_theses": 0,
+      "usage": {},
+      "usage_unknown_calls": 0,
+      "information_gap_origins": {},
+      "additional_api_billed_usd": 0,
+      "plan_usage_consumed": false,
+      "orders_sent": 0,
+      "decision_scope": "LIVE_ACCOUNT_RESEARCH_SEPARATE_EXECUTION_HANDOFF",
+      "elapsed_seconds": 0.022,
+      "trading_skill": {
+        "name": "tw-production-decision",
+        "version": 1,
+        "enabled": true,
+        "sha256": "86deda08a05261f7b02b9d3961c1ceeba605b0a5b8616c54fa53bdda871d74b7"
+      }
+    },
+    "cycle_counts_include_intermediate_pending_states": true,
+    "ready_reviews": [
+      {
+        "symbol": "3264",
+        "at": "2026-12-01T09:24:39.579230+08:00",
+        "selected_route_id": "7e5c446ca6fbbb33",
+        "economics": [
+          {
+            "allocation_remaining_twd": 5000.0,
+            "blockers": [],
+            "economics": {
+              "entry": 169.5,
+              "invested_twd": 510.0085,
+              "modeled_loss_twd": 40.981,
+              "net_profit_twd": 80.3975,
+              "net_return": 0.15764,
+              "quantity": 3,
+              "reward_risk": 1.961824,
+              "slippage_bps_each_side": 10,
+              "spread_reserve": 0.5,
+              "stop": 158.0,
+              "target": 198.5
+            },
+            "eligible": true,
+            "entry": 169.5,
+            "existing_modeled_risk_twd": 0.0,
+            "kind": "CURRENT_ASK",
+            "route_id": "7e5c446ca6fbbb33",
+            "stop": {
+              "date": "2026-11-30",
+              "kind": "LAST_COMPLETED_LOW",
+              "known_on": "2026-11-30",
+              "price": 158.0
+            },
+            "target": {
+              "date": "2026-11-10",
+              "kind": "CONFIRMED_SWING_HIGH",
+              "known_on": "2026-11-11",
+              "price": 198.5
+            },
+            "target_distance_atr": 1.9853,
+            "target_required_return": 0.171091,
+            "waiting_for": "RESEARCH_AND_EXECUTION_DATA"
+          },
+          {
+            "allocation_remaining_twd": 5000.0,
+            "blockers": [
+              "REWARD_RISK_BELOW_FLOOR"
+            ],
+            "economics": {
+              "entry": 162.0,
+              "invested_twd": 325.324,
+              "modeled_loss_twd": 48.603,
+              "net_profit_twd": 67.28,
+              "net_return": 0.206809,
+              "quantity": 2,
+              "reward_risk": 1.384277,
+              "slippage_bps_each_side": 10,
+              "spread_reserve": 0.5,
+              "stop": 140.0,
+              "target": 198.5
+            },
+            "eligible": false,
+            "entry": 162.0,
+            "existing_modeled_risk_twd": 0.0,
+            "kind": "OBSERVED_SUPPORT_PULLBACK",
+            "route_id": "8b94c5ce13bdac74",
+            "stop": {
+              "date": "2026-11-25",
+              "kind": "CONFIRMED_SWING_LOW",
+              "known_on": "2026-11-26",
+              "price": 140.0
+            },
+            "target": {
+              "date": "2026-11-10",
+              "kind": "CONFIRMED_SWING_HIGH",
+              "known_on": "2026-11-11",
+              "price": 198.5
+            },
+            "target_distance_atr": 2.4988,
+            "target_required_return": 0.225309,
+            "waiting_for": "PRICE_AT_OR_BELOW_ENTRY"
+          }
+        ]
+      },
+      {
+        "symbol": "3264",
+        "at": "2026-12-01T09:29:08.339472+08:00",
+        "selected_route_id": "29ca8823cfc3d51b",
+        "economics": [
+          {
+            "allocation_remaining_twd": 5000.0,
+            "blockers": [],
+            "economics": {
+              "entry": 170.0,
+              "invested_twd": 511.51,
+              "modeled_loss_twd": 42.4825,
+              "net_profit_twd": 78.896,
+              "net_return": 0.154241,
+              "quantity": 3,
+              "reward_risk": 1.857141,
+              "slippage_bps_each_side": 10,
+              "spread_reserve": 0.5,
+              "stop": 158.0,
+              "target": 198.5
+            },
+            "eligible": true,
+            "entry": 170.0,
+            "existing_modeled_risk_twd": 0.0,
+            "kind": "CURRENT_ASK",
+            "route_id": "29ca8823cfc3d51b",
+            "stop": {
+              "date": "2026-11-30",
+              "kind": "LAST_COMPLETED_LOW",
+              "known_on": "2026-11-30",
+              "price": 158.0
+            },
+            "target": {
+              "date": "2026-11-10",
+              "kind": "CONFIRMED_SWING_HIGH",
+              "known_on": "2026-11-11",
+              "price": 198.5
+            },
+            "target_distance_atr": 1.9511,
+            "target_required_return": 0.167647,
+            "waiting_for": "RESEARCH_AND_EXECUTION_DATA"
+          },
+          {
+            "allocation_remaining_twd": 5000.0,
+            "blockers": [
+              "REWARD_RISK_BELOW_FLOOR"
+            ],
+            "economics": {
+              "entry": 162.0,
+              "invested_twd": 325.324,
+              "modeled_loss_twd": 48.603,
+              "net_profit_twd": 67.28,
+              "net_return": 0.206809,
+              "quantity": 2,
+              "reward_risk": 1.384277,
+              "slippage_bps_each_side": 10,
+              "spread_reserve": 0.5,
+              "stop": 140.0,
+              "target": 198.5
+            },
+            "eligible": false,
+            "entry": 162.0,
+            "existing_modeled_risk_twd": 0.0,
+            "kind": "OBSERVED_SUPPORT_PULLBACK",
+            "route_id": "8b94c5ce13bdac74",
+            "stop": {
+              "date": "2026-11-25",
+              "kind": "CONFIRMED_SWING_LOW",
+              "known_on": "2026-11-26",
+              "price": 140.0
+            },
+            "target": {
+              "date": "2026-11-10",
+              "kind": "CONFIRMED_SWING_HIGH",
+              "known_on": "2026-11-11",
+              "price": 198.5
+            },
+            "target_distance_atr": 2.4988,
+            "target_required_return": 0.225309,
+            "waiting_for": "PRICE_AT_OR_BELOW_ENTRY"
+          }
+        ]
+      },
+      {
+        "symbol": "5425",
+        "at": "2026-12-01T09:44:44.145897+08:00",
+        "selected_route_id": "f2816fc1c61854a3",
+        "economics": [
+          {
+            "allocation_remaining_twd": 5000.0,
+            "blockers": [],
+            "economics": {
+              "entry": 73.0,
+              "invested_twd": 658.657,
+              "modeled_loss_twd": 48.4708,
+              "net_profit_twd": 74.605,
+              "net_return": 0.113268,
+              "quantity": 9,
+              "reward_risk": 1.539174,
+              "slippage_bps_each_side": 10,
+              "spread_reserve": 0.09999999999999432,
+              "stop": 68.3,
+              "target": 82.1
+            },
+            "eligible": true,
+            "entry": 73.0,
+            "existing_modeled_risk_twd": 0.0,
+            "kind": "CURRENT_ASK",
+            "route_id": "f2816fc1c61854a3",
+            "stop": {
+              "date": "2026-11-30",
+              "kind": "LAST_COMPLETED_LOW",
+              "known_on": "2026-11-30",
+              "price": 68.3
+            },
+            "target": {
+              "date": "2026-11-10",
+              "kind": "CONFIRMED_SWING_HIGH",
+              "known_on": "2026-11-11",
+              "price": 82.1
+            },
+            "target_distance_atr": 1.5806,
+            "target_required_return": 0.124658,
+            "waiting_for": "RESEARCH_AND_EXECUTION_DATA"
+          }
+        ]
+      },
+      {
+        "symbol": "4772",
+        "at": "2026-12-01T09:48:46.560569+08:00",
+        "selected_route_id": "fe7ce35e956380e0",
+        "economics": [
+          {
+            "allocation_remaining_twd": 5000.0,
+            "blockers": [],
+            "economics": {
+              "entry": 195.0,
+              "invested_twd": 586.585,
+              "modeled_loss_twd": 41.134,
+              "net_profit_twd": 76.2475,
+              "net_return": 0.129985,
+              "quantity": 3,
+              "reward_risk": 1.853637,
+              "slippage_bps_each_side": 10,
+              "spread_reserve": 0.5,
+              "stop": 183.5,
+              "target": 223.0
+            },
+            "eligible": true,
+            "entry": 195.0,
+            "existing_modeled_risk_twd": 0.0,
+            "kind": "CURRENT_ASK",
+            "route_id": "fe7ce35e956380e0",
+            "stop": {
+              "date": "2026-11-30",
+              "kind": "LAST_COMPLETED_LOW",
+              "known_on": "2026-11-30",
+              "price": 183.5
+            },
+            "target": {
+              "date": "2026-11-10",
+              "kind": "CONFIRMED_SWING_HIGH",
+              "known_on": "2026-11-11",
+              "price": 223.0
+            },
+            "target_distance_atr": 1.9848,
+            "target_required_return": 0.14359,
+            "waiting_for": "RESEARCH_AND_EXECUTION_DATA"
+          },
+          {
+            "allocation_remaining_twd": 5000.0,
+            "blockers": [
+              "REWARD_RISK_BELOW_FLOOR"
+            ],
+            "economics": {
+              "entry": 187.0,
+              "invested_twd": 375.374,
+              "modeled_loss_twd": 49.702,
+              "net_profit_twd": 66.181,
+              "net_return": 0.176307,
+              "quantity": 2,
+              "reward_risk": 1.331556,
+              "slippage_bps_each_side": 10,
+              "spread_reserve": 0.5,
+              "stop": 164.5,
+              "target": 223.0
+            },
+            "eligible": false,
+            "entry": 187.0,
+            "existing_modeled_risk_twd": 0.0,
+            "kind": "OBSERVED_SUPPORT_PULLBACK",
+            "route_id": "0d39a0d75125b5c5",
+            "stop": {
+              "date": "2026-11-25",
+              "kind": "CONFIRMED_SWING_LOW",
+              "known_on": "2026-11-26",
+              "price": 164.5
+            },
+            "target": {
+              "date": "2026-11-10",
+              "kind": "CONFIRMED_SWING_HIGH",
+              "known_on": "2026-11-11",
+              "price": 223.0
+            },
+            "target_distance_atr": 2.5519,
+            "target_required_return": 0.192513,
+            "waiting_for": "PRICE_AT_OR_BELOW_ENTRY"
+          }
+        ]
+      },
+      {
+        "symbol": "5425",
+        "at": "2026-12-01T09:53:28.624269+08:00",
+        "selected_route_id": "57acf32edbcad8c5",
+        "economics": [
+          {
+            "allocation_remaining_twd": 5000.0,
+            "blockers": [],
+            "economics": {
+              "entry": 72.6,
+              "invested_twd": 655.0534,
+              "modeled_loss_twd": 46.6654,
+              "net_profit_twd": 76.4104,
+              "net_return": 0.116648,
+              "quantity": 9,
+              "reward_risk": 1.63741,
+              "slippage_bps_each_side": 10,
+              "spread_reserve": 0.29999999999999716,
+              "stop": 68.3,
+              "target": 82.1
+            },
+            "eligible": true,
+            "entry": 72.6,
+            "existing_modeled_risk_twd": 0.0,
+            "kind": "CURRENT_ASK",
+            "route_id": "57acf32edbcad8c5",
+            "stop": {
+              "date": "2026-11-30",
+              "kind": "LAST_COMPLETED_LOW",
+              "known_on": "2026-11-30",
+              "price": 68.3
+            },
+            "target": {
+              "date": "2026-11-10",
+              "kind": "CONFIRMED_SWING_HIGH",
+              "known_on": "2026-11-11",
+              "price": 82.1
+            },
+            "target_distance_atr": 1.6501,
+            "target_required_return": 0.130854,
+            "waiting_for": "RESEARCH_AND_EXECUTION_DATA"
+          }
+        ]
+      },
+      {
+        "symbol": "4772",
+        "at": "2026-12-01T09:53:28.628913+08:00",
+        "selected_route_id": "d8c1fd566df864bb",
+        "economics": [
+          {
+            "allocation_remaining_twd": 5000.0,
+            "blockers": [],
+            "economics": {
+              "entry": 194.5,
+              "invested_twd": 585.0835,
+              "modeled_loss_twd": 39.6325,
+              "net_profit_twd": 77.749,
+              "net_return": 0.132885,
+              "quantity": 3,
+              "reward_risk": 1.961749,
+              "slippage_bps_each_side": 10,
+              "spread_reserve": 0.5,
+              "stop": 183.5,
+              "target": 223.0
+            },
+            "eligible": true,
+            "entry": 194.5,
+            "existing_modeled_risk_twd": 0.0,
+            "kind": "CURRENT_ASK",
+            "route_id": "d8c1fd566df864bb",
+            "stop": {
+              "date": "2026-11-30",
+              "kind": "LAST_COMPLETED_LOW",
+              "known_on": "2026-11-30",
+              "price": 183.5
+            },
+            "target": {
+              "date": "2026-11-10",
+              "kind": "CONFIRMED_SWING_HIGH",
+              "known_on": "2026-11-11",
+              "price": 223.0
+            },
+            "target_distance_atr": 2.0203,
+            "target_required_return": 0.14653,
+            "waiting_for": "RESEARCH_AND_EXECUTION_DATA"
+          },
+          {
+            "allocation_remaining_twd": 5000.0,
+            "blockers": [
+              "REWARD_RISK_BELOW_FLOOR"
+            ],
+            "economics": {
+              "entry": 187.0,
+              "invested_twd": 375.374,
+              "modeled_loss_twd": 49.702,
+              "net_profit_twd": 66.181,
+              "net_return": 0.176307,
+              "quantity": 2,
+              "reward_risk": 1.331556,
+              "slippage_bps_each_side": 10,
+              "spread_reserve": 0.5,
+              "stop": 164.5,
+              "target": 223.0
+            },
+            "eligible": false,
+            "entry": 187.0,
+            "existing_modeled_risk_twd": 0.0,
+            "kind": "OBSERVED_SUPPORT_PULLBACK",
+            "route_id": "0d39a0d75125b5c5",
+            "stop": {
+              "date": "2026-11-25",
+              "kind": "CONFIRMED_SWING_LOW",
+              "known_on": "2026-11-26",
+              "price": 164.5
+            },
+            "target": {
+              "date": "2026-11-10",
+              "kind": "CONFIRMED_SWING_HIGH",
+              "known_on": "2026-11-11",
+              "price": 223.0
+            },
+            "target_distance_atr": 2.5519,
+            "target_required_return": 0.192513,
+            "waiting_for": "PRICE_AT_OR_BELOW_ENTRY"
+          }
+        ]
+      },
+      {
+        "symbol": "6191",
+        "at": "2026-12-01T09:59:23.487117+08:00",
+        "selected_route_id": "d43d2521dcc21af9",
+        "economics": [
+          {
+            "allocation_remaining_twd": 5000.0,
+            "blockers": [],
+            "economics": {
+              "entry": 75.0,
+              "invested_twd": 751.75,
+              "modeled_loss_twd": 47.459,
+              "net_profit_twd": 72.421,
+              "net_return": 0.096337,
+              "quantity": 10,
+              "reward_risk": 1.52597,
+              "slippage_bps_each_side": 10,
+              "spread_reserve": 0.09999999999999432,
+              "stop": 71.0,
+              "target": 83.0
+            },
+            "eligible": true,
+            "entry": 75.0,
+            "existing_modeled_risk_twd": 0.0,
+            "kind": "CURRENT_ASK",
+            "route_id": "d43d2521dcc21af9",
+            "stop": {
+              "date": "2026-11-30",
+              "kind": "LAST_COMPLETED_LOW",
+              "known_on": "2026-11-30",
+              "price": 71.0
+            },
+            "target": {
+              "date": "2026-09-11",
+              "kind": "CONFIRMED_SWING_HIGH",
+              "known_on": "2026-09-14",
+              "price": 83.0
+            },
+            "target_distance_atr": 1.5686,
+            "target_required_return": 0.106667,
+            "waiting_for": "RESEARCH_AND_EXECUTION_DATA"
+          }
+        ]
+      },
+      {
+        "symbol": "6239",
+        "at": "2026-12-01T10:06:05.836438+08:00",
+        "selected_route_id": "43a2c1c06a735eb6",
+        "economics": [
+          {
+            "allocation_remaining_twd": 5000.0,
+            "blockers": [],
+            "economics": {
+              "entry": 224.5,
+              "invested_twd": 675.1735,
+              "modeled_loss_twd": 48.8035,
+              "net_profit_twd": 104.542,
+              "net_return": 0.154837,
+              "quantity": 3,
+              "reward_risk": 2.1421,
+              "slippage_bps_each_side": 10,
+              "spread_reserve": 0.5,
+              "stop": 210.5,
+              "target": 262.0
+            },
+            "eligible": true,
+            "entry": 224.5,
+            "existing_modeled_risk_twd": 0.0,
+            "kind": "CURRENT_ASK",
+            "route_id": "43a2c1c06a735eb6",
+            "stop": {
+              "date": "2026-11-30",
+              "kind": "LAST_COMPLETED_LOW",
+              "known_on": "2026-11-30",
+              "price": 210.5
+            },
+            "target": {
+              "date": "2026-11-13",
+              "kind": "OBSERVED_20D_HIGH",
+              "known_on": "2026-11-30",
+              "price": 262.0
+            },
+            "target_distance_atr": 2.0875,
+            "target_required_return": 0.167038,
+            "waiting_for": "RESEARCH_AND_EXECUTION_DATA"
+          }
+        ]
+      },
+      {
+        "symbol": "6239",
+        "at": "2026-12-01T10:09:55.377472+08:00",
+        "selected_route_id": "803e12ed8e6ed9a2",
+        "economics": [
+          {
+            "allocation_remaining_twd": 5000.0,
+            "blockers": [],
+            "economics": {
+              "entry": 226.0,
+              "invested_twd": 453.452,
+              "modeled_loss_twd": 36.872,
+              "net_profit_twd": 66.025,
+              "net_return": 0.145605,
+              "quantity": 2,
+              "reward_risk": 1.790654,
+              "slippage_bps_each_side": 10,
+              "spread_reserve": 0.5,
+              "stop": 210.5,
+              "target": 262.0
+            },
+            "eligible": true,
+            "entry": 226.0,
+            "existing_modeled_risk_twd": 0.0,
+            "kind": "CURRENT_ASK",
+            "route_id": "803e12ed8e6ed9a2",
+            "stop": {
+              "date": "2026-11-30",
+              "kind": "LAST_COMPLETED_LOW",
+              "known_on": "2026-11-30",
+              "price": 210.5
+            },
+            "target": {
+              "date": "2026-11-13",
+              "kind": "OBSERVED_20D_HIGH",
+              "known_on": "2026-11-30",
+              "price": 262.0
+            },
+            "target_distance_atr": 2.004,
+            "target_required_return": 0.159292,
+            "waiting_for": "RESEARCH_AND_EXECUTION_DATA"
+          }
+        ]
+      },
+      {
+        "symbol": "6239",
+        "at": "2026-12-01T10:14:11.204989+08:00",
+        "selected_route_id": "a0c51ecdabe63055",
+        "economics": [
+          {
+            "allocation_remaining_twd": 5000.0,
+            "blockers": [],
+            "economics": {
+              "entry": 226.0,
+              "invested_twd": 453.452,
+              "modeled_loss_twd": 37.871,
+              "net_profit_twd": 65.026,
+              "net_return": 0.143402,
+              "quantity": 2,
+              "reward_risk": 1.717039,
+              "slippage_bps_each_side": 10,
+              "spread_reserve": 1.0,
+              "stop": 210.5,
+              "target": 262.0
+            },
+            "eligible": true,
+            "entry": 226.0,
+            "existing_modeled_risk_twd": 0.0,
+            "kind": "CURRENT_ASK",
+            "route_id": "a0c51ecdabe63055",
+            "stop": {
+              "date": "2026-11-30",
+              "kind": "LAST_COMPLETED_LOW",
+              "known_on": "2026-11-30",
+              "price": 210.5
+            },
+            "target": {
+              "date": "2026-11-13",
+              "kind": "OBSERVED_20D_HIGH",
+              "known_on": "2026-11-30",
+              "price": 262.0
+            },
+            "target_distance_atr": 2.004,
+            "target_required_return": 0.159292,
+            "waiting_for": "RESEARCH_AND_EXECUTION_DATA"
+          }
+        ]
+      },
+      {
+        "symbol": "6257",
+        "at": "2026-12-01T10:14:11.210648+08:00",
+        "selected_route_id": "47063fa61526c712",
+        "economics": [
+          {
+            "allocation_remaining_twd": 5000.0,
+            "blockers": [],
+            "economics": {
+              "entry": 162.0,
+              "invested_twd": 487.486,
+              "modeled_loss_twd": 46.93,
+              "net_profit_twd": 77.4455,
+              "net_return": 0.158867,
+              "quantity": 3,
+              "reward_risk": 1.650234,
+              "slippage_bps_each_side": 10,
+              "spread_reserve": 0.5,
+              "stop": 148.5,
+              "target": 190.0
+            },
+            "eligible": true,
+            "entry": 162.0,
+            "existing_modeled_risk_twd": 0.0,
+            "kind": "CURRENT_ASK",
+            "route_id": "47063fa61526c712",
+            "stop": {
+              "date": "2026-11-30",
+              "kind": "LAST_COMPLETED_LOW",
+              "known_on": "2026-11-30",
+              "price": 148.5
+            },
+            "target": {
+              "date": "2026-11-12",
+              "kind": "CONFIRMED_SWING_HIGH",
+              "known_on": "2026-11-13",
+              "price": 190.0
+            },
+            "target_distance_atr": 2.1538,
+            "target_required_return": 0.17284,
+            "waiting_for": "RESEARCH_AND_EXECUTION_DATA"
+          },
+          {
+            "allocation_remaining_twd": 5000.0,
+            "blockers": [
+              "REWARD_RISK_BELOW_FLOOR",
+              "NET_PROFIT_BELOW_FLOOR"
+            ],
+            "economics": {
+              "entry": 156.0,
+              "invested_twd": 157.156,
+              "modeled_loss_twd": 28.7865,
+              "net_profit_twd": 30.1545,
+              "net_return": 0.191876,
+              "quantity": 1,
+              "reward_risk": 1.047522,
+              "slippage_bps_each_side": 10,
+              "spread_reserve": 0.5,
+              "stop": 131.0,
+              "target": 190.0
+            },
+            "eligible": false,
+            "entry": 156.0,
+            "existing_modeled_risk_twd": 0.0,
+            "kind": "OBSERVED_SUPPORT_PULLBACK",
+            "route_id": "6f644ef92dad121f",
+            "stop": {
+              "date": "2026-11-25",
+              "kind": "CONFIRMED_SWING_LOW",
+              "known_on": "2026-11-26",
+              "price": 131.0
+            },
+            "target": {
+              "date": "2026-11-12",
+              "kind": "CONFIRMED_SWING_HIGH",
+              "known_on": "2026-11-13",
+              "price": 190.0
+            },
+            "target_distance_atr": 2.6154,
+            "target_required_return": 0.217949,
+            "waiting_for": "PRICE_AT_OR_BELOW_ENTRY"
+          }
+        ]
+      },
+      {
+        "symbol": "6672",
+        "at": "2026-12-01T10:36:18.763266+08:00",
+        "selected_route_id": "188212f672aadcd4",
+        "economics": [
+          {
+            "allocation_remaining_twd": 5000.0,
+            "blockers": [],
+            "economics": {
+              "entry": 438.5,
+              "invested_twd": 439.9385,
+              "modeled_loss_twd": 37.844,
+              "net_profit_twd": 98.02,
+              "net_return": 0.222804,
+              "quantity": 1,
+              "reward_risk": 2.590107,
+              "slippage_bps_each_side": 10,
+              "spread_reserve": 0.5,
+              "stop": 406.0,
+              "target": 542.0
+            },
+            "eligible": true,
+            "entry": 438.5,
+            "existing_modeled_risk_twd": 0.0,
+            "kind": "CURRENT_ASK",
+            "route_id": "188212f672aadcd4",
+            "stop": {
+              "date": "2026-11-30",
+              "kind": "LAST_COMPLETED_LOW",
+              "known_on": "2026-11-30",
+              "price": 406.0
+            },
+            "target": {
+              "date": "2026-11-10",
+              "kind": "CONFIRMED_SWING_HIGH",
+              "known_on": "2026-11-11",
+              "price": 542.0
+            },
+            "target_distance_atr": 2.1643,
+            "target_required_return": 0.236032,
+            "waiting_for": "RESEARCH_AND_EXECUTION_DATA"
+          },
+          {
+            "allocation_remaining_twd": 5000.0,
+            "blockers": [
+              "CAPITAL_OR_RISK_CAP",
+              "REWARD_RISK_BELOW_FLOOR"
+            ],
+            "economics": {
+              "entry": 429.0,
+              "invested_twd": 430.429,
+              "modeled_loss_twd": 77.785,
+              "net_profit_twd": 107.5295,
+              "net_return": 0.249819,
+              "quantity": 1,
+              "reward_risk": 1.382394,
+              "slippage_bps_each_side": 10,
+              "spread_reserve": 0.5,
+              "stop": 356.5,
+              "target": 542.0
+            },
+            "eligible": false,
+            "entry": 429.0,
+            "existing_modeled_risk_twd": 0.0,
+            "kind": "OBSERVED_SUPPORT_PULLBACK",
+            "route_id": "5408a04d026d867c",
+            "stop": {
+              "date": "2026-11-25",
+              "kind": "CONFIRMED_SWING_LOW",
+              "known_on": "2026-11-26",
+              "price": 356.5
+            },
+            "target": {
+              "date": "2026-11-10",
+              "kind": "CONFIRMED_SWING_HIGH",
+              "known_on": "2026-11-11",
+              "price": 542.0
+            },
+            "target_distance_atr": 2.363,
+            "target_required_return": 0.263403,
+            "waiting_for": "PRICE_AT_OR_BELOW_ENTRY"
+          }
+        ]
+      },
+      {
+        "symbol": "6672",
+        "at": "2026-12-01T10:40:43.048768+08:00",
+        "selected_route_id": "ec8adedf1da3023c",
+        "economics": [
+          {
+            "allocation_remaining_twd": 5000.0,
+            "blockers": [],
+            "economics": {
+              "entry": 443.5,
+              "invested_twd": 444.9435,
+              "modeled_loss_twd": 42.849,
+              "net_profit_twd": 93.015,
+              "net_return": 0.209049,
+              "quantity": 1,
+              "reward_risk": 2.170762,
+              "slippage_bps_each_side": 10,
+              "spread_reserve": 0.5,
+              "stop": 406.0,
+              "target": 542.0
+            },
+            "eligible": true,
+            "entry": 443.5,
+            "existing_modeled_risk_twd": 0.0,
+            "kind": "CURRENT_ASK",
+            "route_id": "ec8adedf1da3023c",
+            "stop": {
+              "date": "2026-11-30",
+              "kind": "LAST_COMPLETED_LOW",
+              "known_on": "2026-11-30",
+              "price": 406.0
+            },
+            "target": {
+              "date": "2026-11-10",
+              "kind": "CONFIRMED_SWING_HIGH",
+              "known_on": "2026-11-11",
+              "price": 542.0
+            },
+            "target_distance_atr": 2.0597,
+            "target_required_return": 0.222097,
+            "waiting_for": "RESEARCH_AND_EXECUTION_DATA"
+          },
+          {
+            "allocation_remaining_twd": 5000.0,
+            "blockers": [
+              "CAPITAL_OR_RISK_CAP",
+              "REWARD_RISK_BELOW_FLOOR"
+            ],
+            "economics": {
+              "entry": 429.0,
+              "invested_twd": 430.429,
+              "modeled_loss_twd": 77.785,
+              "net_profit_twd": 107.5295,
+              "net_return": 0.249819,
+              "quantity": 1,
+              "reward_risk": 1.382394,
+              "slippage_bps_each_side": 10,
+              "spread_reserve": 0.5,
+              "stop": 356.5,
+              "target": 542.0
+            },
+            "eligible": false,
+            "entry": 429.0,
+            "existing_modeled_risk_twd": 0.0,
+            "kind": "OBSERVED_SUPPORT_PULLBACK",
+            "route_id": "5408a04d026d867c",
+            "stop": {
+              "date": "2026-11-25",
+              "kind": "CONFIRMED_SWING_LOW",
+              "known_on": "2026-11-26",
+              "price": 356.5
+            },
+            "target": {
+              "date": "2026-11-10",
+              "kind": "CONFIRMED_SWING_HIGH",
+              "known_on": "2026-11-11",
+              "price": 542.0
+            },
+            "target_distance_atr": 2.363,
+            "target_required_return": 0.263403,
+            "waiting_for": "PRICE_AT_OR_BELOW_ENTRY"
+          }
+        ]
+      },
+      {
+        "symbol": "1717",
+        "at": "2026-12-01T10:59:14.307704+08:00",
+        "selected_route_id": "a24626e9cd77a0bb",
+        "economics": [
+          {
+            "allocation_remaining_twd": 5000.0,
+            "blockers": [],
+            "economics": {
+              "entry": 56.9,
+              "invested_twd": 798.3966,
+              "modeled_loss_twd": 47.1526,
+              "net_profit_twd": 101.099,
+              "net_return": 0.126628,
+              "quantity": 14,
+              "reward_risk": 2.144081,
+              "slippage_bps_each_side": 10,
+              "spread_reserve": 0.10000000000000142,
+              "stop": 54.1,
+              "target": 64.7
+            },
+            "eligible": true,
+            "entry": 56.9,
+            "existing_modeled_risk_twd": 0.0,
+            "kind": "CURRENT_ASK",
+            "route_id": "a24626e9cd77a0bb",
+            "stop": {
+              "date": "2026-11-30",
+              "kind": "LAST_COMPLETED_LOW",
+              "known_on": "2026-11-30",
+              "price": 54.1
+            },
+            "target": {
+              "date": "2026-11-12",
+              "kind": "CONFIRMED_SWING_HIGH",
+              "known_on": "2026-11-13",
+              "price": 64.7
+            },
+            "target_distance_atr": 2.2105,
+            "target_required_return": 0.137083,
+            "waiting_for": "RESEARCH_AND_EXECUTION_DATA"
+          },
+          {
+            "allocation_remaining_twd": 5000.0,
+            "blockers": [
+              "NET_RETURN_BELOW_FLOOR",
+              "REWARD_RISK_BELOW_FLOOR",
+              "NET_PROFIT_BELOW_FLOOR",
+              "REVIEWED_TARGET_ALREADY_REACHED"
+            ],
+            "economics": {
+              "entry": 54.1,
+              "invested_twd": 488.3869,
+              "modeled_loss_twd": 47.2315,
+              "net_profit_twd": 2.219,
+              "net_return": 0.004544,
+              "quantity": 9,
+              "reward_risk": 0.046981,
+              "slippage_bps_each_side": 10,
+              "spread_reserve": 0.10000000000000142,
+              "stop": 49.5,
+              "target": 55.0
+            },
+            "eligible": false,
+            "entry": 54.1,
+            "existing_modeled_risk_twd": 0.0,
+            "kind": "OBSERVED_SUPPORT_PULLBACK",
+            "route_id": "05db08395bdfffde",
+            "stop": {
+              "date": "2026-11-25",
+              "kind": "CONFIRMED_SWING_LOW",
+              "known_on": "2026-11-26",
+              "price": 49.5
+            },
+            "target": {
+              "date": "2026-11-24",
+              "kind": "CONFIRMED_SWING_HIGH",
+              "known_on": "2026-11-25",
+              "price": 55.0
+            },
+            "target_distance_atr": 0.2551,
+            "target_required_return": 0.016636,
+            "waiting_for": "NEW_VALID_MARKET_STRUCTURE"
+          }
+        ]
+      },
+      {
+        "symbol": "1605",
+        "at": "2026-12-01T11:06:16.713229+08:00",
+        "selected_route_id": "5c2b35ded89e0334",
+        "economics": [
+          {
+            "allocation_remaining_twd": 5000.0,
+            "blockers": [],
+            "economics": {
+              "entry": 31.25,
+              "invested_twd": 876.875,
+              "modeled_loss_twd": 48.708,
+              "net_profit_twd": 85.5576,
+              "net_return": 0.097571,
+              "quantity": 28,
+              "reward_risk": 1.756541,
+              "slippage_bps_each_side": 10,
+              "spread_reserve": 0.05000000000000071,
+              "stop": 29.8,
+              "target": 34.6
+            },
+            "eligible": true,
+            "entry": 31.25,
+            "existing_modeled_risk_twd": 0.0,
+            "kind": "CURRENT_ASK",
+            "route_id": "5c2b35ded89e0334",
+            "stop": {
+              "date": "2026-11-17",
+              "kind": "CONFIRMED_SWING_LOW",
+              "known_on": "2026-11-18",
+              "price": 29.8
+            },
+            "target": {
+              "date": "2026-11-10",
+              "kind": "CONFIRMED_SWING_HIGH",
+              "known_on": "2026-11-11",
+              "price": 34.6
+            },
+            "target_distance_atr": 1.7598,
+            "target_required_return": 0.1072,
+            "waiting_for": "RESEARCH_AND_EXECUTION_DATA"
+          },
+          {
+            "allocation_remaining_twd": 5000.0,
+            "blockers": [
+              "REWARD_RISK_BELOW_FLOOR",
+              "NET_PROFIT_BELOW_FLOOR",
+              "REVIEWED_TARGET_ALREADY_REACHED"
+            ],
+            "economics": {
+              "entry": 29.8,
+              "invested_twd": 657.2556,
+              "modeled_loss_twd": 49.2672,
+              "net_profit_twd": 16.7657,
+              "net_return": 0.025509,
+              "quantity": 22,
+              "reward_risk": 0.340301,
+              "slippage_bps_each_side": 10,
+              "spread_reserve": 0.05000000000000071,
+              "stop": 27.85,
+              "target": 30.9
+            },
+            "eligible": false,
+            "entry": 29.8,
+            "existing_modeled_risk_twd": 0.0,
+            "kind": "OBSERVED_SUPPORT_PULLBACK",
+            "route_id": "3393975ba7af8d35",
+            "stop": {
+              "date": "2026-11-25",
+              "kind": "CONFIRMED_SWING_LOW",
+              "known_on": "2026-11-26",
+              "price": 27.85
+            },
+            "target": {
+              "date": "2026-11-24",
+              "kind": "CONFIRMED_SWING_HIGH",
+              "known_on": "2026-11-25",
+              "price": 30.9
+            },
+            "target_distance_atr": 0.5779,
+            "target_required_return": 0.036913,
+            "waiting_for": "NEW_VALID_MARKET_STRUCTURE"
+          },
+          {
+            "allocation_remaining_twd": 5000.0,
+            "blockers": [
+              "REWARD_RISK_BELOW_FLOOR",
+              "NET_PROFIT_BELOW_FLOOR",
+              "REVIEWED_TARGET_ALREADY_REACHED"
+            ],
+            "economics": {
+              "entry": 29.75,
+              "invested_twd": 656.1545,
+              "modeled_loss_twd": 48.1661,
+              "net_profit_twd": 17.8668,
+              "net_return": 0.02723,
+              "quantity": 22,
+              "reward_risk": 0.370941,
+              "slippage_bps_each_side": 10,
+              "spread_reserve": 0.05000000000000071,
+              "stop": 27.85,
+              "target": 30.9
+            },
+            "eligible": false,
+            "entry": 29.75,
+            "existing_modeled_risk_twd": 0.0,
+            "kind": "OBSERVED_SUPPORT_PULLBACK",
+            "route_id": "3e88da0686cc5158",
+            "stop": {
+              "date": "2026-11-25",
+              "kind": "CONFIRMED_SWING_LOW",
+              "known_on": "2026-11-26",
+              "price": 27.85
+            },
+            "target": {
+              "date": "2026-11-24",
+              "kind": "CONFIRMED_SWING_HIGH",
+              "known_on": "2026-11-25",
+              "price": 30.9
+            },
+            "target_distance_atr": 0.6041,
+            "target_required_return": 0.038655,
+            "waiting_for": "NEW_VALID_MARKET_STRUCTURE"
+          }
+        ]
+      },
+      {
+        "symbol": "6147",
+        "at": "2026-12-01T11:59:13.483936+08:00",
+        "selected_route_id": "981c2fa08a1f5157",
+        "economics": [
+          {
+            "allocation_remaining_twd": 5000.0,
+            "blockers": [],
+            "economics": {
+              "entry": 151.0,
+              "invested_twd": 605.604,
+              "modeled_loss_twd": 43.17,
+              "net_profit_twd": 107.678,
+              "net_return": 0.177803,
+              "quantity": 4,
+              "reward_risk": 2.494278,
+              "slippage_bps_each_side": 10,
+              "spread_reserve": 0.5,
+              "stop": 142.0,
+              "target": 180.0
+            },
+            "eligible": true,
+            "entry": 151.0,
+            "existing_modeled_risk_twd": 0.0,
+            "kind": "CURRENT_ASK",
+            "route_id": "981c2fa08a1f5157",
+            "stop": {
+              "date": "2026-11-06",
+              "kind": "CONFIRMED_SWING_LOW",
+              "known_on": "2026-11-09",
+              "price": 142.0
+            },
+            "target": {
+              "date": "2026-11-12",
+              "kind": "CONFIRMED_SWING_HIGH",
+              "known_on": "2026-11-13",
+              "price": 180.0
+            },
+            "target_distance_atr": 2.2493,
+            "target_required_return": 0.192053,
+            "waiting_for": "RESEARCH_AND_EXECUTION_DATA"
+          }
+        ]
+      },
+      {
+        "symbol": "6239",
+        "at": "2026-12-01T12:12:10.396365+08:00",
+        "selected_route_id": "4db2d9672f29a8ac",
+        "economics": [
+          {
+            "allocation_remaining_twd": 5000.0,
+            "blockers": [],
+            "economics": {
+              "entry": 223.5,
+              "invested_twd": 672.1705,
+              "modeled_loss_twd": 45.8005,
+              "net_profit_twd": 107.545,
+              "net_return": 0.159997,
+              "quantity": 3,
+              "reward_risk": 2.348118,
+              "slippage_bps_each_side": 10,
+              "spread_reserve": 0.5,
+              "stop": 210.5,
+              "target": 262.0
+            },
+            "eligible": true,
+            "entry": 223.5,
+            "existing_modeled_risk_twd": 0.0,
+            "kind": "CURRENT_ASK",
+            "route_id": "4db2d9672f29a8ac",
+            "stop": {
+              "date": "2026-11-30",
+              "kind": "LAST_COMPLETED_LOW",
+              "known_on": "2026-11-30",
+              "price": 210.5
+            },
+            "target": {
+              "date": "2026-11-13",
+              "kind": "OBSERVED_20D_HIGH",
+              "known_on": "2026-11-30",
+              "price": 262.0
+            },
+            "target_distance_atr": 2.1431,
+            "target_required_return": 0.17226,
+            "waiting_for": "RESEARCH_AND_EXECUTION_DATA"
+          }
+        ]
+      },
+      {
+        "symbol": "6239",
+        "at": "2026-12-01T12:16:27.139181+08:00",
+        "selected_route_id": "68635eec1553ef90",
+        "economics": [
+          {
+            "allocation_remaining_twd": 5000.0,
+            "blockers": [],
+            "economics": {
+              "entry": 224.0,
+              "invested_twd": 673.672,
+              "modeled_loss_twd": 47.302,
+              "net_profit_twd": 106.0435,
+              "net_return": 0.157411,
+              "quantity": 3,
+              "reward_risk": 2.24184,
+              "slippage_bps_each_side": 10,
+              "spread_reserve": 0.5,
+              "stop": 210.5,
+              "target": 262.0
+            },
+            "eligible": true,
+            "entry": 224.0,
+            "existing_modeled_risk_twd": 0.0,
+            "kind": "CURRENT_ASK",
+            "route_id": "68635eec1553ef90",
+            "stop": {
+              "date": "2026-11-30",
+              "kind": "LAST_COMPLETED_LOW",
+              "known_on": "2026-11-30",
+              "price": 210.5
+            },
+            "target": {
+              "date": "2026-11-13",
+              "kind": "OBSERVED_20D_HIGH",
+              "known_on": "2026-11-30",
+              "price": 262.0
+            },
+            "target_distance_atr": 2.1153,
+            "target_required_return": 0.169643,
+            "waiting_for": "RESEARCH_AND_EXECUTION_DATA"
+          }
+        ]
+      },
+      {
+        "symbol": "6239",
+        "at": "2026-12-01T12:20:44.125765+08:00",
+        "selected_route_id": "4db2d9672f29a8ac",
+        "economics": [
+          {
+            "allocation_remaining_twd": 5000.0,
+            "blockers": [],
+            "economics": {
+              "entry": 223.5,
+              "invested_twd": 672.1705,
+              "modeled_loss_twd": 45.8005,
+              "net_profit_twd": 107.545,
+              "net_return": 0.159997,
+              "quantity": 3,
+              "reward_risk": 2.348118,
+              "slippage_bps_each_side": 10,
+              "spread_reserve": 0.5,
+              "stop": 210.5,
+              "target": 262.0
+            },
+            "eligible": true,
+            "entry": 223.5,
+            "existing_modeled_risk_twd": 0.0,
+            "kind": "CURRENT_ASK",
+            "route_id": "4db2d9672f29a8ac",
+            "stop": {
+              "date": "2026-11-30",
+              "kind": "LAST_COMPLETED_LOW",
+              "known_on": "2026-11-30",
+              "price": 210.5
+            },
+            "target": {
+              "date": "2026-11-13",
+              "kind": "OBSERVED_20D_HIGH",
+              "known_on": "2026-11-30",
+              "price": 262.0
+            },
+            "target_distance_atr": 2.1431,
+            "target_required_return": 0.17226,
+            "waiting_for": "RESEARCH_AND_EXECUTION_DATA"
+          }
+        ]
+      },
+      {
+        "symbol": "6789",
+        "at": "2026-12-01T12:20:44.130418+08:00",
+        "selected_route_id": "d96267c4da562afe",
+        "economics": [
+          {
+            "allocation_remaining_twd": 5000.0,
+            "blockers": [],
+            "economics": {
+              "entry": 357.5,
+              "invested_twd": 358.8575,
+              "modeled_loss_twd": 28.1905,
+              "net_profit_twd": 50.7295,
+              "net_return": 0.141364,
+              "quantity": 1,
+              "reward_risk": 1.799525,
+              "slippage_bps_each_side": 10,
+              "spread_reserve": 1.0,
+              "stop": 334.0,
+              "target": 414.0
+            },
+            "eligible": true,
+            "entry": 357.5,
+            "existing_modeled_risk_twd": 0.0,
+            "kind": "CURRENT_ASK",
+            "route_id": "d96267c4da562afe",
+            "stop": {
+              "date": "2026-11-30",
+              "kind": "LAST_COMPLETED_LOW",
+              "known_on": "2026-11-30",
+              "price": 334.0
+            },
+            "target": {
+              "date": "2026-11-12",
+              "kind": "OBSERVED_20D_HIGH",
+              "known_on": "2026-11-30",
+              "price": 414.0
+            },
+            "target_distance_atr": 1.934,
+            "target_required_return": 0.158042,
+            "waiting_for": "RESEARCH_AND_EXECUTION_DATA"
+          }
+        ]
+      },
+      {
+        "symbol": "1727",
+        "at": "2026-12-01T12:47:41.526028+08:00",
+        "selected_route_id": "13338c15be9be004",
+        "economics": [
+          {
+            "allocation_remaining_twd": 5000.0,
+            "blockers": [],
+            "economics": {
+              "entry": 75.4,
+              "invested_twd": 680.2786,
+              "modeled_loss_twd": 44.9176,
+              "net_profit_twd": 93.4429,
+              "net_return": 0.13736,
+              "quantity": 9,
+              "reward_risk": 2.080318,
+              "slippage_bps_each_side": 10,
+              "spread_reserve": 0.10000000000000853,
+              "stop": 71.1,
+              "target": 86.6
+            },
+            "eligible": true,
+            "entry": 75.4,
+            "existing_modeled_risk_twd": 0.0,
+            "kind": "CURRENT_ASK",
+            "route_id": "13338c15be9be004",
+            "stop": {
+              "date": "2026-11-06",
+              "kind": "CONFIRMED_SWING_LOW",
+              "known_on": "2026-11-09",
+              "price": 71.1
+            },
+            "target": {
+              "date": "2026-11-12",
+              "kind": "CONFIRMED_SWING_HIGH",
+              "known_on": "2026-11-13",
+              "price": 86.6
+            },
+            "target_distance_atr": 2.1838,
+            "target_required_return": 0.148541,
+            "waiting_for": "RESEARCH_AND_EXECUTION_DATA"
+          }
+        ]
+      },
+      {
+        "symbol": "2449",
+        "at": "2026-12-01T13:08:58.788195+08:00",
+        "selected_route_id": "196685d0f6054af2",
+        "economics": [
+          {
+            "allocation_remaining_twd": 5000.0,
+            "blockers": [],
+            "economics": {
+              "entry": 201.0,
+              "invested_twd": 604.603,
+              "modeled_loss_twd": 48.6625,
+              "net_profit_twd": 94.1935,
+              "net_return": 0.155794,
+              "quantity": 3,
+              "reward_risk": 1.935649,
+              "slippage_bps_each_side": 10,
+              "spread_reserve": 0.5,
+              "stop": 187.0,
+              "target": 235.0
+            },
+            "eligible": true,
+            "entry": 201.0,
+            "existing_modeled_risk_twd": 0.0,
+            "kind": "CURRENT_ASK",
+            "route_id": "196685d0f6054af2",
+            "stop": {
+              "date": "2026-11-30",
+              "kind": "LAST_COMPLETED_LOW",
+              "known_on": "2026-11-30",
+              "price": 187.0
+            },
+            "target": {
+              "date": "2026-11-12",
+              "kind": "CONFIRMED_SWING_HIGH",
+              "known_on": "2026-11-13",
+              "price": 235.0
+            },
+            "target_distance_atr": 2.1203,
+            "target_required_return": 0.169154,
+            "waiting_for": "RESEARCH_AND_EXECUTION_DATA"
+          }
+        ]
+      }
+    ],
+    "current_day_handoffs": 2,
+    "excluded_old_handoffs": 0,
+    "latest_execution_is_today": true,
+    "latest_execution_blocked": [],
+    "pretrade_model_events_today": 0,
+    "pretrade_event_limit": "Bounded current-process events are not a daily total. Corroborate with per-day calls, handoffs, execution paths and formal ledger."
+  },
+  "formal_trading": {
+    "attempt_count": 2,
+    "attempt_statuses": {
+      "ACKNOWLEDGED": 1,
+      "FILLED": 1
+    },
+    "ledger_event_count": 8,
+    "new_handoff_count": 2,
+    "confirmed_fills_in_current_health": [],
+    "unresolved_attempts": 1,
+    "submissions": 2,
+    "acknowledged": 2,
+    "ledger_orders_with_fills": 1,
+    "ledger_filled_shares": 3.0,
+    "broker_orders_with_verified_fills": 1,
+    "broker_verified_filled_shares": 3.0,
+    "today_open_buy_orders": [
+      {
+        "decision_ref": "68b2789182c012f4",
+        "symbol": "3264",
+        "remaining_qty": 3,
+        "limit_price_twd": "169.5",
+        "gross_twd": "508.5",
+        "fee_buffer_twd": "20",
+        "reserve_twd": "528.5"
+      }
+    ],
+    "today_broker_checks": [
+      {
+        "decision_ref": "010a161eefee213f",
+        "symbol": "2449",
+        "side": "BUY",
+        "ledger_status": "FILLED",
+        "ordered_qty": 3,
+        "ledger_filled_qty": 3,
+        "broker_replay_filled_qty": 3,
+        "broker_verified_filled_qty": 3,
+        "unconfirmed_qty": 0,
+        "cancelled_qty": 0,
+        "expired_qty": 0,
+        "broker_event_status": "FULLY_FILLED",
+        "status": "FILL_MATCH",
+        "broker_replay_complete": true
+      },
+      {
+        "decision_ref": "68b2789182c012f4",
+        "symbol": "3264",
+        "side": "BUY",
+        "ledger_status": "ACKNOWLEDGED",
+        "ordered_qty": 3,
+        "ledger_filled_qty": 0,
+        "broker_replay_filled_qty": 0,
+        "broker_verified_filled_qty": 0,
+        "unconfirmed_qty": 3,
+        "cancelled_qty": 0,
+        "expired_qty": 0,
+        "broker_event_status": "ACKNOWLEDGED_NO_FILL_EVENT",
+        "status": "NO_FILL_YET_VERIFIED",
+        "broker_replay_complete": true
+      }
+    ],
+    "pending_buy_reserve_twd": "528.5",
+    "ai_committed_capital_twd": "623.0",
+    "ledger_note": "Submission, broker acknowledgement, verified fills and open pending reservations are separate. Ledger unresolved may include accepted unfilled orders, not only unknown sends."
+  },
+  "quotes": {
+    "checked_at": "2026-12-01T13:29:39.086066+08:00",
+    "batch_size": 11,
+    "valid": 5,
+    "problems": {
+      "VALID": 5,
+      "LIVE_NON_TRIAL_QUOTE_REQUIRED": 6
+    },
+    "missing_fields": {
+      "ask": 1,
+      "bid": 0,
+      "last_price": 0,
+      "low": 0
+    },
+    "confirmed_market_absence": 0,
+    "coverage_symbols_with_persistent_history": 510,
+    "history_max_ticks": 2474,
+    "public_feed_events": {
+      "BROKER_READ_ERROR": 22,
+      "BROKER_READ_RECOVERED": 20,
+      "PRETRADE_REVIEW_RESULT": 14
+    },
+    "coverage_limit": "Persistent history union is not exact subscription count. Current quote file holds latest batch only; public rotation events are separate."
+  },
+  "health_history": {
+    "records": 445,
+    "statuses": {
+      "OK": 235,
+      "PENDING_ORDER": 205,
+      "ERROR": 5
+    },
+    "error_status_records": 5,
+    "historical_error_details": "Not expanded; latest snapshot errors separately included."
+  },
+  "export_policy": {
+    "sqlite": "mode=ro with BEGIN read transaction per database; no cross-database atomic snapshot",
+    "no_broker_or_model_calls": true,
+    "no_trade_process_or_settings_changes": true,
+    "only_reports_committed": true
+  }
+}

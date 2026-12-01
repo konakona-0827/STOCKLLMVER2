@@ -1,0 +1,37 @@
+{
+  "core_cutoff": "2026-12-01T14:06:35.257057+08:00",
+  "branch": "codex/modular-strategy-skills",
+  "head_at_capture": "5b87fd4681e064997cada0d706a603074feec2d2",
+  "source_fingerprint": "7f3659f453dbd5f4e61426e1f3016df8cfbdf96513c634f60b7ac889f2218a2b",
+  "artifact_sha256": {
+    "approval_trace.json": "207f8470d7e11eea0a68c7384660a13e3a6a390a5574a3f3f41ef2045325e54b",
+    "broker_and_pretrade_events.json": "a945de712860a2d0349911eb71b790457c1f64536fe826141cdf5227ad4f43e2",
+    "candidate_coverage.json": "5cddac1c616d7324260cb0149cb77acf934da8a539815af5925ca3cfc8443ebf",
+    "cycles_and_feed.json": "b38bf905801441d192b35384d8d2ae9db39d50ded5520332eea88e4b77b1262d",
+    "daily_selection.json": "47b40abdd6eda2bea700eca1a02f76001e52319aa4f3b53e4e0b334730af205b",
+    "decision_contract.json": "3341f7e12f38526d4a89e972a0a6a87af30223be5b2a38e4cbbc6e94a0293e22",
+    "execution_and_health.json": "b3ad0cc2e77074275ea05f2a9307b2491a31621962787719c7353dfa8e5fbc64",
+    "execution_paths.json": "c034480f4c031804bab03efda59a5f8c8c65e1161587b181556b3e7d955715f5",
+    "filled_position_reconciliation.json": "e93e5e4cd54eca49bd91a0eb12992f97bc6adb70522be8c0d64b809770fa4f10",
+    "market_context.json": "78875a65100526c9d5bffdbaaf12c0b18a437e91ee3921f6db6eb59ae6edb740",
+    "memory_recovery.json": "a2f8ced8a283984068c44e87113611fabd24e57cbb3cbecb09a02be94388a031",
+    "publication_runtime_check.json": "318651f1b200f455f91f5e92d7a2a3eaa1d3ec7019f1f12f2c28adc02728a654",
+    "quote_quality.json": "193392d7f41ff98dd70018c9aa4746ff1471366167c187668a271f1e7f751428",
+    "README.md": "dd9ff67049616b68b3a652283d0de5131ce79bd48728fa3ff22adbacf6513492",
+    "research_decisions.json": "eb9a787adeed52eedec0701e41ae07eb76622bf50d67698d6dacb0d42dc35845",
+    "runtime_verification.json": "8b2688ca00b1262fd3b855eda35d4753b43d1aca7efdb307b7df0a9a3306da49",
+    "summary.json": "2b2ec89495f8b5d8736ef4df8c308e75ca530c60182207e7346f3e2b49745367",
+    "validation.json": "9fb9888dfcce9e39c4b41ce431936104f943a4a9a38dcea1c8941550221129e3"
+  },
+  "manifest_self_hash_excluded": true,
+  "sqlite": "mode=ro with independent BEGIN per database; no cross-database atomic snapshot",
+  "sources": [
+    "flow.sqlite3: calls/reviews/cycles/feed_events/handoffs/execution_paths",
+    "live_execution.sqlite3: execution_attempts/execution_events/broker_refresh_snapshots",
+    "current runtime audit and owner heartbeat; Windows scheduler action and running task instance",
+    "existing quote, bounded intraday evidence and committed decision contracts",
+    "archived same-day intraday report for market day and daytime selection evidence"
+  ],
+  "limits": "Runtime, positions and supplemental coverage have separate observation times. Bounded observations lack received_at; exchange-time filtering does not prove core-cutoff availability. Only current-day formal decision references are used for broker fill counts.",
+  "raw_databases_or_credentials_copied": false
+}
