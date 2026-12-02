@@ -56,7 +56,11 @@ def _outcome(state,candidates,report):
             blocks=[b for b in report.get('blocked',[]) if b.get('symbol')==symbol or
                 (b.get('symbol') is None and not str(b.get('reason','')).startswith('POSITION_REVIEW_ERROR'))]
             if blocks:
-                for block in blocks:record(state,[c],'BLOCKED',block.get('reason','UNSPECIFIED'))
+                for block in blocks:
+                    detail={k:block[k] for k in ('validation_phase','economics_evidence',
+                        'modular_evidence','quote_evidence','reviewed_plan','pretrade_status',
+                        'pretrade_reviews','decision','decision_reason') if k in block}
+                    record(state,[c],'BLOCKED',block.get('reason','UNSPECIFIED'),detail=detail)
             else:record(state,[c],'DEFERRED','NEXT_RECONCILED_EXECUTION_CYCLE')
 
 

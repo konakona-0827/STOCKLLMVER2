@@ -15,7 +15,7 @@ from .review import combine,validate,verify_packet
 from .state import Ledger
 from .recovery import observe,observe_execution
 from .skill_profile import load_profile,validate_review_profile
-from .modular_strategy import entry_budget,require_matching_entry
+from .modular_strategy import EntryChangedError,entry_budget,require_matching_entry
 
 
 class FreshEconomicsError(ValueError):
@@ -410,6 +410,8 @@ class ExecutionBridge:
                 block=dict(symbol=symbol,reason=reason)
                 if isinstance(exc,FreshEconomicsError):
                     block.update(economics_evidence=exc.evidence,validation_phase=validation_phase)
+                if isinstance(exc,EntryChangedError):
+                    block.update(modular_evidence=exc.evidence,validation_phase=validation_phase)
                 if reason in {'ODDLOT_QUOTE_MISSING','LIVE_NON_TRIAL_QUOTE_REQUIRED','VERIFIED_ODDLOT_QUOTE_BASIS_REQUIRED',
                               'QUOTE_SYMBOL_OR_EXCHANGE_MISMATCH','QUOTE_STALE_OR_FUTURE','CROSSED_QUOTE','BROKER_MARKET_NOT_VERIFIED',
                               'QUOTE_SESSION_RANGE_INVALID','REVIEWED_PLAN_INVALIDATED','REVIEWED_PLAN_INVALIDATED_THIS_SESSION',

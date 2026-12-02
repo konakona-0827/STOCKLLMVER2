@@ -185,9 +185,20 @@ def entry_budget(p, evidence):
                  Decimal(evidence['position_ratio']))
 
 
+class EntryChangedError(ValueError):
+    def __init__(self, frozen, current, keys):
+        super().__init__('MODULAR_ENTRY_CHANGED_OR_BLOCKED')
+        allowed = (*keys, 'reason', 'symbol')
+        self.evidence = dict(
+            frozen={k:frozen.get(k) for k in allowed if k in (frozen or {})},
+            current={k:current.get(k) for k in allowed if k in (current or {})},
+            changed_fields=[k for k in keys if (frozen or {}).get(k)!=(current or {}).get(k)],
+            current_entry_allowed=bool(current and current.get('action')=='BUY'))
+
+
 def require_matching_entry(frozen, current):
     if frozen is None and current is None:  # Legacy entry in a checkout without the pilot.
         return
     keys = ('version','action','selected_skill','position_ratio','latest_completed_bar')
     if not frozen or not current or current.get('action') != 'BUY' or any(frozen.get(k)!=current.get(k) for k in keys):
-        raise ValueError('MODULAR_ENTRY_CHANGED_OR_BLOCKED')
+        raise EntryChangedError(frozen, current, keys)
