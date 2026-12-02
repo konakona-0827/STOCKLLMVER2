@@ -1,0 +1,57 @@
+{
+  "observed_at": "2026-12-02T14:07:18.859999+08:00",
+  "deployment_started_taipei": "2026-12-02T11:44:32+08:00",
+  "before_update": {
+    "call_statuses": {
+      "VALID": 58,
+      "ERROR": 8
+    }
+  },
+  "after_update": {
+    "call_statuses": {
+      "ERROR": 10,
+      "VALID": 28
+    },
+    "paired_states": {
+      "RESEARCH_WATCH": 29,
+      "RESEARCH_REJECT": 12,
+      "PLAN_DISAGREEMENT": 1
+    },
+    "first_valid_after_quota": "2026-12-02T12:47:18.406848+08:00",
+    "last_valid": "2026-12-02T13:27:22.815903+08:00"
+  },
+  "quote_rotation": {
+    "universe_size": 232,
+    "attempted_symbols": 232,
+    "valid_seen_symbols": 146,
+    "never_attempted": 0,
+    "checked_at": "2026-12-02T13:30:43.456121+08:00",
+    "order_permission": false
+  },
+  "today_nonzero_exits": [
+    {
+      "at": "2026-12-02T02:55:47.846659+00:00",
+      "event": "FLOW_EXITED",
+      "child_pid": 25084,
+      "exit_code": 3221225477,
+      "exit_hex": "0xC0000005",
+      "classification": "PRE_UPDATE_NATIVE_ACCESS_VIOLATION"
+    },
+    {
+      "at": "2026-12-02T03:42:16.487317+00:00",
+      "event": "FLOW_EXITED",
+      "child_pid": 32812,
+      "exit_code": 4294967295,
+      "exit_hex": "0xFFFFFFFF",
+      "classification": "EXPLICIT_TARGETED_TERMINATION_OF_HUNG_OLD_QUOTE_PROCESS"
+    }
+  ],
+  "events_after_deployment": [
+    {
+      "at": "2026-12-02T03:44:32.490124+00:00",
+      "event": "FLOW_STARTED",
+      "child_pid": 1296
+    }
+  ],
+  "note": "Reuses immutable report snapshots for phase counts; supplemental rotation state has its own observed_at. No new real order after deployment was observed, so do not claim live order validation of updated code."
+}
