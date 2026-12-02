@@ -1,0 +1,242 @@
+{
+  "arms": {
+    "dynamic_common": {
+      "candidate_selection": {
+        "mode": "COMPLETED_DAILY_UNIVERSE",
+        "quote_batch_size": 10
+      },
+      "daily_history_sessions": 80,
+      "mode": "PAPER_ONLY",
+      "profiles": {},
+      "skills": {
+        "S01": {
+          "enabled": true
+        },
+        "S02": {
+          "enabled": true
+        },
+        "S03": {
+          "enabled": false
+        },
+        "S04": {
+          "enabled": true
+        },
+        "S05": {
+          "enabled": true
+        },
+        "S06": {
+          "enabled": true
+        }
+      },
+      "version": 2,
+      "watchlist": [
+        "7765",
+        "6199",
+        "3023"
+      ],
+      "watchlist_provenance": "Frozen Opportunity Flow numeric short list at 2026-11-20T20:00:00+08:00 for the 2026-11-23 to 2026-11-27 replay"
+    },
+    "fixed_common": {
+      "candidate_selection": {
+        "mode": "FIXED",
+        "quote_batch_size": 10
+      },
+      "daily_history_sessions": 80,
+      "mode": "PAPER_ONLY",
+      "profiles": {},
+      "skills": {
+        "S01": {
+          "enabled": true
+        },
+        "S02": {
+          "enabled": true
+        },
+        "S03": {
+          "enabled": false
+        },
+        "S04": {
+          "enabled": true
+        },
+        "S05": {
+          "enabled": true
+        },
+        "S06": {
+          "enabled": true
+        }
+      },
+      "version": 2,
+      "watchlist": [
+        "7765",
+        "6199",
+        "3023"
+      ],
+      "watchlist_provenance": "Frozen Opportunity Flow numeric short list at 2026-11-20T20:00:00+08:00 for the 2026-11-23 to 2026-11-27 replay"
+    },
+    "fixed_profiles": {
+      "candidate_selection": {
+        "mode": "FIXED",
+        "quote_batch_size": 10
+      },
+      "daily_history_sessions": 80,
+      "mode": "PAPER_ONLY",
+      "profiles": {
+        "3023": {
+          "hypothesis": "未驗證假說：S02觸帶容忍度按已完成20日真實波幅縮放；其他規則及成本不變。",
+          "skills": {
+            "S02": {
+              "parameters": {
+                "touch_tolerance": "0.01278"
+              }
+            }
+          },
+          "version": 1
+        },
+        "6199": {
+          "hypothesis": "未驗證假說：S02觸帶容忍度按已完成20日真實波幅縮放；其他規則及成本不變。",
+          "skills": {
+            "S02": {
+              "parameters": {
+                "touch_tolerance": "0.005"
+              }
+            }
+          },
+          "version": 1
+        },
+        "7765": {
+          "hypothesis": "未驗證假說：S02觸帶容忍度按已完成20日真實波幅縮放；其他規則及成本不變。",
+          "skills": {
+            "S02": {
+              "parameters": {
+                "touch_tolerance": "0.018246"
+              }
+            }
+          },
+          "version": 1
+        }
+      },
+      "skills": {
+        "S01": {
+          "enabled": true
+        },
+        "S02": {
+          "enabled": true
+        },
+        "S03": {
+          "enabled": false
+        },
+        "S04": {
+          "enabled": true
+        },
+        "S05": {
+          "enabled": true
+        },
+        "S06": {
+          "enabled": true
+        }
+      },
+      "version": 2,
+      "watchlist": [
+        "7765",
+        "6199",
+        "3023"
+      ],
+      "watchlist_provenance": "Frozen Opportunity Flow numeric short list at 2026-11-20T20:00:00+08:00 for the 2026-11-23 to 2026-11-27 replay"
+    }
+  },
+  "common_buy_cash_buffer_rate": 0.01,
+  "common_initial_cash_twd": 10000,
+  "common_minimum_fee_reserve_twd": 20,
+  "common_policy": {
+    "allocation_fraction": 0.5,
+    "capital_twd": 10000,
+    "commission_rate": 0.001425,
+    "daily_refresh_taipei": "18:00",
+    "failed_review_retry_seconds": 300,
+    "history_sessions": 60,
+    "holding_sessions": 5,
+    "material_price_change_fraction": 0.003,
+    "maximum_position_risk_fraction": 0.005,
+    "minimum_average_turnover_twd": 100000000,
+    "minimum_average_volume_shares": 100000,
+    "minimum_commission_twd": 1,
+    "minimum_history_sessions": 21,
+    "minimum_net_profit_twd": 50,
+    "minimum_net_return": 0.02,
+    "minimum_reward_risk": 1.5,
+    "minimum_stop_atr": 0.6,
+    "model": "gpt-6-sol",
+    "model_batch_size": 3,
+    "model_timeout_seconds": 180,
+    "numeric_recheck_seconds": 60,
+    "poll_seconds": 30,
+    "quote_max_age_seconds": 120,
+    "review_max_age_seconds": 14400,
+    "sell_tax_rate": 0.003,
+    "slippage_bps_each_side": 10,
+    "version": "tw-opportunity-flow-v1-frozen-20261112",
+    "weekly_refresh": "SATURDAY_10:00_TAIPEI"
+  },
+  "common_position_quantity": 0,
+  "dataset_manifest_sha256": "00a8faaf7ebd99244b047d8be67ad68d966fd3a41309ebec1c579f382b22a8db",
+  "limitations": [
+    "ONE_DATASET_AND_QUOTE_FRAME_FOR_ALL_ARMS",
+    "NO_LLM_OR_EVENT_CLEARANCE",
+    "EMPTY_POSITION_STATIC_SCENARIOS_NOT_ACCOUNT_RETURNS",
+    "NO_PROFITABILITY_OR_WIN_RATE_ESTIMATE",
+    "UNVERIFIED_CORPORATE_ACTION_ADJUSTMENT",
+    "NO_POST_RESULT_PARAMETER_TUNING"
+  ],
+  "mode": "PAPER_ONLY",
+  "outcome_status": "UNMATURED_NO_FILL_MODEL",
+  "profile_calibration_completed_through": {
+    "3023": "2026-11-27",
+    "6199": "2026-11-27",
+    "7765": "2026-11-27"
+  },
+  "profile_formula": "clip(0.25 * mean(TR20) / last_completed_close, 0.005, 0.02)",
+  "registered_at": "2026-11-30T14:09:28.222271+08:00",
+  "schema_version": 1,
+  "scope": "PAIRED_NUMERIC_SHADOW_NO_FILLS",
+  "source_sha256": {
+    "README.md": "4e775e6aaf2fcc8982e2b7a9fbb000c78c418c473abf4f65b139c7e00158a8a8",
+    "__init__.py": "57cc8651c3ad1df0c9a0eb187806bdf130039e62c0e6e79ea05a1ecafdd755f7",
+    "__main__.py": "072e5fd9e906c1ba7763bddf6a3a5046026468df4886eca2fbe014f177a0b778",
+    "_shared/opportunity_flow/common.py": "010731ac04cc8e695c605ac996fb494f620990dee7f07f6fc69d8843ef39b084",
+    "_shared/opportunity_flow/data.py": "90bb127f78e3c45a6147830e1bf0dde2782dfa4f946753ea58d76aa6cd673073",
+    "_shared/opportunity_flow/dataset_lock.py": "37a521db3f5864fabea288b759c17061733741a52c954bfca9ffe3bcba87c80c",
+    "_shared/opportunity_flow/engine.py": "a48ac94151e8f9b36496df7960ff07c190e2367f275d37bb6ca4ab8575920d1e",
+    "_shared/opportunity_flow/modular_strategy.py": "cde3363e9dc0d5ba193c00e5a67c1399841620b41b0e5a159d1ea7373b861a01",
+    "_shared/research/trading_skills/market.py": "bab649abcfe90cf4514e11b9ebf1f27ceee3f69434e8d2ea020aefb0ac580d08",
+    "comparison.py": "ecead3fb68326dcd0ce9a389bbe2fa8d2316d08f226302b2ca1051c11ee92fc7",
+    "demo.py": "36844dd1eb4d2b52a52541cb709ccaab57d8553051765d2e4964f7920d4843ae",
+    "engine.py": "53532ceeafd1e752397890dd69f9573c44e527ce520f0a90441c4f08897fb337",
+    "features.py": "02edcf152cbb42538b7fb3b371182634a790af6ace8a12d75929e1ed5d9d00a1",
+    "flow_adapter.py": "acf4702ec60887b8c7b09c662a574e109efabb98b784d0119e2602f7ce061fab",
+    "runner.py": "6e2171f9697dfe703f2da0086617348e769370f7bdd9d6b0fe07c8976b454744",
+    "skills/fakeout_filter/SKILL.md": "12bc7e689d1895a8203e137610fc84f99ef5a35b3606eaa7fd365a553aad4080",
+    "skills/fakeout_filter/config.yaml": "3fe3eddc6f8281796c0b4d723c95039fcc132a5a2c4495beae5a70975bae0ba0",
+    "skills/fakeout_filter/evaluator.py": "e582da1a0d540aa2ba0593591c20baa81de4fd6b7486b5342089a08f109d2240",
+    "skills/fakeout_filter/test_strategy.py": "d3c29b6fd5a2f25a7351740964fd3fd2f4c0264cad317d9759ac83d238668c13",
+    "skills/first_ma20_pullback/SKILL.md": "f6546e9cbd58174817eebd46d34c88d7aefbb6ff08730a5722d3901258c3f5e2",
+    "skills/first_ma20_pullback/config.yaml": "4d2b6a8736dbf3739e401287c21270512aadbc868c1c5541e5b0c5e79d6cede3",
+    "skills/first_ma20_pullback/evaluator.py": "1a61e4fc5a3ada3047535ba63bac1440a20c2daf1489e5ead72a0d8d529ce3a1",
+    "skills/first_ma20_pullback/test_strategy.py": "eba79647fa53ba18dd8655b7d81ef3086032a28e1539278396347135d1b41c73",
+    "skills/high_position_volume_exit/SKILL.md": "a5aae5e22d4f593dfa577f95f46569a037a84e2d3fa2c88105e7ffb95a4cf4ed",
+    "skills/high_position_volume_exit/config.yaml": "1bb62be254dde4a7b3d4851cd215f04578a2887c791a039d70901bdda726e811",
+    "skills/high_position_volume_exit/evaluator.py": "d9d4b81ff0abb557bb38e9a91ae9186f58b27db457e2e5d3faa24815732ea97b",
+    "skills/high_position_volume_exit/test_strategy.py": "9404b1e942549d1d6a738488d76f66342bbd9c1989c6bf150ceb51f057840fed",
+    "skills/ma5_ma10_golden_cross/SKILL.md": "00353035e320870726852c3863553979a92c6ff57a958cea8a4539540faa9a4e",
+    "skills/ma5_ma10_golden_cross/config.yaml": "d46779fa6f8a580fae936cecb67173703828938d109b86fc4ec0ad144cd4efd7",
+    "skills/ma5_ma10_golden_cross/evaluator.py": "3c1e1ab92a9847333eab71557465c6a1ec686246187366f1eda0d1829522c031",
+    "skills/ma5_ma10_golden_cross/test_strategy.py": "1f6e800887541ac3c144f45d910b36e44a626c77acd15f39ba796590cd8b1c32",
+    "skills/momentum_profit_taking/SKILL.md": "44dc6d829edd377088e48e7114ac87db4927cda3ca034698c18155c69b20c1b0",
+    "skills/momentum_profit_taking/config.yaml": "e26b892095291d3d15df3c6d79ac0169cb07a46e2b8be26ccbc6c22b0c9b31eb",
+    "skills/momentum_profit_taking/evaluator.py": "258462c757448a2dd7efc8e3f66a61f075f485319705246efe48ca2fb81c6b47",
+    "skills/momentum_profit_taking/test_strategy.py": "5d36c04ae32c46afa9294f477852324850887a26b5c54f8e9bdc0f33a9ee965a",
+    "skills/volume_pullback_breakout/SKILL.md": "915ac6ed08be3835ef96a97905355ca2e0cb5d77a7c7c491548dfda8e1e35100",
+    "skills/volume_pullback_breakout/config.yaml": "f9c6afc8e1893fface6245840aa0435cb71ab4550bb58c26bc0d8acf4b6fa23a",
+    "skills/volume_pullback_breakout/evaluator.py": "be8a7cfd4be93d7b8a01b51037cb924d25b5ba295d5a266ded49dec604653d3b",
+    "skills/volume_pullback_breakout/test_strategy.py": "61bb943957ffcbf9af5af1f183c26724c34e6b54dac094d9e05885dcaeea4f5b"
+  },
+  "study_id": "bc836dc55f1a5b521668871061271b09a931073eb46a93604d44935b85d9c768"
+}

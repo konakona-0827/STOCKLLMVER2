@@ -8,7 +8,7 @@ from capital_check import unpack, error_info
 from config import ROOT, now
 from main import snapshot
 from execution.capital_session_audit import record_capital_event
-from execution.com_lifetime import stock_record
+from execution.com_lifetime import stock_record,quote_lifecycle
 
 MAX_ODDLOT_QUOTE_SYMBOLS = 20
 MAX_ODDLOT_HISTORY_SYMBOLS = 10
@@ -40,9 +40,13 @@ class MultiCapitalMarket(CapitalMarket):
             limit=MAX_ODDLOT_HISTORY_SYMBOLS if getattr(self,'flow_require_complete_buy',False) else MAX_ODDLOT_QUOTE_SYMBOLS
             groups.extend(names[i:i+limit] for i in range(0,len(names),limit))
         quotes, errors = {}, {}
+        persistent = getattr(self, 'flow_keep_monitor', False)
         for group_index, group in enumerate(groups, start=1):
             self.oddlot_market_no=resolve_market(group[0])
-            if group_index > 1:
+            if persistent:
+                self.connect()
+                self.replace_subscription(group, self.oddlot_market_no)
+            elif group_index > 1:
                 # Empirical account probe: LeaveMonitor=0 then re-entering the
                 # same SKQuoteLib object allowed the next odd-lot batch.
                 rc = self.leave_monitor()
@@ -65,8 +69,40 @@ class MultiCapitalMarket(CapitalMarket):
         # re-entering the monitor (2026-10-28 09:05).
         # Retain the logged-in COM objects and event sink for the next scan.
         self.collect_intraday_ticks=False
-        self.leave_monitor()
+        if persistent:
+            self.cancel_tick_subscriptions()
+        else:
+            self.leave_monitor()
         return quotes, errors
+
+    def cancel_tick_subscriptions(self):
+        """Release SDK history/depth pages without disconnecting Quote or Reply."""
+        active = getattr(self, 'active_tick_symbols', set())
+        for symbol in tuple(active):
+            rc = unpack(self.objects['SKQuoteLib'].SKQuoteLib_CancelRequestTicks(symbol))
+            self.event('TICK_UNSUBSCRIBE', {'symbol': symbol, 'return_code': rc})
+            if rc:
+                raise RuntimeError('BROKER_TICK_UNSUBSCRIBE_FAILED:'+str(rc))
+            quote_lifecycle('tick_unsubscribes')
+            active.remove(symbol)
+
+    def replace_subscription(self, symbols, market_no):
+        """Rotate one bounded stock page on the same monitor and event sink."""
+        if self.subscribed == tuple(symbols) and getattr(self, 'subscription_market', None) == market_no:
+            return
+        self.cancel_tick_subscriptions()
+        if self.subscribed:
+            rc = unpack(self.objects['SKQuoteLib'].SKQuoteLib_CancelRequestStocks(','.join(self.subscribed)))
+            self.event('STOCK_UNSUBSCRIBE', {'symbol_count': len(self.subscribed), 'return_code': rc})
+            if rc:
+                raise RuntimeError('BROKER_STOCK_UNSUBSCRIBE_FAILED:'+str(rc))
+            quote_lifecycle('stock_unsubscribes')
+        # Clear only after confirmed cancellation. A failed cancellation is
+        # handled by the broker owner's existing fail-closed cleanup path.
+        self.subscribed = ()
+        self.pending_indices.clear()
+        self.callback_times.clear()
+        self.active_stock_indices = set()
 
     def _fetch_one_batch(self, ordered_symbols, *, timeout, batch_index, batch_count):
         quote = self.objects['SKQuoteLib']
@@ -103,6 +139,7 @@ class MultiCapitalMarket(CapitalMarket):
                     )
                 raise RuntimeError('BATCH_SUBSCRIBE_REJECTED_' + str(rc))
             self.subscribed = ordered_symbols
+            self.subscription_market = getattr(self,'oddlot_market_no',5)
         else:
             self.event('BATCH_SUBSCRIBE_REUSED', {
                 'symbols': ordered_symbols,
@@ -117,12 +154,15 @@ class MultiCapitalMarket(CapitalMarket):
         self.collect_intraday_ticks=strict
         histories={s:[] for s in ordered_symbols};history_status={};stock_cache={}
         requested=set()
+        if not hasattr(self,'active_tick_symbols'):self.active_tick_symbols=set()
         if strict:
             for page,symbol in enumerate(ordered_symbols[:MAX_ODDLOT_HISTORY_SYMBOLS]):
                 try:
                     rc=unpack(quote.SKQuoteLib_RequestTicksWithMarketNo(page,getattr(self,'oddlot_market_no',5),symbol))
                     history_status[symbol]='REQUEST_ACCEPTED_NO_EVENTS' if rc==0 else 'PROVIDER_REQUEST_REJECTED:'+str(rc)
-                    if rc==0:requested.add(symbol)
+                    if rc==0:
+                        requested.add(symbol)
+                        self.active_tick_symbols.add(symbol)
                 except AttributeError:
                     history_status[symbol]='SYSTEM_SDK_HISTORY_METHOD_UNAVAILABLE'
                 except (TypeError,ValueError):
@@ -135,6 +175,10 @@ class MultiCapitalMarket(CapitalMarket):
         # History has no completion event. Keep a bounded response window and
         # explicitly report partial coverage; never certify an empty response.
         last_tick_received=None
+        # An unchanged subscription need not generate a new callback merely
+        # because the caller requests a snapshot. Read its known indices again;
+        # the exchange timestamp still determines freshness downstream.
+        self.pending_indices.update(getattr(self,'active_stock_indices',set()))
         while time.monotonic() < deadline and not self.stopped():
             history_waiting=bool(requested and (not all(histories[s] for s in requested)
                 or last_tick_received is None or time.monotonic()-last_tick_received<.5))
@@ -149,6 +193,8 @@ class MultiCapitalMarket(CapitalMarket):
                     q['callback_received_at'] = self.callback_times.get((market, index))
                     q['retrieval_method'] = 'BATCH_CALLBACK'
                     if q['symbol'] in wanted:
+                        if not hasattr(self,'active_stock_indices'):self.active_stock_indices=set()
+                        self.active_stock_indices.add((market,index))
                         q['venue']='TPEx' if int(market)==6 else 'TWSE'
                         quotes[q['symbol']] = q
                         complete=(buy_quote_complete(q,now()) if getattr(self,'flow_require_complete_buy',False)
