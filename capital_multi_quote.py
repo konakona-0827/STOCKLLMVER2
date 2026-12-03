@@ -44,7 +44,7 @@ class MultiCapitalMarket(CapitalMarket):
         for group_index, group in enumerate(groups, start=1):
             self.oddlot_market_no=resolve_market(group[0])
             if persistent:
-                self.connect()
+                self.prepare_flow_monitor(now().date())
                 self.replace_subscription(group, self.oddlot_market_no)
             elif group_index > 1:
                 # Empirical account probe: LeaveMonitor=0 then re-entering the
@@ -74,6 +74,19 @@ class MultiCapitalMarket(CapitalMarket):
         else:
             self.leave_monitor()
         return quotes, errors
+
+    def prepare_flow_monitor(self, trading_date):
+        previous = getattr(self, 'flow_monitor_day', None)
+        if self.entered and (not self.connected or (previous is not None and trading_date != previous)):
+            self.event('FLOW_MONITOR_RESET', {
+                'reason': 'TRADING_DATE_CHANGED' if trading_date != previous else 'DISCONNECTED',
+                'previous_date': previous.isoformat() if previous is not None else None,
+                'trading_date': trading_date.isoformat(),
+            })
+            self.flow_reply_recheck = True
+            self.leave_monitor()
+        self.connect()
+        self.flow_monitor_day = trading_date
 
     def cancel_tick_subscriptions(self):
         """Release SDK history/depth pages without disconnecting Quote or Reply."""

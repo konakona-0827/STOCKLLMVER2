@@ -122,6 +122,9 @@ def assess(native,row,*,pid,run_id,launched_at,now,process_alive,revision,proces
     io=row.get('diagnostics') if isinstance(row.get('diagnostics'),dict) else {}
     diagnostics={}
     diagnostics['heartbeat_read_degraded']=bool(heartbeat_read_degraded)
+    diagnostics['quote_feed_blocked']=row.get('quote_feed_blocked') is True
+    if diagnostics['quote_feed_blocked'] and state in ('AUTOMATION_ACTIVE','RESEARCH_BLOCKED','AWAITING_RESEARCH_CYCLE'):
+        state='QUOTE_FEED_BLOCKED'
     failures=io.get('heartbeat_write_failures')
     diagnostics['heartbeat_write_failures']=failures if type(failures) is int and failures>=0 else None
     for key in ('last_write_failed_at','last_write_succeeded_at'):

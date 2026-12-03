@@ -255,6 +255,7 @@ class RecoveryProbe:
                     and snapshot.get('status') != 'ERROR')
                 self.row['account_checked_at'] = snapshot.get('checked_at')
                 self.row['broker_read_blocked'] = bool(getattr(coordinator, 'broker_read_error', None))
+                self.row['quote_feed_blocked'] = bool(getattr(coordinator, 'quote_feed_error', None))
                 runtime=getattr(coordinator,'runtime',None)
                 self.row['read_only'] = getattr(runtime,'read_only',None) is not False
                 self.row['executor_enabled'] = getattr(getattr(runtime,'config',None),'enabled',None) is True

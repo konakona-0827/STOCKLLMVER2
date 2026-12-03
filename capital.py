@@ -279,16 +279,38 @@ class CapitalMarket:
         )
         if rc:
             self.cleanup_event('LEAVE_MONITOR_FAILED', {'return_code': rc})
+            # A stale persistent FLOW monitor may already be disconnected.
+            # Only the SDK's independent state=0 can confirm that; 9999 alone
+            # must never release a possibly active subscription.
+            if rc == 9999 and getattr(self, 'flow_keep_monitor', False):
+                state = self.monitor_connection_state()
+                self.cleanup_event('LEAVE_MONITOR_STATE_CHECK', {'return_code': rc, 'sdk_state': state})
+                if state == 0:
+                    self.clear_monitor_state()
+                    return rc  # Preserve the native return code in diagnostics.
             raise RuntimeError(f'BROKER_LEAVE_MONITOR_RETURN_CODE_{rc}')
+        self.clear_monitor_state()
+        quote_lifecycle('monitor_leaves')
+        return rc
+
+    def monitor_connection_state(self):
+        try:
+            state = self.objects['SKQuoteLib'].SKQuoteLib_IsConnected()
+        except Exception:
+            return None
+        return state if type(state) is int and state in (0, 1, 2) else None
+
+    def clear_monitor_state(self):
         self.entered = self.connected = self.ready = False
         self.subscribed = ()
         self.pending_indices.clear()
         self.callback_times.clear()
         self.active_stock_indices = set()
         self.active_tick_symbols = set()
+        self.collect_intraday_ticks = False
+        if hasattr(self, 'intraday_tick_events'):
+            self.intraday_tick_events.clear()
         self.retry_at = 0
-        quote_lifecycle('monitor_leaves')
-        return rc
 
     def quote_connection_status(self, phase='PRE_SUBSCRIBE'):
         """Read the SDK quote-connection counter after the ready callback."""

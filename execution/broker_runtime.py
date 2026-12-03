@@ -14,6 +14,13 @@ from .timing import current_trace,set_trace,reset_trace,mark
 from .memory_diagnostics import checkpoint
 
 
+class QuoteFeedError(RuntimeError):
+    """The shared quote transport failed and is distinct from a missing symbol."""
+
+
+QUOTE_CLEANUP_RETRY_SECONDS = 60
+
+
 class BrokerRuntime:
     def __init__(self, project_root: str | Path):
         self.project_root = Path(project_root).resolve()
@@ -132,6 +139,8 @@ class BrokerRuntime:
                 args=(group,audit,stopped,timeout,market)
                 found,failed=self._submit('quotes',*args,*((True,) if require_complete_buy else ()))
                 quotes.update(found);errors.update(failed)
+            except QuoteFeedError:
+                raise  # The caller must see a feed outage, even if one venue succeeded.
             except Exception as exc:
                 errors.update({s:f'{type(exc).__name__}: {exc}' for s in group})
         errors.update({s:'ODDLOT_MARKET_UNKNOWN' for s in symbols if markets.get(s) not in (5,6)})
@@ -155,6 +164,7 @@ class BrokerRuntime:
         session = None
         quote_market = None
         quote_symbols = None
+        quote_cleanup_retry_at = None
         login_blocked = False
         login_error = None
         com_initialized = False
@@ -285,6 +295,16 @@ class BrokerRuntime:
                             from capital_multi_quote import MultiCapitalMarket
                             requested_symbols = tuple(dict.fromkeys(args[0]))
                             persistent = len(args)>4 and args[4] in (5,6)
+                            if quote_cleanup_retry_at is not None:
+                                if monotonic() < quote_cleanup_retry_at:
+                                    raise QuoteFeedError('QUOTE_CLEANUP_BACKOFF')
+                                try:
+                                    quote_market.flow_reply_recheck = True
+                                    quote_market.leave_monitor()
+                                except Exception as exc:
+                                    quote_cleanup_retry_at = monotonic() + QUOTE_CLEANUP_RETRY_SECONDS
+                                    raise QuoteFeedError('QUOTE_MONITOR_CLEANUP_PENDING') from exc
+                                quote_cleanup_retry_at = None
                             if (quote_market is not None
                                     and quote_symbols != requested_symbols):
                                 quote_market.audit = args[1]
@@ -321,7 +341,8 @@ class BrokerRuntime:
                                 result = quote_market.fetch_batch(
                                     requested_symbols, timeout=args[3],
                                 )
-                                if not quote_market.entered:
+                                reply_recheck = getattr(quote_market, 'flow_reply_recheck', False) is True
+                                if not quote_market.entered or reply_recheck:
                                     # LeaveMonitor also disconnects SKReply.
                                     # The full 20+1 probe confirmed that
                                     # reconnecting Reply restores state=1.
@@ -331,8 +352,29 @@ class BrokerRuntime:
                                         "action": reply_health.action,
                                         "reply_state": reply_health.reply_state,
                                     })
-                            except BaseException:
-                                quote_market.close()
+                                    if reply_recheck:
+                                        if not reply_health.ready:
+                                            raise QuoteFeedError('QUOTE_REPLY_RECONCILIATION_REQUIRED')
+                                        quote_market.flow_reply_recheck = False
+                            except Exception as exc:
+                                # Do not repeat LeaveMonitor in this call if
+                                # session rollover already attempted it.
+                                if persistent and str(exc).startswith('BROKER_LEAVE_MONITOR_RETURN_CODE_'):
+                                    quote_cleanup_retry_at = monotonic() + QUOTE_CLEANUP_RETRY_SECONDS
+                                    raise QuoteFeedError('QUOTE_MONITOR_CLEANUP_PENDING') from exc
+                                try:
+                                    if persistent:
+                                        quote_market.flow_reply_recheck = True
+                                        quote_market.leave_monitor()
+                                    else:
+                                        quote_market.close()
+                                except Exception as cleanup_error:
+                                    if not persistent:
+                                        raise
+                                    quote_cleanup_retry_at = monotonic() + QUOTE_CLEANUP_RETRY_SECONDS
+                                    raise QuoteFeedError('QUOTE_MONITOR_CLEANUP_PENDING') from cleanup_error
+                                if persistent:
+                                    raise QuoteFeedError('QUOTE_TRANSPORT_ERROR') from exc
                                 quote_market = None
                                 quote_symbols = None
                                 raise

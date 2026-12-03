@@ -128,13 +128,20 @@ def buy_decision(c,route,quote):
         data_quality='LIVE',warnings=['預算與持倉按正式帳戶檢查','RAW_UNADJUSTED_LIVE_ADVISORY_NOT_PIT_CERTIFIED'])
 
 
-def validate_sell(candidate,previous,decision,p,at):
+def position_quote_problem(candidate, p, at):
     # A SELL consumes the verified bid. Missing ask must not disable an exit.
     check=candidate if candidate.get('ask') is not None else {**candidate,'ask':candidate.get('bid')}
     _,error=validate_quote(check,candidate['symbol'],candidate.get('exchange'),at,p['quote_max_age_seconds'])
+    if error:return error
+    market = {'TWSE':5,'TPEX':6}.get(candidate.get('exchange'))
+    if market is None or candidate.get('source_market_number') != market:
+        return 'SELL_BROKER_MARKET_NOT_VERIFIED'
+    return None
+
+
+def validate_sell(candidate,previous,decision,p,at):
+    error = position_quote_problem(candidate, p, at)
     if error:raise ValueError(error)
-    if candidate.get('source_market_number')!={'TWSE':5,'TPEX':6}.get(candidate.get('exchange')):
-        raise ValueError('SELL_BROKER_MARKET_NOT_VERIFIED')
     if candidate.get('pending_execution'):raise ValueError('SELL_PENDING_ORDER_REQUIRES_RECONCILIATION')
     if candidate['paper_position']['qty']!=previous['paper_position']['qty']:
         raise ValueError('SELL_POSITION_CHANGED_DURING_REVIEW')
@@ -218,37 +225,62 @@ class ExecutionBridge:
             return report
         finally:ledger.close()
 
-    def review_positions(self,dataset,at,reports,blocked):
+    def review_positions(self,dataset,at,reports,blocked,position_reviews=None):
         observe('POSITION_MANAGEMENT')
         runtime=self.runtime
-        runtime.refresh()
+        position_reviews = {} if position_reviews is None else position_reviews
+        try:
+            runtime.refresh()
+        except (ValueError, RuntimeError, TimeoutError) as exc:
+            position_reviews.update((s, dict(status='ACCOUNT_BLOCKED', reason=str(exc), evaluated_at=self.now().isoformat()))
+                                    for s, qty in runtime.store.ai_positions().items() if qty > 0)
+            raise
         held={s:q for s,q in runtime.store.ai_positions().items() if q>0}
-        candidates=[]
+        position_reviews.update((s, dict(status='AWAITING_ACCOUNT', evaluated_at=self.now().isoformat())) for s in held)
         # Exit review is independent of the new-buy shortlist and its data gaps.
-        if held:
+        if not held:return
+        try:
             verified_snapshot(runtime.snapshot,self.now(),need_buying_power=False)
+        except (ValueError, RuntimeError, TimeoutError) as exc:
+            for row in position_reviews.values():row.update(status='ACCOUNT_BLOCKED', reason=str(exc))
+            raise
+        try:
             quotes=runtime.fetch_quotes(list(held),dataset)
-            candidates=runtime.candidates(list(held),quotes,dataset)
-            candidates=[c for c in candidates if c.get('quote_status')=='LIVE' and not c.get('is_trial') and
-                ((c.get('max_sell_qty',0)>0 and not c.get('pending_execution')) or
-                 (c.get('pending_exit') and not c['pending_exit'].get('cancel_requested')))]
-        for candidate in candidates:
+        except (TimeoutError,RuntimeError) as exc:
+            for row in position_reviews.values():row.update(status='QUOTE_BLOCKED', reason=str(exc))
+            raise
+        for row in position_reviews.values():row.update(status='QUOTE_BLOCKED', reason='ODDLOT_QUOTE_MISSING')
+        for candidate in runtime.candidates(list(held),quotes,dataset):
+            symbol = candidate['symbol']
+            status = position_reviews[symbol]
+            problem = position_quote_problem(candidate, self.policy, self.now())
+            if problem:
+                status.update(status='QUOTE_BLOCKED', reason=problem)
+                continue
+            if not ((candidate.get('max_sell_qty',0)>0 and not candidate.get('pending_execution')) or
+                    (candidate.get('pending_exit') and not candidate['pending_exit'].get('cancel_requested'))):
+                status.update(status='POSITION_BLOCKED', reason='NO_SELLABLE_QUANTITY_OR_PENDING_ORDER')
+                continue
+            status.update(status='PENDING_REVIEW', reason=None, quote_timestamp=candidate['quote_timestamp'])
             if runtime.stopped():break
-            try:self.review_position(candidate,dataset,at,reports,blocked)
+            try:self.review_position(candidate,dataset,at,reports,blocked,status)
             except Exception as exc:
+                if status['status']=='PENDING_REVIEW':
+                    status.update(status='REVIEW_ERROR', reason=type(exc).__name__)
                 blocked.append(dict(symbol=candidate['symbol'],reason='POSITION_REVIEW_ERROR:'+type(exc).__name__+':'+str(exc)[:180]))
 
-    def review_position(self,candidate,dataset,at,reports,blocked):
+    def review_position(self,candidate,dataset,at,reports,blocked,review_status=None):
         runtime=self.runtime;candidates=[candidate]
         modular=getattr(runtime,'modular_strategy',None)
         exit_signal=modular.exit(candidate,self.now()) if modular is not None else None
         if exit_signal:
             candidate=dict(candidate,modular_exit=exit_signal)
             candidates=[candidate]
-        key=digest([{k:c.get(k) for k in ('symbol','paper_position','max_sell_qty','ai_cost_basis','buy_plans','user_handoff','pending_exit','company_disclosures')}|
+        session=stamp(self.now()).date().isoformat()
+        key=digest([session,[{k:c.get(k) for k in ('symbol','paper_position','max_sell_qty','ai_cost_basis','buy_plans','user_handoff','pending_exit','company_disclosures')}|
             dict(exit_triggers=(c.get('exit_context') or {}).get('triggers',[]))|
             dict(modular_exit={k:exit_signal[k] for k in ('skill','version','quantity')} if exit_signal else None)|
-            dict(price_band=math.floor(math.log(c['last_price'])/math.log(1.003))) for c in candidates])
+            dict(price_band=math.floor(math.log(c['last_price'])/math.log(1.003))) for c in candidates]])
         ledger=Ledger(self.state)
         try:
             now=stamp(self.now()).timestamp()
@@ -258,13 +290,24 @@ class ExecutionBridge:
             wake=any((p.get('watch_above') is not None and by_symbol[p['symbol']]['bid']>=p['watch_above']) or
                 (p.get('watch_below') is not None and by_symbol[p['symbol']]['bid']<=p['watch_below']) for p in plans)
             ttl=min([p.get('next_review_seconds',300) for p in plans] or [300])
-            if saved and saved['status']=='VALID' and now-saved['updated']<ttl and not wake:
+            cached=bool(saved and saved['status']=='VALID' and now-saved['updated']<ttl and not wake)
+            if cached:
                 exit_result,response=saved['data']['result'],saved['data']['response']
             else:
                 exit_result,response=runtime.review_exits(candidates)
                 if response['validation']!='VALID':raise ValueError('EXISTING_EXIT_REVIEW_ERROR')
                 ledger.finish('exit:'+key,'VALID',stamp(self.now()).timestamp(),dict(result=exit_result,response=response))
         finally:ledger.close()
+        if review_status is not None:
+            plan=next((p for p in response.get('management_plans',[]) if p['symbol']==candidate['symbol']),None)
+            if response.get('errors') or plan is None:
+                review_status.update(status='REVIEW_ERROR', reason='POSITION_REVIEW_FAILED')
+            else:
+                from config import redact
+                review_status.update(status='EVALUATED', action=plan['action'],
+                    reason=redact(str(plan.get('reason') or ''))[:600] or None,
+                    cached=cached, evaluated_at=(datetime.fromtimestamp(saved['updated'],TAIPEI).isoformat()
+                                                  if cached else self.now().isoformat()))
         blocked.extend(dict(symbol=e['symbol'],reason='POSITION_MODEL_ERROR:'+e['error']) for e in response.get('errors',[]))
         for cancellation in response.get('cancellations',[]):
             reports.append(runtime.cancel_exit(cancellation['decision_id']))
@@ -346,12 +389,15 @@ class ExecutionBridge:
         runtime=self.runtime;reports=[];blocked=[]
         if runtime.stopped() or not runtime.can_trade_now():
             return dict(reports=[],blocked=[dict(reason='USER_STOPPED_OR_OUTSIDE_TRADING_SESSION')])
-        try:self.review_positions(dataset,at,reports,blocked)
+        from execution.broker_runtime import QuoteFeedError
+        position_reviews={}
+        try:self.review_positions(dataset,at,reports,blocked,position_reviews)
         except Exception as exc:
             blocked.append(dict(reason='POSITION_REVIEW_ERROR:'+type(exc).__name__+':'+str(exc)[:180]))
         runtime.refresh()
         try:p=runtime.effective_policy(self.policy)
-        except ValueError as exc:return dict(reports=reports,blocked=[dict(reason=str(exc))])
+        except ValueError as exc:return dict(reports=reports,blocked=[*blocked,dict(reason=str(exc))],
+            position_reviews=position_reviews)
         for candidate in result['candidates']:
             if candidate['state']!='RESEARCH_READY':continue
             symbol=candidate['symbol']
@@ -405,7 +451,7 @@ class ExecutionBridge:
                 reports.append({**dispatched,'flow_research_packet_id':candidate['review']['packet']['packet_id'],
                     'flow_research_symbol':symbol})
                 break  # Next BUY uses a newly reconciled account, not this budget snapshot.
-            except (ValueError,KeyError,TypeError,ArithmeticError) as exc:
+            except (ValueError,KeyError,TypeError,ArithmeticError,QuoteFeedError) as exc:
                 reason=str(exc)
                 block=dict(symbol=symbol,reason=reason)
                 if isinstance(exc,FreshEconomicsError):
@@ -424,4 +470,5 @@ class ExecutionBridge:
                         block['reviewed_plan']=next((r for r in frozen['evidence'][2]['facts']
                             if r['route_id']==candidate['selected_route_id']),None)
                 blocked.append(block)
-        return dict(reports=reports,blocked=blocked,account_checked_at=(runtime.snapshot or {}).get('checked_at'))
+        return dict(reports=reports,blocked=blocked,position_reviews=position_reviews,
+                    account_checked_at=(runtime.snapshot or {}).get('checked_at'))

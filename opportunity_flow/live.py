@@ -62,6 +62,7 @@ class LiveCoordinator:
         self.last_maintenance=0
         self.priority_quote_cursor=0
         self.broker_read_error=None
+        self.quote_feed_error=None
         self.session_reset_failures=0
         self.session_recovery_requested=False
         self.research_refresh_required=False
@@ -100,7 +101,8 @@ class LiveCoordinator:
                 account_identity=self.runtime.account_identity,budget_status=self.snapshot.get('budget_status'),
                 buy_budget_twd=self.snapshot.get('current_buy_budget_twd'),positions=rows,
                 read_only=self.runtime.read_only,stopping=self.stop.is_set(),execution_running=self.future is not None,
-                broker_quote_count=len(self.quotes),errors=self.snapshot.get('errors',[]),**extra)
+                broker_quote_count=len(self.quotes),quote_feed_error=self.quote_feed_error,
+                errors=self.snapshot.get('errors',[]),**extra)
             modular=getattr(self.runtime,'modular_strategy',None)
             if modular is not None:status['modular_strategy']=modular.status
             if self.symbol_rotation is not None:
@@ -163,6 +165,7 @@ class LiveCoordinator:
 
     def pulse(self,dataset,previous=None):
         from .company_events import current_events,for_symbols
+        from execution.broker_runtime import QuoteFeedError
         self.dataset=dataset
         if time.monotonic()-self.last_refresh>=60 or not self.snapshot:self.refresh_account()
         if time.monotonic()-self.last_quote_refresh>=60:
@@ -196,6 +199,17 @@ class LiveCoordinator:
             try:
                 from .execution_bridge import fetch_buy_quotes
                 fresh=fetch_buy_quotes(self.runtime,symbols,dataset) if symbols else {}
+            except QuoteFeedError as exc:
+                with self.lock:
+                    changed = self.quote_feed_error != str(exc)
+                    self.quote_feed_error = str(exc)
+                    self.quotes = {}
+                    self.pending = None
+                    self.last_quote_refresh = time.monotonic()
+                    self.publish()
+                    if changed:
+                        self.record_broker_event('QUOTE_FEED_BLOCKED', reason=str(exc))
+                raise
             except (TimeoutError, RuntimeError) as exc:
                 with self.lock:
                     self.record_broker_read_error(exc)
@@ -208,6 +222,14 @@ class LiveCoordinator:
                 self.quotes=retained_quotes(self.quotes,fresh,[*modular.watchlist,*held],checked)
             else:
                 self.quotes=fresh
+            if self.quote_feed_error:
+                from .data import validate_quote
+                checked = datetime.now(TAIPEI)
+                if any(validate_quote(q, s, q.get('exchange'), checked, 60)[1] is None
+                       and q.get('source_market_number') == {'TWSE': 5, 'TPEX': 6}.get(q.get('exchange'))
+                       for s, q in fresh.items()):
+                    self.quote_feed_error = None
+                    self.record_broker_event('QUOTE_FEED_RECOVERED')
             source=current_events(self.state/'company_events',datetime.now(TAIPEI))
             markets={s:(dataset.get('master',{}).get(s) or {}).get('exchange') or bars[-1]['exchange']
                      for s,bars in dataset['grouped'].items() if bars}
