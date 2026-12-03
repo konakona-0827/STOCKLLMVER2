@@ -1,0 +1,26 @@
+Process 1296: [PRIVATE_PATH] -X faulthandler -m opportunity_flow live --state-root [PRIVATE_PATH] --dataset [PRIVATE_PATH] --state [PRIVATE_PATH]
+Python v3.14.6 ([PRIVATE_PATH]
+
+Thread 20792 (idle): "MainThread"
+    Misc.mainloop (tkinter\__init__.py:1613)
+    launch (opportunity_flow\dashboard.py:545)
+    launch (opportunity_flow\control_panel.py:145)
+    main (opportunity_flow\__main__.py:94)
+    <module> (opportunity_flow\__main__.py:396)
+    _run_code (<frozen runpy>:88)
+    _run_module_as_main (<frozen runpy>:203)
+Thread 29392 (idle): "opportunity-flow-watch"
+    LegacyRuntime.close (opportunity_flow\legacy_runtime.py:424)
+    LiveCoordinator.close (opportunity_flow\live.py:289)
+    main (opportunity_flow\__main__.py:390)
+    FlowController._run (opportunity_flow\dashboard_service.py:61)
+    Thread.run (threading.py:1024)
+    Thread._bootstrap_inner (threading.py:1082)
+    Thread._bootstrap (threading.py:1044)
+Thread 26536 (idle): "broker-runtime"
+    Condition.wait (threading.py:373)
+    Queue.get (queue.py:210)
+    BrokerRuntime._run (execution\broker_runtime.py:173)
+    Thread.run (threading.py:1024)
+    Thread._bootstrap_inner (threading.py:1082)
+    Thread._bootstrap (threading.py:1044)
