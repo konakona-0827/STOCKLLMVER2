@@ -394,9 +394,11 @@ class ExecutionBridge:
         try:self.review_positions(dataset,at,reports,blocked,position_reviews)
         except Exception as exc:
             blocked.append(dict(reason='POSITION_REVIEW_ERROR:'+type(exc).__name__+':'+str(exc)[:180]))
-        runtime.refresh()
-        try:p=runtime.effective_policy(self.policy)
-        except ValueError as exc:return dict(reports=reports,blocked=[*blocked,dict(reason=str(exc))],
+        try:
+            runtime.refresh()
+            p=runtime.effective_policy(self.policy)
+        except (ValueError, RuntimeError, TimeoutError) as exc:
+            return dict(reports=reports,blocked=[*blocked,dict(reason=str(exc))],
             position_reviews=position_reviews)
         for candidate in result['candidates']:
             if candidate['state']!='RESEARCH_READY':continue
