@@ -72,4 +72,6 @@ Windows排程目錄、實際程序指令、父子關係、run_id、心跳及內�
 
 證據：[程序與排程核對](runtime_verification.json)、[今日記憶體／恢復事件](memory_recovery.json)、[發布前再查](publication_runtime_check.json)。
 
+發布後遠端核對時曾短暫出現AWAITING_FRESH_ACCOUNT（該來源對帳時間11:38:14）；11:40:44再查已恢復AUTOMATION_ACTIVE，直接正式對帳11:40:24為OK、未決0。這個恢復不回填成全程沒有新鮮度間隙，見[發布後新鮮度再查](post_publish_recheck.json)。
+
 只提交本報告資料夾，原始DB／WAL、local_data、.env、帳號、憑證、權杖、私人路徑與券商原始回覆未納入。成交價檔僅保留已解析且核對的必要價量。[報告驗證](validation.json)與[來源雜湊](source_manifest.json)另存；不把報告格式通過等同未解交易邏輯已修復。
