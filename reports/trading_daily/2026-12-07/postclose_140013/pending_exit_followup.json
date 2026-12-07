@@ -1,0 +1,61 @@
+{
+  "core_cutoff": "2026-12-07T14:00:13.614582+08:00",
+  "symbol": "3707",
+  "order": {
+    "decision_ref": "23c66ca4e606aba7",
+    "symbol": "3707",
+    "side": "SELL",
+    "status": "ACKNOWLEDGED",
+    "submitted_at": "2026-12-07T09:01:50.812289+08:00",
+    "quantity": 12,
+    "filled_quantity": 0,
+    "limit_price_twd": "49.1",
+    "quantity_verification": {
+      "decision_ref": "23c66ca4e606aba7",
+      "symbol": "3707",
+      "side": "SELL",
+      "ledger_status": "ACKNOWLEDGED",
+      "ordered_qty": 12,
+      "ledger_filled_qty": 0,
+      "broker_replay_filled_qty": 0,
+      "broker_verified_filled_qty": 0,
+      "unconfirmed_qty": 12,
+      "cancelled_qty": 0,
+      "expired_qty": 0,
+      "broker_event_status": "ACKNOWLEDGED_NO_FILL_EVENT",
+      "status": "NO_FILL_YET_VERIFIED",
+      "broker_replay_complete": true
+    },
+    "fill_price_source": "UNKNOWN_NO_NORMALIZED_FILL_PRICE_AT_CORE_CUTOFF",
+    "normalized_fill_details": [],
+    "gross_twd": null,
+    "weighted_average_twd": null
+  },
+  "pending_minutes_at_cutoff": 298.38,
+  "quote": {
+    "symbol": "3707",
+    "quote_timestamp": "2026-12-07T13:30:00+08:00",
+    "quote_status": "LAST_KNOWN",
+    "is_trial": false,
+    "bid": 46.8,
+    "ask": 46.9,
+    "last_price": 46.8,
+    "problem": "LIVE_NON_TRIAL_QUOTE_REQUIRED"
+  },
+  "assessment": "Postclose broker snapshots still carry ACKNOWLEDGED with zero confirmed fills. Current LAST_KNOWN quotes are historical references, not executable bids. General day-valid intraday order rules do not prove the final status of this specific broker order. No cancellation, amendment, resubmission or ledger status change by this report.",
+  "risk": "Original thesis invalidation triggered the exit, but acceptance alone does not remove exposure; the 12-share AI position remains until broker-confirmed fills.",
+  "needs_execution_review": true,
+  "wording_note": "pending_minutes_at_cutoff is elapsed wall-clock time since submission while the ledger remains ACKNOWLEDGED; it is not proof of an active market order after 13:30.",
+  "core_account_checked_at": "2026-12-07T13:58:36+08:00",
+  "supplemental_positions": [
+    {
+      "symbol": "3707",
+      "ai_qty": 12,
+      "broker_qty": 12,
+      "sellable_qty": 12,
+      "status": "MATCH"
+    }
+  ],
+  "session_rule_source": "https://twse-regulation.twse.com.tw/TW/law/DOC01.aspx?FLCODE=FL007115&FLNO=3",
+  "specific_order_final_status": "UNKNOWN_UNTIL_VERIFIED_BROKER_CLOSURE_OR_EXPIRY"
+}
