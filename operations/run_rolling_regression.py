@@ -29,6 +29,10 @@ def main():
         if rolling.exists():
             cfg=json.loads(rolling.read_text(encoding='utf8'));cfg['enabled']=False
             rolling.write_text(json.dumps(cfg),encoding='utf8')
+        orders=state/'config/order_management_live.json'
+        if orders.exists():
+            cfg=json.loads(orders.read_text(encoding='utf8'));cfg['enabled']=False
+            orders.write_text(json.dumps(cfg),encoding='utf8')
         env=dict(os.environ,TRADING_STATE_ROOT=str(state),OPENAI_API_KEY='OFFLINE_TEST_ONLY')
         command=[sys.executable,'-X','utf8',str(root/'operations/run_offline_regression.py'),
                  '--output',str(args.output.resolve()),'--pattern',args.pattern]

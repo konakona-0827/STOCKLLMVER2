@@ -57,6 +57,12 @@ class LegacyRuntime:
         if not read_only and not self.config.enabled:
             raise RuntimeError('EXISTING_EXECUTOR_IS_DISABLED')
         self.store=ExecutionStore(selected/'data/execution/live_execution.sqlite3',must_exist=True)
+        from execution.order_lifecycle import load_policy as load_order_policy
+        self.order_policy=load_order_policy(selected)
+        self.order_cycle=None
+        if self.order_policy:
+            from .order_cycle import OrderCycle
+            self.order_cycle=OrderCycle(self,self.output.parent,self.order_policy)
         self.output.mkdir(parents=True,exist_ok=True)
         self.audit=Audit(self.output,max_events=512)
         self.broker=get_broker_runtime(selected)
@@ -81,6 +87,7 @@ class LegacyRuntime:
         from execution.auto_advice_executor import LiveExecutionConfig
         self.config=LiveExecutionConfig.load(self.root/'config/execution_live.json')
         self.health,self.snapshot=sync_broker_state(self.root,runtime=self.broker,return_report=True)
+        if getattr(self,'order_cycle',None):self.order_cycle.reconcile()
         if getattr(self.broker,'read_quarantined',False) is True:
             raise RuntimeError('BROKER_READ_RECOVERY_UNVERIFIED')
         return self.snapshot
@@ -181,6 +188,15 @@ class LegacyRuntime:
             if h and h.get('remaining_manual_unit_cost_twd') is not None:
                 c['ai_cost_basis']=dict(available=True,average_unit_cost_twd=h['remaining_manual_unit_cost_twd'],quantity=c['paper_position']['qty'],
                     estimated=False,excludes_fees_and_tax=True,source=h['cost_source'])
+            cycle=getattr(self,'order_cycle',None)
+            if cycle:
+                c['order_revision']=cycle.generations.get((c['symbol'],'SELL'))
+                context=cycle.contexts.get((c['symbol'],'SELL'))
+                if context and not context.get('blocked'):
+                    c['order_replan']=context
+                    c['max_sell_qty']=min(c['max_sell_qty'],context['remaining_quantity'])
+                elif context and context.get('blocked'):
+                    c['max_sell_qty']=0;c['order_replan_block']=context['reason']
             refresh(c,self.config)
         return candidates
 
@@ -243,6 +259,11 @@ class LegacyRuntime:
                     for stop in levels(bars[-60:])[0] if bars else []:
                         try:risks[str(float(stop['price']))]=float(existing_position_risk(c,stop['price'],self.config))
                         except (ValueError,ArithmeticError):reason='EXISTING_POSITION_RISK_UNKNOWN'
+                    if getattr(self,'rolling_plan',None):
+                        from research.rolling_trade.policy import legal_price
+                        stop=legal_price(c['ask']*(1-self.rolling_plan['stop_fraction']))
+                        try:risks[str(float(stop))]=float(existing_position_risk(c,stop,self.config))
+                        except (ValueError,ArithmeticError):reason='EXISTING_POSITION_RISK_UNKNOWN'
             context[symbol]=dict(source='LIVE_ACCOUNT_CONTEXT',account_identity=self.account_identity,
                 research_support_policy=getattr(self,'support_policy','strict'),
                 pricing_policy='PLANNED_LIMIT' if getattr(self.config,'planned_limits_enabled',False) else 'AT_QUOTE',
@@ -254,6 +275,17 @@ class LegacyRuntime:
             if modular is not None:
                 context[symbol]['modular_strategy']=modular.entry(symbol,dataset,quotes.get(symbol),now,int(held.get(symbol,0)))
             if getattr(self,'rolling_plan',None):context[symbol]['rolling_plan']=self.rolling_plan
+            cycle=getattr(self,'order_cycle',None)
+            if cycle:
+                replacement=cycle.contexts.get((symbol,'BUY'))
+                context[symbol]['order_revision']=cycle.generations.get((symbol,'BUY'))
+                if replacement:
+                    context[symbol]['order_replan']=replacement
+                    if replacement.get('blocked'):context[symbol]['buy_block_reason']=replacement['reason']
+                    elif int(held.get(symbol,0))>0 and modular is not None:
+                        # Completing only the broker-confirmed remainder of an
+                        # original entry is distinct from an unconstrained add.
+                        context[symbol]['modular_strategy']=modular.entry(symbol,dataset,quotes.get(symbol),now,0)
         return context
 
     def configure_position(self,symbol,quantity,unit_cost=None):
@@ -337,12 +369,21 @@ class LegacyRuntime:
             try:
                 exit_signal=c.get('modular_exit')
                 from execution.exit_cancel import reprice_review_needed
-                if reprice_review_needed(c.get('pending_exit'),c,datetime.now(TAIPEI)):
+                stop_pending=bool(getattr(self,'order_policy',None) and c.get('pending_exit') and
+                    not c['pending_exit'].get('cancel_requested') and
+                    'ORIGINAL_INVALIDATION_TOUCHED' in (c.get('exit_context') or {}).get('triggers',[]))
+                if stop_pending or reprice_review_needed(c.get('pending_exit'),c,datetime.now(TAIPEI)):
                     plan=validate_plan(dict(symbol=c['symbol'],action='CANCEL_EXIT_AND_REVIEW',exit_intent='NONE',
-                        sell_quantity=0,confidence=0,reason='本系統即時退出單已等待至少60秒，最新有效買價低於原限價；先撤單，待券商確認後重審剩餘股數。',
+                        sell_quantity=0,confidence=0,reason=('原停損價已觸發，先撤銷未成交退出單，待券商確認後按實際剩餘股數重新做風險退出複核。' if stop_pending else
+                            '本系統即時退出單已等待至少60秒，最新有效買價低於原限價；先撤單，待券商確認後重審剩餘股數。'),
+                        next_review_seconds=60,watch_above=None,watch_below=None,required_data=['LIVE_ODDLOT']),c)
+                elif getattr(self,'order_policy',None) and 'ORIGINAL_INVALIDATION_TOUCHED' in (c.get('exit_context') or {}).get('triggers',[]):
+                    plan=validate_plan(dict(symbol=c['symbol'],action='SELL',exit_intent='RISK',
+                        sell_quantity=c['max_sell_qty'],confidence=0,reason='已核實的當日價格碰到原買進失效價，按可賣剩餘股數進入風險退出複核。',
                         next_review_seconds=60,watch_above=None,watch_below=None,required_data=['LIVE_ODDLOT']),c)
                 elif exit_signal:
                     plan=validate_plan(dict(symbol=c['symbol'],action='SELL',sell_quantity=exit_signal['quantity'],
+                        **({'exit_intent':'PROFIT'} if getattr(self,'order_policy',None) else {}),
                         confidence=0,reason='S01 盤中漲幅超過門檻且未達券商漲停價',next_review_seconds=60,
                         watch_above=None,watch_below=None,required_data=['LIVE_ODDLOT']),c)
                 else:
@@ -373,7 +414,17 @@ class LegacyRuntime:
 
     def cancel_exit(self,decision_id):
         if self.read_only or self.stopped():return dict(status='READ_ONLY_OR_STOPPED',broker_order_sent=False)
+        if getattr(self,'order_cycle',None):
+            return self.cancel_order(decision_id,reason='持倉代理要求撤銷未成交退出單並重新規劃。',replan=True)
         return self.broker.cancel_exit(decision_id,self.stopped)
+
+    def cancel_order(self,decision_id,**review):
+        if self.read_only or self.stopped():return dict(status='READ_ONLY_OR_STOPPED',replacement_sent=False)
+        return self.broker.cancel_order(decision_id,self.stopped,**review)
+
+    def manage_orders(self,dataset):
+        if not self.order_cycle:return dict(reports=[],orders=[],replan_symbols=[])
+        return self.order_cycle.run(dataset)
 
     @tracked('PRETRADE', '下單前模型複核')
     def pretrade(self,decisions,candidates):

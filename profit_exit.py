@@ -3,12 +3,19 @@ from datetime import datetime, timedelta
 from decimal import Decimal
 import json
 
-from config import CODE_ROOT, TAIPEI, now
+from config import CODE_ROOT, ROOT, TAIPEI, now
 from trade_economics import estimate_sell
 
 
 def policy():
     p = json.loads((CODE_ROOT/'config/profit_exit.json').read_text('utf-8'))
+    from execution.order_lifecycle import load_policy
+    order_policy=load_policy(ROOT)
+    if order_policy:
+        p={**p,'minimum_net_profit_twd':order_policy['minimum_profit_exit_twd'],
+           'desired_profit_risk_multiple':order_policy['desired_profit_risk_multiple'],
+           'stop_on_session_low':order_policy['stop_on_session_low'],
+           'profit_standard_version':order_policy['sha256']}
     if (type(p['enabled']) is not bool or not 0 < p['minimum_net_profit_twd'] <= 50
             or not .001 <= p['profit_giveback_fraction'] <= .03
             or not 60 <= p['minimum_observation_seconds'] <= p['maximum_observation_seconds'] <= 3600):
@@ -81,7 +88,8 @@ def refresh(candidate, rules, *, at=None):
         for lot in lots:
             plan = lot.get('plan') or {}
             stop, target = plan.get('invalidation_price'), plan.get('target_price')
-            if stop is not None and bid <= Decimal(str(stop)):
+            if stop is not None and (bid <= Decimal(str(stop)) or p.get('stop_on_session_low') and
+                    candidate.get('low') is not None and Decimal(str(candidate['low']))<=Decimal(str(stop))):
                 result['triggers'].append('ORIGINAL_INVALIDATION_TOUCHED')
             if target is not None:
                 targets.append(Decimal(str(target)))
@@ -130,6 +138,22 @@ def refresh(candidate, rules, *, at=None):
                         target_reference=float(min(targets)), time_in_force='ROD',
                         requires_review=True, broker_order_sent=False)
         result['triggers'] = sorted(set(result['triggers']))
+        stops=[float((lot.get('plan') or {})['invalidation_price']) for lot in lots
+               if (lot.get('plan') or {}).get('invalidation_price') is not None]
+        risk=None
+        if stops:
+            try:
+                stop_estimate=estimate_sell({**candidate,'bid':min(stops)},qty or held,
+                    minimum_commission_twd=rules.economic_minimum_commission_twd)
+                value=stop_estimate['estimated_realized_pnl_twd']
+                if value is not None:risk=max(0,-value)
+            except (ValueError,TypeError,ArithmeticError):pass
+        result['profit_standard_version']=p.get('profit_standard_version','legacy-profit-floor-v1')
+        result['profit_standard']=dict(minimum_net_profit_twd=p['minimum_net_profit_twd'],
+            original_stop_risk_twd=risk,desired_profit_risk_multiple=p.get('desired_profit_risk_multiple',1),
+            desired_net_profit_twd=max(p['minimum_net_profit_twd'],(risk or 0)*p.get('desired_profit_risk_multiple',1)),
+            current_profit_risk_multiple=pnl/risk if pnl is not None and risk else None,
+            scope='REVIEW_TARGET_NOT_A_REASON_TO_DELAY_A_RISK_EXIT')
         result['urgent_review'] = bool(result['can_sell'] and result['triggers'])
     except (KeyError, ValueError, TypeError, ArithmeticError) as exc:
         result.update(status=str(exc), can_sell=False, urgent_review=False, resting_order=None)

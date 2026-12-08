@@ -106,6 +106,8 @@ class LiveCoordinator:
             modular=getattr(self.runtime,'modular_strategy',None)
             if modular is not None:status['modular_strategy']=modular.status
             if getattr(self.runtime,'rolling_plan',None):status['rolling_plan']=self.runtime.rolling_plan
+            cycle=getattr(self.runtime,'order_cycle',None)
+            if cycle:status['order_management']=dict(policy=self.runtime.order_policy,orders=deepcopy(cycle.last_summary))
             if self.symbol_rotation is not None:
                 status['quote_rotation']=self.symbol_rotation.coverage(datetime.now(TAIPEI))
             save(self.state/'live_status.json',status)
@@ -196,7 +198,9 @@ class LiveCoordinator:
                         key=lambda c:(c['state']!='REVIEW_PENDING',-c.get('rank_score',0),c['symbol']))
                 selected,self.priority_quote_cursor,self.quote_cursor=quote_rotation(
                     research,getattr(self,'priority_quote_cursor',0),self.quote_cursor)
-            symbols=list(dict.fromkeys(held+selected))
+            cycle=getattr(self.runtime,'order_cycle',None)
+            watched=(cycle.pending_symbols()+cycle.replan_symbols()) if cycle else []
+            symbols=list(dict.fromkeys(held+watched+selected))
             try:
                 from .execution_bridge import fetch_buy_quotes
                 fresh=fetch_buy_quotes(self.runtime,symbols,dataset) if symbols else {}
@@ -261,7 +265,8 @@ class LiveCoordinator:
                 if self.pending:record(self.state,self.pending[0]['candidates'],'SUPERSEDED','FRESH_RESEARCH_REPLACED_PENDING')
                 self.pending=(selected,dataset)
                 record(self.state,selected['candidates'],'QUEUED','WAITING_FOR_EXECUTION_WORKER')
-        elif ready or any(q>0 for q in self.runtime.store.ai_positions().values()):
+        elif ready or any(q>0 for q in self.runtime.store.ai_positions().values()) or (
+                getattr(self.runtime,'order_cycle',None) and self.runtime.order_cycle.pending_symbols()):
             self.pending=None
             record(self.state,selected['candidates'],'QUEUED')
             self.future=self.pool.submit(self.bridge.step,selected,dataset,datetime.now(TAIPEI))
@@ -270,6 +275,8 @@ class LiveCoordinator:
         if self.future is not None and self.future.done():
             try:
                 report=self.future.result();save(self.state/'latest_flow_execution.json',report)
+                if (report.get('order_management') or {}).get('replan_symbols'):
+                    self.research_refresh_required=True;self.last_quote_refresh=0
                 failed={b.get('symbol') for b in report.get('blocked',[]) if b.get('reason')=='FRESH_TRADE_ECONOMICS_FAILED'}
                 if failed:
                     self.research_refresh_required=True;self.last_quote_refresh=0
@@ -294,8 +301,13 @@ class LiveCoordinator:
         if not self.stop.is_set() and time.monotonic()-self.last_refresh>=60:
             try:self.refresh_account()
             except (TimeoutError,RuntimeError):return  # Next scheduled pass retries; no manual re-enable.
-        if (force and self.runtime.can_trade_now() and self.dataset is not None
-                and time.monotonic()-self.last_maintenance>=60):
+        cycle=getattr(self.runtime,'order_cycle',None)
+        needs_orders=bool(cycle and cycle.pending_symbols())
+        needs_positions=bool(cycle and any(q>0 for q in self.runtime.store.ai_positions().values()))
+        interval=(self.runtime.order_policy['check_seconds'] if needs_orders else
+                  self.runtime.order_policy['position_check_seconds'] if needs_positions else 60)
+        if ((force or needs_orders or needs_positions) and self.runtime.can_trade_now() and self.dataset is not None
+                and time.monotonic()-self.last_maintenance>=interval):
             self.last_maintenance=time.monotonic()
             self.offer(dict(candidates=[]),self.dataset)
 

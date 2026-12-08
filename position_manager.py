@@ -36,8 +36,12 @@ def plan_request(candidate, account, previous=None):
 用最新可成交零股買價、成本、原計畫、完成日線和真實觀測，決定續抱、賣出、預掛停利或研究加倉。
 intraday_evidence.minute_bars 若存在，是已收到的非試撮零股成交彙整；observations／market_history 是抽樣快照，不是完整分鐘K。缺分鐘未補值，來源覆蓋未認證完整。information_trace 說明來源空欄位或系統缺口，不能概括聲稱市場沒有資訊。
 exit_intent 必須明確區分：PROFIT 表示以獲利退出，RISK 表示因具體風險接受虧損退出，其他動作填 NONE。
+exit_context.profit_standard 列出費後最低淨利與原失效價對應風險R；正常停利應以至少1R的期望淨利為檢討基準。
+費後僅有微利不等於值得停利。低於期望1R但仍達硬門檻時，必須說明足以提前退出的具體轉弱證據。
+RISK 須有失效價、跌破前低、具體結構破壞、流動性或公司事件等風險依據；不能只為規避最低淨利門檻而改標RISK。風險已出現時也不能為湊獲利目標硬抱。
 TAKE_PROFIT_ORDER 必須填 PROFIT；SELL 填 PROFIT 或 RISK。不得因獲利退出在更新報價後轉虧，就沿用舊核准當作風險退出；須重新研究與複核。
-只要扣除雙邊費用與賣出稅後仍有正收益，且已有具體回落、近端壓力或動能轉弱證據，
+modular_profit_signal 若存在，代表單獨漲幅訊號不足以達到費後停利硬門檻；仍須檢討實際結構風險，不得只因門檻未達就強制續抱或改標RISK。
+扣除雙邊費用與賣出稅後達到費後停利硬門檻，且已有具體回落、近端壓力或動能轉弱證據，
 可提前賣出，不必等原目標；單次跌價不等於已形成轉折。不要把普通交易 K 線當成零股成交證明。
 風險退出可虧損；max_sell_qty=0、人工持股、未知成本或未結單不可冒充可獲利成交。
 TAKE_PROFIT_ORDER 僅使用 exit_context.resting_order 的價量；預掛不是已成交。

@@ -110,6 +110,8 @@ def routes(bars, f, q, p, price_reference=None, account=None):
         stop, target = stops[0], overhead[0]
         # Nearest observed overhead target prevents silently jumping resistance.
         ceiling = min(999, int(max(0,funding) / entry))
+        replacement=account.get('order_replan') or {}
+        if replacement:ceiling=min(ceiling,int(replacement.get('remaining_quantity',0)))
         existing_risk=float(account.get('risk_by_stop',{}).get(str(float(stop['price'])),0)) if not held or account.get('risk_by_stop') else None
         viable = []
         for qty in range(ceiling, 0, -1):
@@ -216,7 +218,8 @@ def build(symbol, dataset, at, p, raw_quote=None, event=None, account=None):
     routing_account=account
     if modular is not None:
         from .modular_strategy import entry_budget
-        cap=entry_budget(p,modular)
+        cap=max(0,entry_budget(p,modular)-int(account.get('held_qty',0))*max(
+            q['ask'] if q else f['close'],float(account.get('average_cost_twd') or (q['ask'] if q else f['close']))))
         routing_account=dict(account,available_cash_twd=min(float(account['available_cash_twd']),cap))
     from .rolling_plan import applies as rolling_applies,routes as rolling_routes
     rolling=(account or {}).get('rolling_plan')

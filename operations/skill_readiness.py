@@ -23,6 +23,8 @@ def inspect(state_root=None,dataset=None):
     modular=LiveStrategy()
     from opportunity_flow.rolling_plan import load as load_rolling_plan
     rolling=load_rolling_plan(account)
+    from execution.order_lifecycle import load_policy as load_order_policy
+    orders=load_order_policy(account)
     if market:
         from opportunity_flow.data import load_dataset
         data=load_dataset(manifest.parent)
@@ -43,7 +45,7 @@ def inspect(state_root=None,dataset=None):
         buy_cash_buffer_rate=config.get('buy_cash_buffer_rate'),planned_limits_enabled=config.get('planned_limits_enabled') is True,
         executor_enabled=config.get('enabled') is True,model=p['model'],dataset=str(manifest.parent),
         universe_symbols=len(market.get('symbols',[])),calendar_verified_through=market.get('calendar_verified_through'),
-        live_authorization_changed=False,modular_strategy=modular.status,rolling_plan=rolling,
+        live_authorization_changed=False,modular_strategy=modular.status,rolling_plan=rolling,order_management=orders,
         completed_market_sessions=history_sessions,modular_daily_history=history_by_symbol)
 
 

@@ -514,6 +514,8 @@ def execute_advice_file(
         mark('intent_started')
         item['analysis_reason']=recommendation_map[intent.symbol].get('reason')
         item['analysis_source']=recommendation_map[intent.symbol].get('analysis_source')
+        item['order_management']=recommendation_map[intent.symbol].get('order_management')
+        item['flow_exit_contract']=recommendation_map[intent.symbol].get('flow_exit_contract')
         if intent.side == Side.BUY:
             item['buy_plan'] = recommendation_map.get(intent.symbol, {}).get('buy_plan')
 
@@ -752,6 +754,8 @@ def execute_advice_file(
                         "market_session": "INTRADAY_ODD_LOT",
                         "submitted_at": item["submitted_at"],
                         "buy_plan": item.get("buy_plan"),
+                        "order_management": item.get('order_management'),
+                        "flow_exit_contract": item.get('flow_exit_contract'),
                         "analysis_reason":item.get('analysis_reason'),
                         "analysis_source":item.get('analysis_source'),
                         "pricing_policy": item.get('pricing_policy', 'AT_QUOTE'),
@@ -765,6 +769,9 @@ def execute_advice_file(
 
             item.update(time_in_force="ROD", market_session="INTRADAY_ODD_LOT",
                         submitted_at=datetime.now().astimezone().isoformat())
+            from .order_lifecycle import validate_replacement_before_send
+            validate_replacement_before_send(store,intent.decision_id,plan.symbol,plan.side.value,
+                                             plan.quantity,item.get('order_management'))
             store.mark_send_pending(intent.decision_id, {
                 "symbol": plan.symbol, "side": plan.side.value,
                 "quantity": plan.quantity, "limit_price": str(plan.limit_price),
@@ -772,6 +779,8 @@ def execute_advice_file(
                 "time_in_force": "ROD", "market_session": "INTRADAY_ODD_LOT",
                 "submitted_at": item["submitted_at"],
                 "buy_plan": item.get("buy_plan"),
+                "order_management": item.get('order_management'),
+                "flow_exit_contract": item.get('flow_exit_contract'),
                 "analysis_reason":item.get('analysis_reason'),
                 "analysis_source":item.get('analysis_source'),
                 "pricing_policy": item.get('pricing_policy', 'AT_QUOTE'),

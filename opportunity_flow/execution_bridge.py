@@ -63,6 +63,8 @@ def validate_buy(candidate,quote,snapshot,context,p,at,*,planned_limits=False,su
             or original.get('account_identity')!=context.get('account_identity')):
         raise ValueError('LIVE_ACCOUNT_RESEARCH_REQUIRED')
     if original.get('held_qty')!=context.get('held_qty'):raise ValueError('POSITION_CHANGED_SINCE_RESEARCH')
+    if original.get('order_revision')!=context.get('order_revision') or original.get('order_replan')!=context.get('order_replan'):
+        raise ValueError('ORDER_REPLAN_CHANGED_REQUIRES_NEW_RESEARCH')
     if original.get('pricing_policy') is not None and original['pricing_policy']!=context.get('pricing_policy'):
         raise ValueError('EXECUTION_POLICY_CHANGED')
     if context.get('pending_execution') or context.get('trading_enabled') is False or context.get('buy_block_reason'):
@@ -98,6 +100,9 @@ def validate_buy(candidate,quote,snapshot,context,p,at,*,planned_limits=False,su
     if market_problem:raise ValueError(market_problem)
     if not planned_limits and q['ask']>route['entry']:raise ValueError('WAITING_FOR_REVIEWED_ENTRY')
     qty=route['economics']['quantity']
+    replacement=context.get('order_replan') or {}
+    if replacement and (replacement.get('blocked') or qty>replacement['remaining_quantity']):
+        raise ValueError('BUY_REPLACEMENT_EXCEEDS_CONFIRMED_REMAINDER')
     e=economics(route['entry'],route['stop']['price'],route['target']['price'],qty,q['ask']-q['bid'],p)
     oldrisk=context.get('risk_by_stop',{}).get(str(float(route['stop']['price'])))
     if context.get('held_qty',0)>0 and oldrisk is None:raise ValueError('EXISTING_POSITION_RISK_UNKNOWN')
@@ -105,7 +110,8 @@ def validate_buy(candidate,quote,snapshot,context,p,at,*,planned_limits=False,su
     funding=route['entry']*qty+max(float(context.get('minimum_fee_reserve_twd',0)),route['entry']*qty*float(context.get('buy_cash_buffer_rate',0)))
     allocation=p['capital_twd']*p['allocation_fraction']-int(context.get('held_qty',0))*max(q['ask'],float(context.get('average_cost_twd') or q['ask']))
     if modular is not None:
-        allocation=min(allocation,entry_budget(p,modular))
+        allocation=min(allocation,max(0,entry_budget(p,modular)-int(context.get('held_qty',0))*
+            max(q['ask'],float(context.get('average_cost_twd') or q['ask']))))
     if max(funding,e['invested_twd'])>min(float(snapshot['current_buy_budget_twd']),allocation):
         raise ValueError('FRESH_CAPITAL_OR_ALLOCATION_INSUFFICIENT')
     checks=dict(net_profit=e['net_profit_twd']>=p['minimum_net_profit_twd'],
@@ -157,6 +163,8 @@ def validate_sell(candidate,previous,decision,p,at):
         raise ValueError('SELL_EXCEEDS_FRESH_SELLABLE_QUANTITY')
     if candidate.get('ai_cost_basis')!=previous.get('ai_cost_basis'):
         raise ValueError('SELL_COST_BASIS_CHANGED_DURING_REVIEW')
+    if previous.get('order_revision')!=candidate.get('order_revision') or previous.get('order_replan')!=candidate.get('order_replan'):
+        raise ValueError('SELL_ORDER_STATE_CHANGED_REQUIRES_NEW_REVIEW')
     from .exit_contract import validate as validate_exit_contract
     validate_exit_contract(previous,candidate,decision,
         minimum_commission_twd=p['minimum_commission_twd'])
@@ -183,6 +191,8 @@ def payload_for(decisions,candidates,account,at,*,kind='BUY',review=None):
             'existing_cost_basis':c.get('ai_cost_basis'),'existing_buy_plans':c.get('buy_plans')}
         if c.get('modular_strategy'):row['modular_strategy']=c['modular_strategy']
         if c.get('modular_exit'):row['modular_exit']=c['modular_exit']
+        if c.get('flow_exit_contract'):row['flow_exit_contract']=deepcopy(c['flow_exit_contract'])
+        if c.get('order_replan'):row['order_management']=deepcopy(c['order_replan'])
         if not buy and c.get('flow_exit_action')=='TAKE_PROFIT_ORDER':
             from execution.planned_exit import contract
             row.update(pricing_policy='PLANNED_LIMIT',exit_plan=contract(c,d,at))
@@ -236,12 +246,16 @@ class ExecutionBridge:
             return report
         finally:ledger.close()
 
-    def review_positions(self,dataset,at,reports,blocked,position_reviews=None):
+    def review_positions(self,dataset,at,reports,blocked,position_reviews=None,reuse_account=False):
         observe('POSITION_MANAGEMENT')
         runtime=self.runtime
         position_reviews = {} if position_reviews is None else position_reviews
         try:
-            runtime.refresh()
+            reuse=False
+            if reuse_account:
+                try:verified_snapshot(runtime.snapshot,self.now(),need_buying_power=False);reuse=True
+                except (ValueError,RuntimeError,TimeoutError):pass
+            if not reuse:runtime.refresh()
         except (ValueError, RuntimeError, TimeoutError) as exc:
             position_reviews.update((s, dict(status='ACCOUNT_BLOCKED', reason=str(exc), evaluated_at=self.now().isoformat()))
                                     for s, qty in runtime.store.ai_positions().items() if qty > 0)
@@ -283,13 +297,27 @@ class ExecutionBridge:
     def review_position(self,candidate,dataset,at,reports,blocked,review_status=None):
         runtime=self.runtime;candidates=[candidate]
         modular=getattr(runtime,'modular_strategy',None)
-        exit_signal=modular.exit(candidate,self.now()) if modular is not None else None
+        hard_stop='ORIGINAL_INVALIDATION_TOUCHED' in (candidate.get('exit_context') or {}).get('triggers',[])
+        exit_signal=modular.exit(candidate,self.now()) if modular is not None and not hard_stop else None
+        if exit_signal and getattr(runtime,'order_policy',None):
+            from trade_economics import estimate_sell
+            from profit_exit import policy as profit_exit_policy
+            net=estimate_sell(candidate,exit_signal['quantity'],
+                minimum_commission_twd=self.policy['minimum_commission_twd']).get('estimated_realized_pnl_twd')
+            if net is None or net<profit_exit_policy()['minimum_net_profit_twd']:
+                # S01 alone is a profit signal. If it cannot meet the net floor,
+                # ask the position agent about actual risk rather than repeatedly
+                # blocking the same synthetic profit proposal until a loss grows.
+                candidate=dict(candidate,modular_profit_signal=exit_signal)
+                candidates=[candidate];exit_signal=None
         if exit_signal:
             candidate=dict(candidate,modular_exit=exit_signal)
             candidates=[candidate]
         session=stamp(self.now()).date().isoformat()
         key=digest([session,[{k:c.get(k) for k in ('symbol','paper_position','max_sell_qty','ai_cost_basis','buy_plans','user_handoff','pending_exit','company_disclosures')}|
-            dict(exit_contract_version='exit-intent-v1',exit_triggers=(c.get('exit_context') or {}).get('triggers',[]))|
+            dict(exit_contract_version='exit-intent-v2',order_revision=c.get('order_revision'),
+                 profit_standard_version=(c.get('exit_context') or {}).get('profit_standard_version'),
+                 exit_triggers=(c.get('exit_context') or {}).get('triggers',[]))|
             dict(modular_exit={k:exit_signal[k] for k in ('skill','version','quantity')} if exit_signal else None)|
             dict(price_band=math.floor(math.log(c['last_price'])/math.log(1.003))) for c in candidates]])
         ledger=Ledger(self.state)
@@ -310,6 +338,8 @@ class ExecutionBridge:
                 ledger.finish('exit:'+key,'VALID',stamp(self.now()).timestamp(),dict(result=exit_result,response=response))
         finally:ledger.close()
         if review_status is not None:
+            review_status['profit_standard']=(candidate.get('exit_context') or {}).get('profit_standard')
+            review_status['original_stop_triggered']=hard_stop
             plan=next((p for p in response.get('management_plans',[]) if p['symbol']==candidate['symbol']),None)
             if response.get('errors') or plan is None:
                 review_status.update(status='REVIEW_ERROR', reason='POSITION_REVIEW_FAILED')
@@ -347,6 +377,8 @@ class ExecutionBridge:
                 try:validate_sell(c,previous[c['symbol']],d,self.policy,self.now())
                 except ValueError as exc:
                     blocked.append(dict(symbol=c['symbol'],reason=str(exc)));continue
+                for attribute in ('flow_exit_contract','order_replan','order_revision'):
+                    if attribute in previous[c['symbol']]:c[attribute]=deepcopy(previous[c['symbol']][attribute])
                 if exit_signal:
                     fresh_exit=modular.exit(c,self.now())
                     if not fresh_exit or fresh_exit['quantity']!=d['suggested_qty']:
@@ -377,6 +409,8 @@ class ExecutionBridge:
                         try:validate_sell(c,previous_c,d,self.policy,self.now())
                         except ValueError as exc:
                             blocked.append(dict(symbol=c['symbol'],reason=str(exc)));continue
+                        for attribute in ('flow_exit_contract','order_replan','order_revision'):
+                            if attribute in previous_c:c[attribute]=deepcopy(previous_c[attribute])
                         if exit_signal:
                             fresh_exit=modular.exit(c,self.now())
                             if not fresh_exit or fresh_exit['quantity']!=d['suggested_qty']:
@@ -409,10 +443,22 @@ class ExecutionBridge:
         if runtime.stopped() or not runtime.can_trade_now():
             return dict(reports=[],blocked=[dict(reason='USER_STOPPED_OR_OUTSIDE_TRADING_SESSION')])
         from execution.broker_runtime import QuoteFeedError
+        order_management=None
+        if getattr(runtime,'order_cycle',None):
+            try:
+                order_management=runtime.manage_orders(dataset)
+                reports.extend(order_management.get('reports',[]))
+            except Exception as exc:
+                blocked.append(dict(reason='ORDER_SUPERVISION_ERROR:'+type(exc).__name__+':'+str(exc)[:180]))
         position_reviews={}
-        try:self.review_positions(dataset,at,reports,blocked,position_reviews)
+        try:
+            if order_management is not None:self.review_positions(dataset,at,reports,blocked,position_reviews,reuse_account=True)
+            else:self.review_positions(dataset,at,reports,blocked,position_reviews)
         except Exception as exc:
             blocked.append(dict(reason='POSITION_REVIEW_ERROR:'+type(exc).__name__+':'+str(exc)[:180]))
+        if order_management is not None and not any(c['state']=='RESEARCH_READY' for c in result['candidates']):
+            return dict(reports=reports,blocked=blocked,position_reviews=position_reviews,order_management=order_management,
+                        account_checked_at=(runtime.snapshot or {}).get('checked_at'))
         try:
             runtime.refresh()
             p=runtime.effective_policy(self.policy)
@@ -440,6 +486,7 @@ class ExecutionBridge:
                     max_buy_qty=route['economics']['quantity'],
                     pricing_policy='PLANNED_LIMIT' if runtime.config.planned_limits_enabled else 'AT_QUOTE',
                     independent_plan_reviews=candidate['review'],company_disclosures=events)
+                if context.get('order_replan'):c['order_replan']=deepcopy(context['order_replan'])
                 if context.get('modular_strategy'):c['modular_strategy']=context['modular_strategy']
                 decision=buy_decision(candidate,route,quotes[symbol])
                 from execution.timing import current_trace,mark
@@ -466,6 +513,7 @@ class ExecutionBridge:
                     current_event=runtime.disclosures.get(symbol,{}))
                 current=runtime.candidates([symbol],quotes,dataset)[0]
                 current.update({k:c[k] for k in ('flow_plan','handoff_key','pricing_policy')})
+                if c.get('order_replan'):current['order_replan']=deepcopy(c['order_replan'])
                 if context.get('modular_strategy'):current['modular_strategy']=context['modular_strategy']
                 decisions[0]['reference_price']=current['last_price']
                 dispatched=self.dispatch(payload_for(decisions,[current],runtime.account(),self.now(),review=review))
@@ -491,5 +539,5 @@ class ExecutionBridge:
                         block['reviewed_plan']=next((r for r in frozen['evidence'][2]['facts']
                             if r['route_id']==candidate['selected_route_id']),None)
                 blocked.append(block)
-        return dict(reports=reports,blocked=blocked,position_reviews=position_reviews,
+        return dict(reports=reports,blocked=blocked,position_reviews=position_reviews,order_management=order_management,
                     account_checked_at=(runtime.snapshot or {}).get('checked_at'))

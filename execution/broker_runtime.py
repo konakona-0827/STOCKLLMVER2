@@ -149,6 +149,9 @@ class BrokerRuntime:
     def cancel_exit(self,decision_id,stopped=lambda:False):
         return self._submit('cancel_exit',decision_id,stopped)
 
+    def cancel_order(self,decision_id,stopped=lambda:False,**review):
+        return self._submit('cancel_order',decision_id,stopped,review)
+
     def shutdown(self):
         if not self._thread.is_alive():
             return {"status": "ALREADY_STOPPED"}
@@ -277,6 +280,11 @@ class BrokerRuntime:
                                 stopped=lambda: self._unresponsive.is_set() or (len(args)>1 and args[1]()),
                                 **({'health_order_test':True} if kind=='health_order_test' else {}),
                             )
+                        elif kind == 'cancel_order':
+                            if session is None:raise RuntimeError(connection_error)
+                            from .order_lifecycle import request_cancel_order
+                            result=request_cancel_order(self.project_root,session,args[0],
+                                stopped=lambda:self._unresponsive.is_set() or args[1](),**args[2])
                         elif kind == 'cancel_exit':
                             if session is None:
                                 raise RuntimeError(connection_error)

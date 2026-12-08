@@ -43,12 +43,18 @@ def routes(config,bars,features,quote,policy,account):
     if quote['bid']<=stop or quote.get('low') is not None and quote['low']<=stop:
         reasons.append('ROLLING_STOP_ALREADY_BREACHED_THIS_SESSION')
     funding=min(float(account.get('available_cash_twd',0)),policy['capital_twd']*policy['allocation_fraction'])
+    replacement=account.get('order_replan') or {}
+    held=int(account.get('held_qty',0))
+    existing_risk=(float(account.get('risk_by_stop',{}).get(str(float(stop))))
+                   if held and str(float(stop)) in account.get('risk_by_stop',{}) else 0 if not held else None)
+    if existing_risk is None:reasons.append('EXISTING_POSITION_RISK_UNKNOWN')
+    maximum=min(999,int(funding/entry),int(replacement.get('remaining_quantity',999)))
     qty=None;e=None
-    for n in range(min(999,int(funding/entry)),0,-1):
+    for n in range(maximum,0,-1):
         candidate=economics(entry,stop,target,n,quote['ask']-quote['bid'],policy)
         reserve=max(float(account.get('minimum_fee_reserve_twd',0)),entry*n*float(account.get('buy_cash_buffer_rate',0)))
         if (max(candidate['invested_twd'],entry*n+reserve)<=funding
-                and candidate['modeled_loss_twd']<=policy['capital_twd']*policy['maximum_position_risk_fraction']):
+                and existing_risk is not None and candidate['modeled_loss_twd']+existing_risk<=policy['capital_twd']*policy['maximum_position_risk_fraction']):
             qty=n;e=candidate;break
     if e is None:
         qty=1;e=economics(entry,stop,target,qty,quote['ask']-quote['bid'],policy)
@@ -60,7 +66,7 @@ def routes(config,bars,features,quote,policy,account):
     route=dict(entry=entry,kind='ROLLING_S05_FIXED_REVIEWED_LIMIT',eligible=not reasons,
         stop=dict(price=stop,date=bars[-1]['date'],known_on=bars[-1]['date'],kind='MODELED_FOUR_PERCENT_RISK_LIMIT'),
         target=dict(price=target,date=bars[-1]['date'],known_on=bars[-1]['date'],kind='MODELED_EIGHT_PERCENT_NOT_OBSERVED_RESISTANCE'),
-        economics=e,blockers=sorted(set(reasons)),existing_modeled_risk_twd=0,
+        economics=e,blockers=sorted(set(reasons)),existing_modeled_risk_twd=existing_risk,
         allocation_remaining_twd=funding,target_required_return=target/entry-1,
         target_distance_atr=(target-entry)/features['atr14'],waiting_for='RESEARCH_AND_EXECUTION_DATA',
         plan_revision=config['version'],plan_config_sha256=config['sha256'],
