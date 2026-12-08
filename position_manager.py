@@ -25,6 +25,7 @@ def plan_request(candidate, account, previous=None):
     schema = object_schema(dict(
         symbol=dict(type='string'),
         action=dict(type='string',enum=['HOLD','SELL','TAKE_PROFIT_ORDER','CANCEL_EXIT_AND_REVIEW','RESEARCH_ADD']),
+        exit_intent=dict(type='string',enum=['NONE','PROFIT','RISK']),
         sell_quantity=dict(type='integer',minimum=0,maximum=999),
         confidence=dict(type='number',minimum=0,maximum=1),
         reason=dict(type='string'),
@@ -34,6 +35,8 @@ def plan_request(candidate, account, previous=None):
     instructions = '''你是持倉管理子代理，每次只負責輸入的一檔 AI 持倉，其他代理繼續尋找新股票。
 用最新可成交零股買價、成本、原計畫、完成日線和真實觀測，決定續抱、賣出、預掛停利或研究加倉。
 intraday_evidence.minute_bars 若存在，是已收到的非試撮零股成交彙整；observations／market_history 是抽樣快照，不是完整分鐘K。缺分鐘未補值，來源覆蓋未認證完整。information_trace 說明來源空欄位或系統缺口，不能概括聲稱市場沒有資訊。
+exit_intent 必須明確區分：PROFIT 表示以獲利退出，RISK 表示因具體風險接受虧損退出，其他動作填 NONE。
+TAKE_PROFIT_ORDER 必須填 PROFIT；SELL 填 PROFIT 或 RISK。不得因獲利退出在更新報價後轉虧，就沿用舊核准當作風險退出；須重新研究與複核。
 只要扣除雙邊費用與賣出稅後仍有正收益，且已有具體回落、近端壓力或動能轉弱證據，
 可提前賣出，不必等原目標；單次跌價不等於已形成轉折。不要把普通交易 K 線當成零股成交證明。
 風險退出可虧損；max_sell_qty=0、人工持股、未知成本或未結單不可冒充可獲利成交。
@@ -88,6 +91,10 @@ def validate_plan(plan, candidate):
             set(plan['required_data'])-{'LIVE_ODDLOT','DAILY_STRUCTURE','RECENT_OBSERVATIONS'}):
         raise ValueError('INVALID_POSITION_DATA_REQUIREMENTS')
     plan['required_data'] = list(dict.fromkeys(['LIVE_ODDLOT',*plan['required_data']]))
+    from opportunity_flow.exit_contract import freeze
+    from profit_exit import policy as profit_exit_policy
+    contract=freeze(candidate,plan,minimum_net_profit_twd=profit_exit_policy()['minimum_net_profit_twd'])
+    plan['exit_intent']=contract['intent']
     return plan
 
 

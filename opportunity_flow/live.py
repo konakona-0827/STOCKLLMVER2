@@ -105,6 +105,7 @@ class LiveCoordinator:
                 errors=self.snapshot.get('errors',[]),**extra)
             modular=getattr(self.runtime,'modular_strategy',None)
             if modular is not None:status['modular_strategy']=modular.status
+            if getattr(self.runtime,'rolling_plan',None):status['rolling_plan']=self.runtime.rolling_plan
             if self.symbol_rotation is not None:
                 status['quote_rotation']=self.symbol_rotation.coverage(datetime.now(TAIPEI))
             save(self.state/'live_status.json',status)

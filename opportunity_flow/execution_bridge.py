@@ -68,6 +68,8 @@ def validate_buy(candidate,quote,snapshot,context,p,at,*,planned_limits=False,su
     if context.get('pending_execution') or context.get('trading_enabled') is False or context.get('buy_block_reason'):
         raise ValueError(context.get('buy_block_reason') or 'PENDING_ORDER_OR_AI_DISABLED')
     if packet['policy']!=p:raise ValueError('EXECUTION_POLICY_CHANGED')
+    if original.get('rolling_plan')!=context.get('rolling_plan'):
+        raise ValueError('ROLLING_PLAN_CHANGED_REQUIRES_NEW_RESEARCH')
     q,error=validate_quote(quote,packet['symbol'],packet['exchange'],at,p['quote_max_age_seconds'])
     if error:raise ValueError(error)
     if quote.get('source_market_number')!={'TWSE':5,'TPEX':6}[packet['exchange']]:
@@ -86,6 +88,12 @@ def validate_buy(candidate,quote,snapshot,context,p,at,*,planned_limits=False,su
         raise ValueError('COMPANY_EVENT_EVIDENCE_STALE')
     route=next((r for r in packet['evidence'][2]['facts'] if r['route_id']==route_id and r['eligible']),None)
     if not route:raise ValueError('REVIEWED_ROUTE_NOT_ELIGIBLE')
+    if route.get('plan_revision'):
+        from .rolling_plan import guard as rolling_guard
+        daily=next(e['facts'] for e in packet['evidence'] if e['evidence_id']=='E_DAILY_HISTORY')
+        bars=[dict(zip(daily['columns'],row)) for row in daily['rows']]
+        problems=rolling_guard(original['rolling_plan'],bars,q)
+        if problems:raise ValueError(problems[0])
     market_problem=plan_quote_problem(route,q)
     if market_problem:raise ValueError(market_problem)
     if not planned_limits and q['ask']>route['entry']:raise ValueError('WAITING_FOR_REVIEWED_ENTRY')
@@ -149,9 +157,12 @@ def validate_sell(candidate,previous,decision,p,at):
         raise ValueError('SELL_EXCEEDS_FRESH_SELLABLE_QUANTITY')
     if candidate.get('ai_cost_basis')!=previous.get('ai_cost_basis'):
         raise ValueError('SELL_COST_BASIS_CHANGED_DURING_REVIEW')
+    from .exit_contract import validate as validate_exit_contract
+    validate_exit_contract(previous,candidate,decision,
+        minimum_commission_twd=p['minimum_commission_twd'])
     old=previous.get('exit_context') or {};new=candidate.get('exit_context') or {}
     profit_only=bool(old.get('triggers')) and all(t.startswith('POSITIVE_NET_PROFIT') or t=='ORIGINAL_TARGET_REACHED' for t in old['triggers'])
-    if profit_only:
+    if profit_only and not previous.get('flow_exit_contract'):
         pnl=(new.get('economics') or {}).get('estimated_realized_pnl_twd')
         if pnl is None or pnl<=0:raise ValueError('PROFIT_EXIT_CHANGED_REQUIRES_NEW_REVIEW')
 
@@ -278,7 +289,7 @@ class ExecutionBridge:
             candidates=[candidate]
         session=stamp(self.now()).date().isoformat()
         key=digest([session,[{k:c.get(k) for k in ('symbol','paper_position','max_sell_qty','ai_cost_basis','buy_plans','user_handoff','pending_exit','company_disclosures')}|
-            dict(exit_triggers=(c.get('exit_context') or {}).get('triggers',[]))|
+            dict(exit_contract_version='exit-intent-v1',exit_triggers=(c.get('exit_context') or {}).get('triggers',[]))|
             dict(modular_exit={k:exit_signal[k] for k in ('skill','version','quantity')} if exit_signal else None)|
             dict(price_band=math.floor(math.log(c['last_price'])/math.log(1.003))) for c in candidates]])
         ledger=Ledger(self.state)
@@ -308,6 +319,14 @@ class ExecutionBridge:
                     reason=redact(str(plan.get('reason') or ''))[:600] or None,
                     cached=cached, evaluated_at=(datetime.fromtimestamp(saved['updated'],TAIPEI).isoformat()
                                                   if cached else self.now().isoformat()))
+        from .exit_contract import freeze as freeze_exit_contract
+        from profit_exit import policy as profit_exit_policy
+        # Reattach the frozen intent on cache hits too. The versioned cache key
+        # above prevents old plans without an intent from bypassing this contract.
+        for c in candidates:
+            plan=next((p for p in response.get('management_plans',[]) if p['symbol']==c['symbol']),None)
+            if plan:
+                freeze_exit_contract(c,plan,minimum_net_profit_twd=profit_exit_policy()['minimum_net_profit_twd'])
         blocked.extend(dict(symbol=e['symbol'],reason='POSITION_MODEL_ERROR:'+e['error']) for e in response.get('errors',[]))
         for cancellation in response.get('cancellations',[]):
             reports.append(runtime.cancel_exit(cancellation['decision_id']))

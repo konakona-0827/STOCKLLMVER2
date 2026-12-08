@@ -218,7 +218,10 @@ def build(symbol, dataset, at, p, raw_quote=None, event=None, account=None):
         from .modular_strategy import entry_budget
         cap=entry_budget(p,modular)
         routing_account=dict(account,available_cash_twd=min(float(account['available_cash_twd']),cap))
-    scenarios = routes(bars, f, q, p,price_reference,routing_account)
+    from .rolling_plan import applies as rolling_applies,routes as rolling_routes
+    rolling=(account or {}).get('rolling_plan')
+    scenarios = (rolling_routes(rolling,bars,f,q,p,routing_account) if q and rolling_applies(rolling,modular)
+                 else routes(bars, f, q, p,price_reference,routing_account))
     # Data availability and trade economics are explicit, separate dimensions.
     eligible = [r for r in scenarios if r["eligible"]]
     base.update(state="REVIEW_PENDING" if eligible else "ECONOMIC_BLOCKED",

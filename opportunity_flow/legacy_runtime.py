@@ -46,6 +46,8 @@ class LegacyRuntime:
         self.production_skill=load_profile()
         from .modular_strategy import LiveStrategy
         self.modular_strategy=LiveStrategy()
+        from .rolling_plan import load as load_rolling_plan
+        self.rolling_plan=load_rolling_plan(selected)
         self.operation_lock=threading.RLock()
         if not read_only:
             from .fees import fee_status,correct_legacy_capital_fee
@@ -251,6 +253,7 @@ class LegacyRuntime:
                 buy_cash_buffer_rate=float(self.config.buy_cash_buffer_rate),checked_at=snapshot.get('checked_at'))
             if modular is not None:
                 context[symbol]['modular_strategy']=modular.entry(symbol,dataset,quotes.get(symbol),now,int(held.get(symbol,0)))
+            if getattr(self,'rolling_plan',None):context[symbol]['rolling_plan']=self.rolling_plan
         return context
 
     def configure_position(self,symbol,quantity,unit_cost=None):
@@ -333,7 +336,12 @@ class LegacyRuntime:
             if self.stopped():break
             try:
                 exit_signal=c.get('modular_exit')
-                if exit_signal:
+                from execution.exit_cancel import reprice_review_needed
+                if reprice_review_needed(c.get('pending_exit'),c,datetime.now(TAIPEI)):
+                    plan=validate_plan(dict(symbol=c['symbol'],action='CANCEL_EXIT_AND_REVIEW',exit_intent='NONE',
+                        sell_quantity=0,confidence=0,reason='本系統即時退出單已等待至少60秒，最新有效買價低於原限價；先撤單，待券商確認後重審剩餘股數。',
+                        next_review_seconds=60,watch_above=None,watch_below=None,required_data=['LIVE_ODDLOT']),c)
+                elif exit_signal:
                     plan=validate_plan(dict(symbol=c['symbol'],action='SELL',sell_quantity=exit_signal['quantity'],
                         confidence=0,reason='S01 盤中漲幅超過門檻且未達券商漲停價',next_review_seconds=60,
                         watch_above=None,watch_below=None,required_data=['LIVE_ODDLOT']),c)
