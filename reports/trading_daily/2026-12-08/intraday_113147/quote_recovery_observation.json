@@ -1,0 +1,72 @@
+{
+  "observed_at": "2026-12-08T11:33:47.782048+08:00",
+  "core_cutoff": "2026-12-08T11:31:47.599476+08:00",
+  "events": [
+    {
+      "at": "2026-12-08T06:03:06.453252+08:00",
+      "kind": "CAPITAL_QUOTE_CONNECTION",
+      "code": {
+        "return_code": 0
+      }
+    },
+    {
+      "at": "2026-12-08T08:30:24.060419+08:00",
+      "kind": "CAPITAL_FLOW_MONITOR_RESET",
+      "code": {
+        "reason": "TRADING_DATE_CHANGED"
+      }
+    },
+    {
+      "at": "2026-12-08T08:30:24.088500+08:00",
+      "kind": "CAPITAL_LEAVE_MONITOR_FAILED",
+      "code": {
+        "return_code": 9999
+      }
+    },
+    {
+      "at": "2026-12-08T08:30:24.118879+08:00",
+      "kind": "CAPITAL_QUOTE_CONNECTION",
+      "code": {
+        "return_code": 0
+      }
+    },
+    {
+      "at": "2026-12-08T08:30:31.498498+08:00",
+      "kind": "CAPITAL_QUOTE_CONNECTION",
+      "code": {
+        "return_code": 0
+      }
+    },
+    {
+      "at": "2026-12-08T08:30:43.940017+08:00",
+      "kind": "CAPITAL_REPLY_READY_AFTER_QUOTES",
+      "code": {
+        "ready": true,
+        "reply_state": 1,
+        "action": "REUSE"
+      }
+    }
+  ],
+  "rotation": {
+    "universe_size": 11,
+    "attempted_symbols": 11,
+    "valid_seen_symbols": 10,
+    "never_attempted": 0,
+    "checked_at": "2026-12-08T11:32:36.902721+08:00",
+    "order_permission": false
+  },
+  "native_quote_counters": {
+    "stock_records": 5914,
+    "bstr_freed": 17742,
+    "bstr_bytes_freed": 90660,
+    "sta_waits": 300100,
+    "monitor_enters": 2,
+    "monitor_leaves": 0,
+    "stock_unsubscribes": 738,
+    "tick_unsubscribes": 2674
+  },
+  "host_quote_feed_blocked": false,
+  "leave_monitor_rc9999_count": 1,
+  "assessment": "One date-change LeaveMonitor=9999 was followed by connection return code 0 and later dated non-trial LIVE broker quotes. Preopen trial-only quotes are not proof of an ongoing outage. No claim that rollover recovery is permanently fixed.",
+  "scope": "Events filtered to cutoff; rotation and host diagnostics read later. No broker query or process restart by this snapshot."
+}

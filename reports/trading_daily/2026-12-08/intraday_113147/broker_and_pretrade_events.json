@@ -1,0 +1,39 @@
+{
+  "observed_at": "2026-12-08T11:31:53.316400+08:00",
+  "cutoff": "2026-12-08T11:31:47.599476+08:00",
+  "events": [
+    {
+      "at": "2026-12-08T06:03:34.508640+08:00",
+      "kind": "BROKER_READ_ERROR",
+      "error": "TimeoutError: BROKER_READ_DEADLINE_EXCEEDED:health:RESTART_REQUIRED"
+    },
+    {
+      "at": "2026-12-08T06:05:21.253425+08:00",
+      "kind": "BROKER_READ_RECOVERED",
+      "checked_at": "2026-12-08T06:04:34+08:00"
+    },
+    {
+      "at": "2026-12-08T09:05:39.199021+08:00",
+      "kind": "PRETRADE_REVIEW_RESULT",
+      "status": "VALID",
+      "decisions": [
+        {
+          "symbol": "3707",
+          "decision": "SELL"
+        }
+      ],
+      "reviews": [
+        {
+          "symbol": "3707",
+          "approved": true,
+          "reason": "原買進計畫的失效價為49.85元；12月7日完成日線最低46.25元、收盤46.8元，已明確跌破。45.85元賣出限價與目前零股買價相符，12股AI持股均已核實可賣。依既定費稅取整規則，賣出淨額547.2元、估計已實現損失89.8元，與computed_checks一致；此單屬原計畫失效後控管虧損。"
+        }
+      ]
+    }
+  ],
+  "counts": {
+    "BROKER_READ_ERROR": 1,
+    "BROKER_READ_RECOVERED": 1,
+    "PRETRADE_REVIEW_RESULT": 1
+  }
+}
