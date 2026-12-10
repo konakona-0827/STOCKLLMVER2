@@ -1,0 +1,32 @@
+{
+  "observed_at": "2026-12-10T11:29:55.296142+08:00",
+  "order_management": {
+    "version": "order-cycle-v1",
+    "enabled": true,
+    "check_seconds": 30,
+    "position_check_seconds": 60,
+    "buy_review_seconds": 180,
+    "sell_review_seconds": 60,
+    "profit_order_review_seconds": 300,
+    "agent_retry_seconds": 60,
+    "max_replacements_per_chain": 3,
+    "minimum_profit_exit_twd": 10,
+    "desired_profit_risk_multiple": 1.0,
+    "stop_on_session_low": true
+  },
+  "rolling_plan": {
+    "version": "rolling-plan-20261207-v1",
+    "enabled": true,
+    "applies_skills": [
+      "S05"
+    ],
+    "stop_fraction": 0.04,
+    "target_fraction": 0.08,
+    "maximum_entry_extension": 0.04,
+    "minimum_entry_extension": -0.03,
+    "maximum_return_5d": 0.25,
+    "require_prior_low": true,
+    "evidence_scope": "DEC1_DEC7_DAILY_SCENARIO_RESEARCH_NOT_VERIFIED_LIVE_PROFIT"
+  },
+  "scope": "Read-only effective configuration, not proof of a completed order."
+}
