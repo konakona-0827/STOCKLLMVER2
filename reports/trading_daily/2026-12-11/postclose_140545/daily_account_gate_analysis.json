@@ -1,0 +1,115 @@
+{
+  "core_cutoff": "2026-12-11T14:05:45.555705+08:00",
+  "failed_distinct_observations": 3,
+  "saved_account_age_over_120_observations": 2,
+  "unverified_acceptance_with_saved_age_at_most_120_observations": 1,
+  "observed_sequences": [
+    {
+      "initial": {
+        "taiwan_at": "2026-12-11T08:59:53.199349+08:00",
+        "runtime_state": "AUTOMATION_ACTIVE",
+        "runtime_source": "3e81a997b71cb96c98ad74cd2e8f5b133a9a6443",
+        "source_matches": true,
+        "supervisor_pid": 25056,
+        "runtime_pid": 9816,
+        "account_checked_at": "2026-12-11T08:57:50+08:00",
+        "account_age_seconds": 123.2,
+        "current_account_verified": false,
+        "issues": [
+          "ACCOUNT_UNVERIFIED_OR_STALE"
+        ]
+      },
+      "first_later_verified_observation": {
+        "taiwan_at": "2026-12-11T09:00:35.864995+08:00",
+        "runtime_state": "AUTOMATION_ACTIVE",
+        "runtime_source": "3e81a997b71cb96c98ad74cd2e8f5b133a9a6443",
+        "source_matches": true,
+        "supervisor_pid": 25056,
+        "runtime_pid": 9816,
+        "account_checked_at": "2026-12-11T08:59:36+08:00",
+        "account_age_seconds": 59.9,
+        "current_account_verified": true,
+        "issues": []
+      }
+    },
+    {
+      "initial": {
+        "taiwan_at": "2026-12-11T09:56:51.593815+08:00",
+        "runtime_state": "AWAITING_FRESH_ACCOUNT",
+        "runtime_source": "3e81a997b71cb96c98ad74cd2e8f5b133a9a6443",
+        "source_matches": true,
+        "supervisor_pid": 25056,
+        "runtime_pid": 9816,
+        "account_checked_at": "2026-12-11T09:56:27+08:00",
+        "account_age_seconds": 24.6,
+        "current_account_verified": false,
+        "issues": [
+          "ACCOUNT_UNVERIFIED_OR_STALE"
+        ]
+      },
+      "first_later_verified_observation": {
+        "taiwan_at": "2026-12-11T09:57:37.350225+08:00",
+        "runtime_state": "AUTOMATION_ACTIVE",
+        "runtime_source": "3e81a997b71cb96c98ad74cd2e8f5b133a9a6443",
+        "source_matches": true,
+        "supervisor_pid": 25056,
+        "runtime_pid": 9816,
+        "account_checked_at": "2026-12-11T09:56:27+08:00",
+        "account_age_seconds": 70.4,
+        "current_account_verified": true,
+        "issues": []
+      }
+    },
+    {
+      "initial": {
+        "taiwan_at": "2026-12-11T13:00:55.625894+08:00",
+        "runtime_state": "AWAITING_FRESH_ACCOUNT",
+        "runtime_source": "3e81a997b71cb96c98ad74cd2e8f5b133a9a6443",
+        "source_matches": true,
+        "supervisor_pid": 25056,
+        "runtime_pid": 9816,
+        "account_checked_at": "2026-12-11T12:58:48+08:00",
+        "account_age_seconds": 127.6,
+        "current_account_verified": false,
+        "issues": [
+          "ACCOUNT_UNVERIFIED_OR_STALE"
+        ]
+      },
+      "first_later_verified_observation": {
+        "taiwan_at": "2026-12-11T13:01:41.403433+08:00",
+        "runtime_state": "AUTOMATION_ACTIVE",
+        "runtime_source": "3e81a997b71cb96c98ad74cd2e8f5b133a9a6443",
+        "source_matches": true,
+        "supervisor_pid": 25056,
+        "runtime_pid": 9816,
+        "account_checked_at": "2026-12-11T13:00:35+08:00",
+        "account_age_seconds": 66.4,
+        "current_account_verified": true,
+        "issues": []
+      }
+    }
+  ],
+  "archived_intraday_probe": {
+    "trigger_at": "2026-12-11T03:33:31.789Z",
+    "initial_probe_state": "AWAITING_FRESH_ACCOUNT",
+    "initial_probe_failed_checks": [
+      "fresh_account_reconciled",
+      "automatic_execution_enabled"
+    ],
+    "initial_probe_exact_observed_at": "UNKNOWN_NOT_CAPTURED_BY_FIRST_PROBE",
+    "subsequent_probe_at": "2026-12-11T11:34:08.098951+08:00",
+    "subsequent_state": "AUTOMATION_ACTIVE",
+    "subsequent_checks": {
+      "startup_verified": true,
+      "current_process_heartbeat": true,
+      "running_version_verified": true,
+      "fresh_account_reconciled": true,
+      "watch_loop_running": true,
+      "automatic_execution_enabled": true,
+      "research_cycle_observed": true
+    },
+    "scope": "Initial unfavorable tool observation retained separately; do not overwrite it with later recovery or infer full-day unavailability."
+  },
+  "root_cause": "UNKNOWN_NOT_MODIFIED_BY_REPORT",
+  "scope": "Observed samples and later verification, not continuous outage durations. New account snapshots and runtime acceptance audits are separate non-atomic reads. No attribution of zero orders or missed profit to these observations. No additional broker calls or restart."
+}
