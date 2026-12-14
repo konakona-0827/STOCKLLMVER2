@@ -339,12 +339,28 @@ class LegacyRuntime:
         skill=getattr(self,'production_skill',None) or load_profile()
         request=skill.request(request,role)
         ledger=Ledger(self.output.parent)
+        from ai_providers import run_chain,strategy_pretrade,STRATEGY_SOURCE
+        def via_codex(settings):
+            return CodexClient(timeout=180).responses.create(**request),dict(runtime='codex-cli',billing_source='chatgpt-plan',model=self.model)
+        def via_claude(settings):
+            from claude_cli import ClaudeClient
+            return (ClaudeClient(model=settings['claude_model'],timeout=180).responses.create(**request),
+                    dict(runtime='claude-code-cli',billing_source='claude-plan',model='claude:'+settings['claude_model']))
+        def via_strategy(settings):
+            from types import SimpleNamespace
+            usage=dict(input_tokens=0,output_tokens=0,total_tokens=0)
+            return (SimpleNamespace(output_text=strategy_pretrade(request),usage=SimpleNamespace(model_dump=lambda:dict(usage))),
+                    dict(runtime='strategy-only',billing_source='none',model='strategy-only',decision_source=STRATEGY_SOURCE))
+        attempts=dict(codex=via_codex,claude=via_claude)
+        if role=='pretrade':attempts['strategy']=via_strategy  # exits have no deterministic reviewer
         try:
-            response=CodexClient(timeout=180).responses.create(**request)
+            provider,(response,meta),skipped=run_chain(attempts,stopped=self.stopped)
             skill.verify()
             usage=response.usage.model_dump()
-            detail=dict(usage=usage,elapsed_seconds=time.monotonic()-began,model=self.model,
-                        validation_phase='TRANSPORT_ONLY',trading_skill=skill.metadata,prompt_sha256=digest(request),stage=role)
+            detail=dict(usage=usage,elapsed_seconds=time.monotonic()-began,model=meta['model'],provider=provider,
+                        fallback_errors=skipped,validation_phase='TRANSPORT_ONLY',trading_skill=skill.metadata,
+                        prompt_sha256=digest(request),stage=role)
+            if meta.get('decision_source'):detail['decision_source']=meta['decision_source']
             if role=='pretrade':
                 try:
                     answer=json.loads(response.output_text)
@@ -352,9 +368,11 @@ class LegacyRuntime:
                     detail['answer']=dict(reviews=review_evidence_rows(rows)) if isinstance(rows,list) else None
                 except (ValueError,TypeError,AttributeError):detail['answer_error']='INVALID_REVIEW_JSON'
             ledger.call(datetime.now(TAIPEI).isoformat(),role,'VALID',detail)
-            return response.output_text,dict(runtime='codex-cli',billing_source='chatgpt-plan',api_fallback=False,usage=usage)
+            return response.output_text,dict(runtime=meta['runtime'],billing_source=meta['billing_source'],api_fallback=False,
+                                             usage=usage,provider=provider,fallback_errors=skipped,**({'decision_source':meta['decision_source']} if meta.get('decision_source') else {}))
         except Exception as exc:
-            ledger.call(datetime.now(TAIPEI).isoformat(),role,'ERROR',dict(usage=None,error=type(exc).__name__,trading_skill=skill.metadata))
+            ledger.call(datetime.now(TAIPEI).isoformat(),role,'ERROR',dict(usage=None,error=type(exc).__name__,
+                        error_detail=str(exc)[:400] if str(exc).startswith(('ALL_AI_PROVIDERS_FAILED','USER_STOPPED')) else None,trading_skill=skill.metadata))
             raise
         finally:ledger.close()
 

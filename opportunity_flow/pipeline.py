@@ -7,7 +7,7 @@ import time
 from .common import digest, save, stamp
 from .engine import build,economics
 from .data import plan_quote_problem
-from .review import CodexRunner, combine, validate
+from .review import ReviewRunner, combine, validate
 from .state import Ledger
 from .skill_profile import load_profile
 from .decision_quality import KNOWN_EVENT_RISKS,summarize
@@ -121,7 +121,7 @@ def run_cycle(dataset,at,p,state_folder,quotes=None,events=None,runner=None,use_
                 pending.append(c)
         calls=[]
         if use_llm and pending:
-            runner=runner or CodexRunner(p["model"],p["model_timeout_seconds"])
+            runner=runner or ReviewRunner(p["model"],p["model_timeout_seconds"])
             size=p["model_batch_size"]
             for start in range(0,len(pending),size):
                 batch=[c for c in pending[start:start+size] if ledger.claim(c["review_key"],now,p)]
@@ -129,6 +129,7 @@ def run_cycle(dataset,at,p,state_folder,quotes=None,events=None,runner=None,use_
                     continue
                 packets=[c["packet"] for c in batch]
                 answers={}
+                providers={}
                 error=None
                 for role in ("researcher","challenger"):
                     began=time.monotonic()
@@ -136,6 +137,7 @@ def run_cycle(dataset,at,p,state_folder,quotes=None,events=None,runner=None,use_
                     try:
                         result=runner(packets,role)
                         answers[role]=validate(result["answer"],packets,role)
+                        providers[role]=result.get("provider","codex")
                         call=dict(role=role,status="VALID",symbols=[c["symbol"] for c in batch],**result)
                     except Exception as exc:
                         error=type(exc).__name__+":"+str(exc).split("\n")[0][:180]
@@ -155,7 +157,8 @@ def run_cycle(dataset,at,p,state_folder,quotes=None,events=None,runner=None,use_
                     else:
                         pid=c["packet"]["packet_id"]
                         result=dict(packet=c["packet"],researcher=answers["researcher"][pid],challenger=answers["challenger"][pid],
-                            reviewed_at=(at+timedelta(seconds=time.monotonic()-started)).isoformat(),trading_skill=load_profile().metadata)
+                            reviewed_at=(at+timedelta(seconds=time.monotonic()-started)).isoformat(),trading_skill=load_profile().metadata,
+                            review_providers=dict(providers))
                         ledger.finish(key,"VALID",now,result)
                         c.update(review=result,review_source="NEW_MATERIAL_FACTS")
                 if error:

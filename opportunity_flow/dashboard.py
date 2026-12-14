@@ -43,6 +43,8 @@ class FlowDashboard(Dashboard):
         self.action_buttons['設定持倉'].configure(text='持股歸屬／轉交 AI')
         self.action_buttons['開啟最近分析資料夾'].configure(text='開啟 FLOW 紀錄')
         self.strategy_button.configure(text='流程／費用',command=self.show_flow_policy)
+        self.ai_order_button=ttk.Button(self.strategy_button.master,text='AI 順序',command=self.show_ai_order)
+        self.ai_order_button.pack(side='left',padx=4,ipady=3,after=self.strategy_button)
         self.mode_selector.configure(state='disabled');self.mode_selector.pack_forget()
         self.notebook.tab(self.top_tree.master,text='型態與候選排序')
         self.notebook.tab(self.union_tree.master,text='研究判斷清單')
@@ -115,6 +117,7 @@ class FlowDashboard(Dashboard):
             self.paper_capital_button.configure(state='disabled');self.daily_limit_button.configure(state='disabled')
             self.minimum_balance_button.configure(state='disabled')
             self.action_buttons['設定持倉'].configure(state='disabled')
+            self.ai_order_button.configure(state='disabled')
         self.flow_ready=True;self.refresh()
         if start:root.after(0,self.start_auto)
 
@@ -506,6 +509,53 @@ class FlowDashboard(Dashboard):
         scroll=ttk.Scrollbar(window,orient='vertical',command=text.yview);text.configure(yscrollcommand=scroll.set)
         scroll.pack(side='right',fill='y');text.pack(fill='both',expand=True);text.insert('1.0',content);text.configure(state='disabled')
         return window
+
+    def show_ai_order(self):
+        """Let the user choose the review fallback order without restarting FLOW."""
+        import ai_providers as ai
+        root=self.service.account_root
+        current=ai.load_settings(root)
+        labels={name:text for name,text in ai.PROVIDERS.items()};none='（不使用）'
+        by_label={text:name for name,text in labels.items()}
+        window=tk.Toplevel(self.root);window.title('AI 審查順序');window.transient(self.root);window.resizable(False,False)
+        body=ttk.Frame(window,padding=14);body.pack(fill='both',expand=True)
+        ttk.Label(body,justify='left',wraplength=520,text=(
+            '研究、下單前複核與持股退出複核依此順序呼叫；前一個失敗或額度用完（自動冷卻 30 分鐘）才改用下一個。'
+            '設定立即生效，不需重啟 FLOW。純策略只能放最後，只用於入場研究與下單前複核；持股退出複核不使用純策略。'
+            )).grid(row=0,column=0,columnspan=2,sticky='w',pady=(0,10))
+        slots=[]
+        for index in range(len(labels)):
+            ttk.Label(body,text=f'第 {index+1} 順位').grid(row=index+1,column=0,sticky='w',pady=3)
+            value=tk.StringVar(value=labels[current['order'][index]] if index<len(current['order']) else none)
+            ttk.Combobox(body,textvariable=value,state='readonly',width=34,values=(*labels.values(),none)).grid(row=index+1,column=1,sticky='w',pady=3)
+            slots.append(value)
+        ttk.Label(body,text='Claude 模型').grid(row=len(labels)+1,column=0,sticky='w',pady=(10,3))
+        model=tk.StringVar(value=current['claude_model'])
+        ttk.Combobox(body,textvariable=model,state='readonly',width=12,values=ai.CLAUDE_MODELS).grid(row=len(labels)+1,column=1,sticky='w',pady=(10,3))
+        note='目前：'+ai.describe(current)+('　（設定檔無法讀取，暫用安全預設）' if current.get('settings_error') else '')
+        ttk.Label(body,text=note,foreground='#555').grid(row=len(labels)+2,column=0,columnspan=2,sticky='w',pady=(8,0))
+        def save():
+            chosen=[v.get() for v in slots]
+            if none in chosen and any(v!=none for v in chosen[chosen.index(none):]):
+                messagebox.showerror('AI 審查順序','順位中間不能留空。',parent=window);return
+            order=[by_label[v] for v in chosen if v!=none]
+            try:settings=ai.normalize(dict(version=1,order=order,claude_model=model.get()))
+            except ValueError as exc:
+                text={'AI_PROVIDER_ORDER_INVALID':'至少選一個，且不能重複。','STRATEGY_FALLBACK_MUST_BE_LAST':'純策略只能放在最後一個順位。'}
+                messagebox.showerror('AI 審查順序',text.get(str(exc),str(exc)),parent=window);return
+            if 'strategy' in order and 'strategy' not in current['order'] and not messagebox.askyesno('確認純策略備援',
+                    '所有 AI 都失敗時，入場研究與下單前複核會改由程式依模組策略訊號與費後／風險閘門直接決定，'
+                    '不經 AI 審查即可能送出實盤委託。確定啟用？',parent=window,default=messagebox.NO):
+                return
+            try:saved=ai.save_settings(settings,root)
+            except OSError as exc:
+                messagebox.showerror('AI 審查順序',f'無法儲存：{exc}',parent=window);return
+            window.destroy()
+            messagebox.showinfo('AI 審查順序','已儲存並立即生效：'+ai.describe(saved),parent=self.root)
+        buttons=ttk.Frame(body);buttons.grid(row=len(labels)+3,column=0,columnspan=2,sticky='e',pady=(12,0))
+        ttk.Button(buttons,text='儲存',command=save).pack(side='right',padx=4)
+        ttk.Button(buttons,text='取消',command=window.destroy).pack(side='right')
+        window.grab_set()
 
     def show_flow_policy(self):
         from .fees import fee_status

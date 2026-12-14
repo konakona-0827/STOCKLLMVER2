@@ -93,6 +93,14 @@ def verify_packet(packet):
         raise ValueError("PACKET_HASH_MISMATCH")
 
 
+def review_prompt(packets, role):
+    for p in packets:
+        verify_packet(p)
+    skill=load_profile()
+    task = RULES + "\n" + ROLE_TASKS[role]+skill.guidance(role)
+    return task + "\n" + canonical(dict(packets=packets)), skill
+
+
 class CodexRunner:
     def __init__(self, model, timeout=180,stop_event=None):
         selected = os.getenv("CODEX_CLI_PATH") or shutil.which("codex")
@@ -115,11 +123,7 @@ class CodexRunner:
         return code,out.decode('utf-8',errors='replace'),err.decode('utf-8',errors='replace')
 
     async def _run(self, packets, role):
-        for p in packets:
-            verify_packet(p)
-        skill=load_profile()
-        task = RULES + "\n" + ROLE_TASKS[role]+skill.guidance(role)
-        prompt = task + "\n" + canonical(dict(packets=packets))
+        prompt, skill = review_prompt(packets, role)
         started = time.monotonic()
         with tempfile.TemporaryDirectory(prefix="tw-opportunity-flow-",ignore_cleanup_errors=True) as tmp:
             if not self.auth_checked:
@@ -163,6 +167,51 @@ class CodexRunner:
 
     def __call__(self, packets, role):
         return asyncio.run(self._run(packets,role))
+
+
+class ReviewRunner:
+    """Walk the user's AI order (Codex, Claude Code, pure strategy) for one review."""
+    def __init__(self, model, timeout=180, stop_event=None, root=None):
+        self.model, self.timeout, self.stop_event, self.root = model, timeout, stop_event, root
+        self._codex = None
+
+    def stopped(self):
+        return self.stop_event is not None and self.stop_event.is_set()
+
+    def codex(self, packets, role):
+        if self._codex is None:
+            self._codex = CodexRunner(self.model, self.timeout, stop_event=self.stop_event)
+        return self._codex(packets, role)
+
+    def claude(self, packets, role, model):
+        from ai_providers import claude_structured_sync
+        prompt, skill = review_prompt(packets, role)
+        started = time.monotonic()
+        answer, usage = claude_structured_sync(prompt, schema(role), model, self.timeout, stop_event=self.stop_event)
+        validate(answer, packets, role)
+        skill.verify()
+        return dict(answer=answer, usage=usage, model="claude:"+model, elapsed_seconds=round(time.monotonic()-started,3),
+            trading_skill=skill.metadata, prompt_characters=len(prompt), prompt_sha256=digest(prompt),
+            prompt_version=PROMPT_VERSION, billing_source="claude-plan", additional_api_billed_usd=0)
+
+    def strategy(self, packets, role):
+        from ai_providers import STRATEGY_SOURCE, strategy_review
+        for p in packets:
+            verify_packet(p)
+        skill = load_profile()
+        answer = strategy_review(packets, role)
+        validate(answer, packets, role)
+        return dict(answer=answer, usage=dict(input_tokens=0, output_tokens=0), model="strategy-only",
+            elapsed_seconds=0.0, trading_skill=skill.metadata, prompt_version=PROMPT_VERSION,
+            decision_source=STRATEGY_SOURCE, billing_source="none", additional_api_billed_usd=0)
+
+    def __call__(self, packets, role):
+        from ai_providers import run_chain
+        name, result, skipped = run_chain(dict(
+            codex=lambda settings: self.codex(packets, role),
+            claude=lambda settings: self.claude(packets, role, settings["claude_model"]),
+            strategy=lambda settings: self.strategy(packets, role)), root=self.root, stopped=self.stopped)
+        return dict(result, provider=name, fallback_errors=skipped)
 
 
 def combine(packet, research, challenge):

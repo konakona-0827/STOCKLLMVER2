@@ -360,11 +360,11 @@ def main(argv=None,coordinator=None,external_stop=None,external_wake=None):
                         selected={c["symbol"] for c in chosen}
                         def review_job(ds=ds,at=at,observed_quotes=observed_quotes,events=events,selected=selected,
                                        account_context=account_context,p=dict(p)):
-                            from .review import CodexRunner
+                            from .review import ReviewRunner
                             if recovery is not None:observe('RESEARCH_REVIEW_STARTED',count=len(selected))
                             with live.activity.track('RESEARCH', '兩方 CLI 研究') if live is not None else nullcontext():
                                 return run_cycle(ds,at,p,args.state,observed_quotes,events,
-                                    runner=CodexRunner(p["model"],p["model_timeout_seconds"],stop_event),use_llm=True,
+                                    runner=ReviewRunner(p["model"],p["model_timeout_seconds"],stop_event),use_llm=True,
                                     diagnose_blocked=args.diagnose_blocked,review_symbols=selected,publish_latest=False,account_context=account_context,focus_only=True)
                         worker=executor.submit(review_job)
                 if live is not None:live.offer(result,ds)
