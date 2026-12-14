@@ -668,18 +668,28 @@ class CapitalReplySession:
             ) from exc
 
     def crosscheck_seq13(self, seq13: str, *, include_report9: bool = True) -> CrossCheckResult:
+        return self.order_crosschecker(include_report9=include_report9)(seq13)
+
+    def order_crosschecker(self, *, include_report9: bool = True):
+        """Capture one broker order report for a single reconciliation pass."""
         report9 = None
         if include_report9:
             try:
                 report9 = self.get_order_report9()
             except CapitalReplySessionError:
                 pass
-        return evaluate_seq13(
-            seq13,
-            replay_rows=self.snapshot.tc_rows,
-            replay_complete=self.snapshot.replay_complete,
-            get_order_report9=report9,
-        )
+        replay_rows = tuple(self.snapshot.tc_rows)
+        replay_complete = self.snapshot.replay_complete
+
+        def check(seq13: str) -> CrossCheckResult:
+            return evaluate_seq13(
+                seq13,
+                replay_rows=replay_rows,
+                replay_complete=replay_complete,
+                get_order_report9=report9,
+            )
+
+        return check
 
 
 def build_live_readonly_session_from_project(

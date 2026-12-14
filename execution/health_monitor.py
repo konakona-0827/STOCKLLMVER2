@@ -11,6 +11,7 @@ import uuid
 from decimal import Decimal
 from contextlib import closing
 from datetime import datetime
+from functools import partial
 from pathlib import Path
 
 from config import TAIPEI
@@ -117,7 +118,8 @@ def _archived_fill_evidence(path: Path, attempts: list[dict]) -> dict[str, dict]
 
     SKReply's later reconnects need not replay an older trade. The saved
     refresh snapshots are durable broker evidence, but only an exact order
-    identity, quantity and priced fill may be carried forward.
+    identity, quantity and priced fill may be carried forward. A subsequent
+    snapshot that already preserved that evidence can satisfy the lookup.
     """
     wanted = {}
     for attempt in attempts:
@@ -155,14 +157,19 @@ def _archived_fill_evidence(path: Path, attempts: list[dict]) -> dict[str, dict]
                     total = sum(int(row["quantity"]) for row in rows)
                 except (KeyError, TypeError, ValueError, ArithmeticError):
                     continue
-                if (check.get("status") == "FILL_MATCH" and
+                direct_fill = (check.get("status") == "FILL_MATCH" and
+                               int(check.get("broker_replay_filled_qty") or 0) == filled)
+                carried_fill = (
+                    check.get("status") == "ARCHIVED_BROKER_FILL_VERIFIED" and
+                    int(check.get("broker_replay_filled_qty") or 0) == 0 and
+                    int(check.get("broker_verified_filled_qty") or 0) == filled)
+                if ((direct_fill or carried_fill) and
                         check.get("broker_replay_complete") is True and
                         check.get("symbol") == attempt["symbol"] and
                         check.get("side") == attempt["side"] and
                         str(check.get("seq13")) == str(detail["seq13"]) and
                         int(check.get("ordered_qty") or 0) == int(detail.get("quantity") or 0) and
                         int(check.get("ledger_filled_qty") or 0) == filled and
-                        int(check.get("broker_replay_filled_qty") or 0) == filled and
                         valid_rows and total == filled):
                     found[decision_id] = dict(
                         fills=rows,
@@ -839,6 +846,7 @@ def run_health_check(project_root: str | Path, *, session=None,
             attempts = _read_order_keys(db_path)
             manual_ids={a['decision_id'] for a in attempts if is_manual_diagnostic(a.get('detail'))}
             archived_fills = None
+            crosscheck_order = None
             for attempt in attempts:
                 detail = attempt["detail"]
                 seq13 = detail.get("seq13")
@@ -849,7 +857,15 @@ def run_health_check(project_root: str | Path, *, session=None,
                     if report["status"] == "OK":
                         report["status"] = "WARN"
                     continue
-                try:cross = session.crosscheck_seq13(str(seq13), include_report9=True)
+                try:
+                    if crosscheck_order is None:
+                        # GetOrderReport(9) returns the entire account report.
+                        # Reuse it only within this refresh, never between refreshes.
+                        factory = getattr(type(session), 'order_crosschecker', None)
+                        crosscheck_order = (factory(session) if callable(factory)
+                                            else partial(session.crosscheck_seq13,
+                                                         include_report9=True))
+                    cross = crosscheck_order(str(seq13))
                 except Exception as exc:
                     if not is_manual_diagnostic(detail):raise
                     report.setdefault('manual_diagnostic_warnings',[]).append(dict(decision_id=attempt['decision_id'],reason=type(exc).__name__))

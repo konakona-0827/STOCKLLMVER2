@@ -17,10 +17,54 @@ from execution.execution_store import ExecutionStore
 from execution.health_monitor import (current_buy_block_reasons,
                                       persist_refresh_snapshot, run_health_check)
 from execution.broker_runtime import BrokerRuntime
+from execution.capital_reply_session import CapitalReplySession, ReplySnapshot
 from execution.models import Side
 
 
 class AtomicAndHealthTests(unittest.TestCase):
+    def test_health_fetches_account_order_report_once_per_refresh(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "config").mkdir()
+            (root / "config" / "execution_live.json").write_text(
+                json.dumps({"enabled": True, "min_available_to_buy_twd": 5000}),
+                encoding="utf-8")
+            analysis_db = root / "data" / "analysis" / "market_history.sqlite3"
+            analysis_db.parent.mkdir(parents=True)
+            with closing(sqlite3.connect(analysis_db)) as con:
+                con.execute("CREATE TABLE paper_account (account_id INTEGER, capital_limit_cents INTEGER)")
+                con.execute("INSERT INTO paper_account VALUES (1, 1000000)")
+                con.execute("CREATE TABLE positions (symbol TEXT, user_qty INTEGER, ai_managed_qty INTEGER)")
+                con.commit()
+            store = ExecutionStore(root / "data" / "execution" / "live_execution.sqlite3")
+            sequences = ("1111111111111", "2222222222222")
+            for index, seq in enumerate(sequences):
+                decision = f"D{index}"
+                detail = dict(seq13=seq, quantity=1, limit_price="100", send_return_code=0)
+                store.claim(decision, "R1", "2603", "BUY")
+                store.mark_send_pending(decision, detail)
+                store.mark_submitted(decision, detail)
+                store.finish(decision, "ACKNOWLEDGED", detail)
+            session = CapitalReplySession.__new__(CapitalReplySession)
+            session.snapshot = ReplySnapshot(replay_complete=True, tc_rows=[
+                f"opaque,TC,N,N,foo,{sequences[0]},X"])
+            session.ensure_ready = Mock(return_value=SimpleNamespace(action="REUSE"))
+            session.get_order_report9 = Mock(return_value=" ".join(sequences))
+            power = BuyingPower(True, True, Decimal("30000"), Decimal("30000"),
+                                Decimal("30000"), "raw")
+            with patch("execution.health_monitor.query_buying_power", return_value=power), patch(
+                "execution.health_monitor.query_inventory", return_value=[]), patch(
+                "execution.health_monitor.query_settlement_dues", return_value=[]), patch.object(
+                ExecutionStore, "expire_rod_orders", return_value=[]):
+                first = run_health_check(root, session=session)
+                second = run_health_check(root, session=session)
+            self.assertEqual(2, session.get_order_report9.call_count)
+            for report in (first, second):
+                by_id = {row["decision_id"]: row for row in report["broker_order_reconciliation"]}
+                self.assertEqual("NO_FILL_YET_VERIFIED", by_id["D0"]["status"])
+                self.assertEqual("FILL_UNVERIFIED", by_id["D1"]["status"])
+                self.assertEqual(0, by_id["D1"]["broker_verified_filled_qty"])
+
     def test_previous_exact_broker_fill_remains_verified_after_replay_ages_out(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
@@ -90,6 +134,22 @@ class AtomicAndHealthTests(unittest.TestCase):
             self.assertEqual("FILL_UNVERIFIED",
                              unmatched["broker_order_reconciliation"][0]["status"])
             self.assertIn("BROKER_FILL_UNVERIFIED", current_buy_block_reasons(unmatched))
+
+            carried = dict(check, status="ARCHIVED_BROKER_FILL_VERIFIED",
+                           broker_replay_filled_qty=0, broker_verified_filled_qty=10)
+            with closing(sqlite3.connect(db_path)) as con:
+                con.execute("""INSERT INTO broker_refresh_snapshots
+                    (checked_at,status,payload_json) VALUES (?,?,?)""",
+                    ("2026-10-14T12:10:00+08:00", "OK", json.dumps(dict(
+                        broker_order_reconciliation=[carried]))))
+                con.commit()
+            with patch("execution.health_monitor.query_buying_power", return_value=power), patch(
+                "execution.health_monitor.query_inventory", return_value=inventory), patch(
+                "execution.health_monitor.query_settlement_dues", return_value=[]):
+                reused = run_health_check(root, session=session)
+            self.assertEqual("ARCHIVED_BROKER_FILL_VERIFIED",
+                             reused["broker_order_reconciliation"][0]["status"])
+            self.assertEqual(10, reused["broker_order_reconciliation"][0]["broker_verified_filled_qty"])
 
     def test_missing_live_database_is_not_silently_recreated(self):
         with tempfile.TemporaryDirectory() as tmp:
