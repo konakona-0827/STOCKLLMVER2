@@ -343,7 +343,7 @@ class LegacyRuntime:
         def via_codex(settings):
             return CodexClient(timeout=180).responses.create(**request),dict(runtime='codex-cli',billing_source='chatgpt-plan',model=self.model)
         def via_claude(settings):
-            from claude_cli import ClaudeClient
+            from claude_code_transport import ClaudeClient
             return (ClaudeClient(model=settings['claude_model'],timeout=180).responses.create(**request),
                     dict(runtime='claude-code-cli',billing_source='claude-plan',model='claude:'+settings['claude_model']))
         def via_strategy(settings):
