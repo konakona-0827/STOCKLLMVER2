@@ -155,6 +155,41 @@ class ModularLiveTests(unittest.TestCase):
         self.assertNotIn('4444',self.strategy.watchlist)
         self.assertGreater(self.strategy.discovery['history_errors'].get('STALE_OR_GAPPED_HISTORY',0),0)
 
+    def test_dynamic_discovery_applies_liquidity_floor_before_quote_rotation(self):
+        from opportunity_flow.engine import build
+        dataset=deepcopy(self.case.ds)
+        bars=deepcopy(dataset['grouped']['1111'])
+        for bar in bars:
+            bar.update(symbol='4444',open=100,high=101,low=99,close=100)
+        bars[-1].update(close=110,high=111)
+        thin=deepcopy(bars)
+        for bar in thin:
+            bar.update(symbol='5555',volume=1000,turnover_twd=100000)
+        dataset['grouped']['4444']=bars
+        dataset['grouped']['5555']=thin
+        p=deepcopy(self.case.p)
+        self.strategy.refresh_candidates(dataset,self.case.now,p)
+        discovery=self.strategy.discovery
+        # Both raise the same daily signal; only the liquid one may use a quote slot.
+        self.assertIn('5555',discovery['signal_symbols'])
+        self.assertIn('4444',self.strategy.watchlist)
+        self.assertNotIn('5555',self.strategy.watchlist)
+        self.assertEqual(discovery['liquidity_screened']['5555'],'LIQUIDITY_UNKNOWN_OR_BELOW_FLOOR')
+        self.assertEqual(discovery['liquidity_floor']['minimum_average_turnover_twd'],p['minimum_average_turnover_twd'])
+        # The early filter is exactly the later build gate, not a stricter or looser copy.
+        self.assertEqual(build('5555',dataset,self.case.now,p)['state'],'SCREENED_OUT')
+        self.assertNotEqual(build('4444',dataset,self.case.now,p)['state'],'SCREENED_OUT')
+
+    def test_screened_seed_leaves_rotation_but_keeps_exit_profile(self):
+        dataset=deepcopy(self.case.ds)
+        for bar in dataset['grouped']['1111']:
+            bar.update(volume=1000,turnover_twd=100000)
+        self.strategy.refresh_candidates(dataset,self.case.now,deepcopy(self.case.p))
+        self.assertNotIn('1111',self.strategy.watchlist)
+        self.assertIn('1111',self.strategy.discovery['liquidity_screened'])
+        # Held seed positions still need S01 exits even when not quoted for entry.
+        self.assertIn('1111',self.strategy.enabled)
+
     def test_rotation_visits_candidates_beyond_first_batch(self):
         from opportunity_flow.live import quote_rotation
         rows=[dict(symbol=str(4000+i),state='MODULAR_STRATEGY_WAIT') for i in range(27)]
@@ -194,3 +229,6 @@ class ModularLiveTests(unittest.TestCase):
         self.assertFalse(batches[0]&batches[1])
         self.assertEqual(set.union(*batches),set(runtime.modular_strategy.watchlist))
         self.assertEqual(runtime.sent,[])
+        # Discovery receives the live policy so its liquidity floor matches engine.build.
+        args=runtime.modular_strategy.refresh_candidates.call_args.args
+        self.assertEqual(args[2]['minimum_average_turnover_twd'],self.case.p['minimum_average_turnover_twd'])

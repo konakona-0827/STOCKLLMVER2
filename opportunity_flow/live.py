@@ -175,7 +175,7 @@ class LiveCoordinator:
             held=[s for s,q in self.runtime.store.ai_positions().items() if q>0]
             modular=getattr(self.runtime,'modular_strategy',None)
             if modular is not None:
-                modular.refresh_candidates(dataset,datetime.now(TAIPEI))
+                modular.refresh_candidates(dataset,datetime.now(TAIPEI),self.policy)
                 rotation_key=digest([modular.version,dataset.get('manifest_sha256'),
                                      datetime.now(TAIPEI).date().isoformat(),sorted(modular.watchlist)])
                 if self.modular_rotation_key!=rotation_key:

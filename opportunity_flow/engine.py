@@ -146,6 +146,40 @@ def routes(bars, f, q, p, price_reference=None, account=None):
     return result
 
 
+def completed_history(symbol, dataset, at, p):
+    """Return (bars, None, older_gaps) or (None, reason, []) using exactly the gates build applies."""
+    at = stamp(at)
+    day = at.date().isoformat()
+    sessions = [d for d in dataset["sessions"] if d < day]
+    if not sessions:
+        return None, "COMPLETED_CALENDAR_MISSING", []
+    verified_through=dataset["manifest"].get("calendar_verified_through",dataset["manifest"].get("end",dataset["sessions"][-1]))
+    previous_calendar_day=(at.date()-timedelta(days=1)).isoformat()
+    if verified_through < previous_calendar_day:
+        return None, "CALENDAR_COVERAGE_NOT_CURRENT", []
+    required = sessions[-p["minimum_history_sessions"]:]
+    # Filtering happens before any feature, rank, level or packet is computed.
+    bars = [b for b in dataset["grouped"].get(symbol, []) if b["date"] < day][-p["history_sessions"]:]
+    errors = [e for e in dataset["errors"].get(symbol, []) if e.get("date") in required]
+    if len(required) < p["minimum_history_sessions"] or len(bars) < p["minimum_history_sessions"]:
+        return None, "INSUFFICIENT_COMPLETED_HISTORY", []
+    if errors or not set(required).issubset({b["date"] for b in bars}):
+        return None, "RECENT_HISTORY_GAP_OR_INVALID_BAR", []
+    if bars[-1]["date"] != sessions[-1] or len({b["exchange"] for b in bars}) != 1:
+        return None, "STALE_HISTORY_OR_EXCHANGE_CHANGED", []
+    older_gaps=sorted(set(sessions[-p["history_sessions"]:])-{b["date"] for b in bars})
+    if older_gaps:
+        bars=[b for b in bars if b["date"]>older_gaps[-1]]
+    if bars[-1]["volume"]<=0:
+        return None, "LATEST_SESSION_HAS_NO_TRADES", []
+    return bars, None, older_gaps
+
+
+def liquidity_ok(f, p):
+    return not (f["average_turnover_20d"] is None or f["average_turnover_20d"] < p["minimum_average_turnover_twd"]
+                or f["average_volume_20d"] < p["minimum_average_volume_shares"] or f["atr14"] <= 0)
+
+
 def build(symbol, dataset, at, p, raw_quote=None, event=None, account=None):
     at = stamp(at)
     day = at.date().isoformat()
@@ -156,32 +190,9 @@ def build(symbol, dataset, at, p, raw_quote=None, event=None, account=None):
         base['modular_strategy']=modular
         if modular['action']!='BUY':
             return dict(base,state='MODULAR_STRATEGY_WAIT',reasons=[modular['reason']])
-    if not sessions:
-        base["reasons"] = ["COMPLETED_CALENDAR_MISSING"]
-        return base
-    verified_through=dataset["manifest"].get("calendar_verified_through",dataset["manifest"].get("end",dataset["sessions"][-1]))
-    previous_calendar_day=(at.date()-timedelta(days=1)).isoformat()
-    if verified_through < previous_calendar_day:
-        base["reasons"]=["CALENDAR_COVERAGE_NOT_CURRENT"]
-        return base
-    required = sessions[-p["minimum_history_sessions"]:]
-    # Filtering happens before any feature, rank, level or packet is computed.
-    bars = [b for b in dataset["grouped"].get(symbol, []) if b["date"] < day][-p["history_sessions"]:]
-    errors = [e for e in dataset["errors"].get(symbol, []) if e.get("date") in required]
-    if len(required) < p["minimum_history_sessions"] or len(bars) < p["minimum_history_sessions"]:
-        base["reasons"] = ["INSUFFICIENT_COMPLETED_HISTORY"]
-        return base
-    if errors or not set(required).issubset({b["date"] for b in bars}):
-        base["reasons"] = ["RECENT_HISTORY_GAP_OR_INVALID_BAR"]
-        return base
-    if bars[-1]["date"] != sessions[-1] or len({b["exchange"] for b in bars}) != 1:
-        base["reasons"] = ["STALE_HISTORY_OR_EXCHANGE_CHANGED"]
-        return base
-    older_gaps=sorted(set(sessions[-p["history_sessions"]:])-{b["date"] for b in bars})
-    if older_gaps:
-        bars=[b for b in bars if b["date"]>older_gaps[-1]]
-    if bars[-1]["volume"]<=0:
-        base["reasons"]=["LATEST_SESSION_HAS_NO_TRADES"]
+    bars, history_reason, older_gaps = completed_history(symbol, dataset, at, p)
+    if history_reason:
+        base["reasons"] = [history_reason]
         return base
     exchange = bars[-1]["exchange"]
     base["exchange"] = exchange
@@ -190,8 +201,7 @@ def build(symbol, dataset, at, p, raw_quote=None, event=None, account=None):
                     ('PENDING_BROKER_ORDER' if account.get('pending_execution') else 'AI_TRADING_DISABLED')])
         return base
     f = features(bars,p["holding_sessions"])
-    if (f["average_turnover_20d"] is None or f["average_turnover_20d"] < p["minimum_average_turnover_twd"]
-            or f["average_volume_20d"] < p["minimum_average_volume_shares"] or f["atr14"] <= 0):
+    if not liquidity_ok(f, p):
         base.update(state="SCREENED_OUT", reasons=["LIQUIDITY_UNKNOWN_OR_BELOW_FLOOR"])
         return base
     q, quote_error = validate_quote(raw_quote, symbol, exchange, at, p["quote_max_age_seconds"])

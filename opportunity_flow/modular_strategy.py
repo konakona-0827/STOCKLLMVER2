@@ -60,12 +60,20 @@ class LiveStrategy:
                     active_skills={s:[k for k,v in p.items() if v['enabled']] for s,p in self.enabled.items()},
                     unavailable_skills={'S03':'FULL_MARKET_VOLUME_AND_EFFECTIVE_SHARE_CAPITAL_UNVERIFIED'})
 
-    def refresh_candidates(self, dataset, at):
-        """Find daily entry signals before requesting scarce live quotes; never approve orders."""
+    def refresh_candidates(self, dataset, at, policy=None):
+        """Find daily entry signals before requesting scarce live quotes; never approve orders.
+
+        Candidates must also pass the same history and liquidity floor that
+        engine.build applies, so symbols that would be screened out later never
+        occupy a scarce live-quote slot.
+        """
         self.verify()
         at = stamp(at)
         if self.selection['mode'] == 'FIXED' or (self._dataset is dataset and self._selection_day == at.date()):
             return
+        if policy is None:
+            from .common import policy as load_policy
+            policy = load_policy()
         hits, errors, scanned = [], Counter(), 0
         held = dict(quantity=0,sellable_quantity=0)
         for symbol in sorted(dataset['grouped']):
@@ -85,16 +93,39 @@ class LiveStrategy:
                     hits.append(symbol)
             except (ValueError,KeyError,TypeError,ArithmeticError) as exc:
                 errors[str(exc)] += 1
+        screened = {}
+        for symbol in dict.fromkeys([*hits,*self.seed_watchlist]):
+            reason = self.liquidity_reason(symbol,dataset,at,policy)
+            if reason:
+                screened[symbol] = reason
         # Stable order and a rotating quote queue prevent one unavailable symbol
-        # from excluding later signals. Seeds remain visible for comparison.
-        watchlist = tuple(dict.fromkeys([*hits,*self.seed_watchlist]))
-        enabled = {s:self.engine.profile(s) for s in watchlist}
+        # from excluding later signals. Seeds remain visible for comparison
+        # when they pass the same liquidity floor.
+        watchlist = tuple(s for s in dict.fromkeys([*hits,*self.seed_watchlist]) if s not in screened)
+        # Seed profiles stay loaded so S01 exits for held seed symbols keep working.
+        enabled = {s:self.engine.profile(s) for s in dict.fromkeys([*watchlist,*self.seed_watchlist])}
         self.watchlist,self.enabled = watchlist,enabled
         self.discovery = dict(mode=self.selection['mode'],scanned=scanned,entry_signals=len(hits),
             signal_symbols=hits,history_errors=dict(errors),evaluated_at=at.isoformat(),
+            liquidity_screened=screened,liquidity_floor=dict(
+                minimum_average_turnover_twd=policy['minimum_average_turnover_twd'],
+                minimum_average_volume_shares=policy['minimum_average_volume_shares']),
             quote_batch_size=self.selection['quote_batch_size'],scope='VERIFIED_DATASET_COMMON_STOCKS',
             order_permission=False)
         self._dataset,self._selection_day = dataset,at.date()
+
+    @staticmethod
+    def liquidity_reason(symbol, dataset, at, policy):
+        from .engine import completed_history, features, liquidity_ok
+        try:
+            bars, reason, _ = completed_history(symbol,dataset,at,policy)
+            if reason:
+                return reason
+            if not liquidity_ok(features(bars,policy['holding_sessions']),policy):
+                return 'LIQUIDITY_UNKNOWN_OR_BELOW_FLOOR'
+        except (ValueError,KeyError,TypeError,ArithmeticError,IndexError,ZeroDivisionError) as exc:
+            return 'LIQUIDITY_CHECK_FAILED:'+type(exc).__name__
+        return None
 
     def daily_features(self, symbol, dataset, at):
         at = stamp(at)
