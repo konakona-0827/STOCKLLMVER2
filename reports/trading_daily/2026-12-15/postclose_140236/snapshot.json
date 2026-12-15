@@ -1,0 +1,6454 @@
+{
+  "date": "2026-12-15",
+  "type": "POST_CLOSE_SNAPSHOT",
+  "cutoff_taipei": "2026-12-15T14:02:36.067696+08:00",
+  "cutoff_japan": "2026-12-15T15:02:36.067696+09:00",
+  "market": {
+    "status": "CONFIRMED_BY_SAME_DAY_BROKER_QUOTE_AND_HISTORY",
+    "ordinary_close_taipei": "13:30",
+    "latest_program_cycle_taipei": "2026-12-15T13:31:07.721675+08:00",
+    "actual_last_matching_time_per_instrument": "UNKNOWN",
+    "afterhours_oddlot_matching_taipei": "14:30",
+    "afterhours_matching_included": false,
+    "ordinary_source": "https://www.twse.com.tw/zh/products/system/trading.html",
+    "odd_lot_source": "https://twse-regulation.twse.com.tw/TW/law/DOC01.aspx?FLCODE=FL007115&FLNO=3"
+  },
+  "git": {
+    "branch": "codex/modular-strategy-skills",
+    "report_parent": "425b5066dd73b0b2d2a0dcccd196ecbbb7639fa8",
+    "remote_head_before_publish": "425b5066dd73b0b2d2a0dcccd196ecbbb7639fa8",
+    "intraday_snapshot_remote_verified": true,
+    "prior_report": "reports/trading_daily/2026-12-15/intraday_113156/snapshot.json"
+  },
+  "runtime": {
+    "state": "WAITING_RESEARCH_WINDOW",
+    "acceptance": {
+      "startup_verified": true,
+      "current_process_heartbeat": true,
+      "running_version_verified": true,
+      "fresh_account_reconciled": true,
+      "watch_loop_running": true,
+      "automatic_execution_enabled": true,
+      "research_cycle_observed": true
+    },
+    "supervisor_pid": 20640,
+    "trading_pid": 25024,
+    "supervisor_revision": "2fe68ae4a5cd7057b8ad41f9ce213e22145629f5",
+    "trading_revision": "2fe68ae4a5cd7057b8ad41f9ce213e22145629f5",
+    "source_verified": true,
+    "runtime_fingerprint": "27e988b6d44cb2e1158fa5955e4905b342499db2ebaef0acef5717d97ee709dc",
+    "checkout_fingerprint": "27e988b6d44cb2e1158fa5955e4905b342499db2ebaef0acef5717d97ee709dc",
+    "heartbeat_at_taipei": "2026-12-15T14:02:33.724426+08:00",
+    "heartbeat_age_seconds": 8.0,
+    "audit_at_taipei": "2026-12-15T14:02:11.509474+08:00",
+    "flags": {
+      "desired_running": true,
+      "read_only": false,
+      "executor_enabled": true,
+      "quote_feed_blocked": false
+    },
+    "runtime_diagnostics": {
+      "heartbeat_read_degraded": false,
+      "quote_feed_blocked": false,
+      "heartbeat_write_failures": 6,
+      "last_write_failed_at": "2026-12-15T02:49:47.022571+00:00",
+      "last_write_succeeded_at": "2026-12-15T06:02:08.852822+00:00"
+    },
+    "memory": {
+      "private_commit_bytes": 872243200,
+      "working_set_bytes": 205385728,
+      "system_memory_load_pct": 81,
+      "pressure_reason": null
+    },
+    "scheduler": {
+      "LastJapan": "2026-12-15T15:01:57.0000000+09:00",
+      "NextJapan": "2026-12-15T15:02:56.0000000+09:00",
+      "Result": 2147946720,
+      "Missed": 0
+    },
+    "supervisor_events": [
+      {
+        "at": "2026-12-15T01:39:44.974637+08:00",
+        "event": "FLOW_EXITED",
+        "child_pid": 18208,
+        "exit_code": 0
+      },
+      {
+        "at": "2026-12-15T01:40:08.636039+08:00",
+        "event": "FLOW_STARTED",
+        "child_pid": 25024
+      },
+      {
+        "at": "2026-12-15T01:40:18.609684+08:00",
+        "event": "HEARTBEAT_READ_UNAVAILABLE",
+        "child_pid": 25024
+      },
+      {
+        "at": "2026-12-15T01:40:44.896682+08:00",
+        "event": "HEARTBEAT_READ_RECOVERED",
+        "child_pid": 25024
+      }
+    ]
+  },
+  "account": {
+    "checked_at_taipei": "2026-12-15T14:01:35+08:00",
+    "status": "OK",
+    "inventory_checked": true,
+    "broker_inventory_verified": true,
+    "budget_status": "READY",
+    "current_buy_budget_twd": "10000",
+    "minimum_balance_twd": "5000",
+    "balance_below_floor": false,
+    "pending_buy_reserve_twd": "0",
+    "daily_buy_limit_twd": "30000",
+    "strategy_cap_twd": "10000",
+    "inventory_comparison_counts": {
+      "MATCH": 21
+    },
+    "snapshot_states": {
+      "OK": 478,
+      "ERROR": 1
+    },
+    "errors": []
+  },
+  "research": {
+    "regular_cycle_count": 181,
+    "preopen_cycle_count": 8,
+    "cycle_at_or_after_regular_close": 1,
+    "regular_cycles_since_intraday_report": 79,
+    "intraday_blocker_occurrences": {
+      "LIVE_NON_TRIAL_QUOTE_REQUIRED": 79,
+      "MODULAR_BLOCK_ENTRY": 437,
+      "MODULAR_HOLD": 181,
+      "NET_PROFIT_BELOW_FLOOR": 236,
+      "REWARD_RISK_BELOW_FLOOR": 772,
+      "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 357,
+      "CAPITAL_OR_RISK_CAP": 184,
+      "ROLLING_BELOW_PRIOR_COMPLETED_LOW": 267,
+      "ROLLING_ENTRY_EXTENSION_OUTSIDE_BAND": 158,
+      "QUOTE_STALE_OR_FUTURE": 160,
+      "ROLLING_STOP_ALREADY_BREACHED_THIS_SESSION": 20,
+      "NET_RETURN_BELOW_FLOOR": 1
+    },
+    "intraday_state_occurrences": {
+      "ECONOMIC_BLOCKED": 772,
+      "MODULAR_STRATEGY_WAIT": 857
+    },
+    "latest_regular_cycle": {
+      "at": "2026-12-15T13:29:31.810785+08:00",
+      "symbols_observed": 9,
+      "review_scope": [
+        "2207",
+        "2345",
+        "2385",
+        "2633",
+        "3023",
+        "6163",
+        "6199",
+        "7765",
+        "8016"
+      ],
+      "states": {
+        "ECONOMIC_BLOCKED": 5,
+        "MODULAR_STRATEGY_WAIT": 4
+      },
+      "blockers": {
+        "CAPITAL_OR_RISK_CAP": 1,
+        "LIVE_NON_TRIAL_QUOTE_REQUIRED": 1,
+        "MODULAR_BLOCK_ENTRY": 2,
+        "MODULAR_HOLD": 1,
+        "NET_PROFIT_BELOW_FLOOR": 2,
+        "REWARD_RISK_BELOW_FLOOR": 5,
+        "ROLLING_BELOW_PRIOR_COMPLETED_LOW": 2,
+        "ROLLING_ENTRY_EXTENSION_OUTSIDE_BAND": 1,
+        "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+      },
+      "llm_calls": 0,
+      "orders_sent": 0
+    },
+    "latest_candidates": [
+      {
+        "symbol": "2207",
+        "state": "MODULAR_STRATEGY_WAIT",
+        "reasons": [
+          "LIVE_NON_TRIAL_QUOTE_REQUIRED"
+        ],
+        "modular_strategy": {
+          "action": "BLOCK_ENTRY",
+          "reason": "LIVE_NON_TRIAL_QUOTE_REQUIRED"
+        }
+      },
+      {
+        "symbol": "2345",
+        "state": "MODULAR_STRATEGY_WAIT",
+        "reasons": [
+          "LIVE_NON_TRIAL_QUOTE_REQUIRED"
+        ],
+        "modular_strategy": {
+          "action": "BLOCK_ENTRY",
+          "reason": "LIVE_NON_TRIAL_QUOTE_REQUIRED"
+        }
+      },
+      {
+        "symbol": "2385",
+        "state": "MODULAR_STRATEGY_WAIT",
+        "reasons": [
+          "LIVE_NON_TRIAL_QUOTE_REQUIRED"
+        ],
+        "modular_strategy": {
+          "action": "BLOCK_ENTRY",
+          "reason": "LIVE_NON_TRIAL_QUOTE_REQUIRED"
+        }
+      },
+      {
+        "symbol": "2633",
+        "state": "MODULAR_STRATEGY_WAIT",
+        "reasons": [
+          "LIVE_NON_TRIAL_QUOTE_REQUIRED"
+        ],
+        "modular_strategy": {
+          "action": "BLOCK_ENTRY",
+          "reason": "LIVE_NON_TRIAL_QUOTE_REQUIRED"
+        }
+      },
+      {
+        "symbol": "3023",
+        "state": "MODULAR_STRATEGY_WAIT",
+        "reasons": [
+          "LIVE_NON_TRIAL_QUOTE_REQUIRED"
+        ],
+        "modular_strategy": {
+          "action": "BLOCK_ENTRY",
+          "reason": "LIVE_NON_TRIAL_QUOTE_REQUIRED"
+        }
+      },
+      {
+        "symbol": "6163",
+        "state": "MODULAR_STRATEGY_WAIT",
+        "reasons": [
+          "LIVE_NON_TRIAL_QUOTE_REQUIRED"
+        ],
+        "modular_strategy": {
+          "action": "BLOCK_ENTRY",
+          "reason": "LIVE_NON_TRIAL_QUOTE_REQUIRED"
+        }
+      },
+      {
+        "symbol": "6199",
+        "state": "MODULAR_STRATEGY_WAIT",
+        "reasons": [
+          "LIVE_NON_TRIAL_QUOTE_REQUIRED"
+        ],
+        "modular_strategy": {
+          "action": "BLOCK_ENTRY",
+          "reason": "LIVE_NON_TRIAL_QUOTE_REQUIRED"
+        }
+      },
+      {
+        "symbol": "7765",
+        "state": "MODULAR_STRATEGY_WAIT",
+        "reasons": [
+          "LIVE_NON_TRIAL_QUOTE_REQUIRED"
+        ],
+        "modular_strategy": {
+          "action": "BLOCK_ENTRY",
+          "reason": "LIVE_NON_TRIAL_QUOTE_REQUIRED"
+        }
+      },
+      {
+        "symbol": "8016",
+        "state": "MODULAR_STRATEGY_WAIT",
+        "reasons": [
+          "LIVE_NON_TRIAL_QUOTE_REQUIRED"
+        ],
+        "modular_strategy": {
+          "action": "BLOCK_ENTRY",
+          "reason": "LIVE_NON_TRIAL_QUOTE_REQUIRED"
+        }
+      }
+    ],
+    "latest_ready": 0,
+    "model_calls": 0,
+    "calls_by_role": {},
+    "calls": [],
+    "reviews": [],
+    "pretrade_reviews": 0,
+    "execution_snapshot_is_current_day": false,
+    "decision_path_count": 0,
+    "decision_quality": {
+      "as_of": "2026-12-15T13:31:07.721675+08:00",
+      "state_counts": {
+        "MODULAR_STRATEGY_WAIT": 9
+      },
+      "paired_research_candidates": 0,
+      "research_pending": 0,
+      "research_errors_or_backoff": 0,
+      "model_call_errors": 0
+    },
+    "regular_cycles": [
+      {
+        "at": "2026-12-15T09:01:04.675785+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 5,
+          "MODULAR_STRATEGY_WAIT": 4
+        },
+        "blockers": {
+          "LIVE_NON_TRIAL_QUOTE_REQUIRED": 2,
+          "MODULAR_BLOCK_ENTRY": 1,
+          "MODULAR_HOLD": 1,
+          "NET_PROFIT_BELOW_FLOOR": 2,
+          "REWARD_RISK_BELOW_FLOOR": 5,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 1
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T09:02:36.288922+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 6,
+          "MODULAR_STRATEGY_WAIT": 3
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "MODULAR_BLOCK_ENTRY": 2,
+          "MODULAR_HOLD": 1,
+          "NET_PROFIT_BELOW_FLOOR": 2,
+          "REWARD_RISK_BELOW_FLOOR": 6,
+          "ROLLING_BELOW_PRIOR_COMPLETED_LOW": 1,
+          "ROLLING_ENTRY_EXTENSION_OUTSIDE_BAND": 1,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T09:04:13.200572+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 6,
+          "MODULAR_STRATEGY_WAIT": 3
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "MODULAR_BLOCK_ENTRY": 2,
+          "MODULAR_HOLD": 1,
+          "NET_PROFIT_BELOW_FLOOR": 2,
+          "REWARD_RISK_BELOW_FLOOR": 6,
+          "ROLLING_BELOW_PRIOR_COMPLETED_LOW": 1,
+          "ROLLING_ENTRY_EXTENSION_OUTSIDE_BAND": 1,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T09:05:41.065509+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 6,
+          "MODULAR_STRATEGY_WAIT": 3
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "MODULAR_BLOCK_ENTRY": 2,
+          "MODULAR_HOLD": 1,
+          "NET_PROFIT_BELOW_FLOOR": 3,
+          "REWARD_RISK_BELOW_FLOOR": 6,
+          "ROLLING_BELOW_PRIOR_COMPLETED_LOW": 1,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T09:07:08.530246+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 5,
+          "MODULAR_STRATEGY_WAIT": 4
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "MODULAR_BLOCK_ENTRY": 2,
+          "MODULAR_HOLD": 1,
+          "NET_PROFIT_BELOW_FLOOR": 2,
+          "QUOTE_STALE_OR_FUTURE": 1,
+          "REWARD_RISK_BELOW_FLOOR": 5,
+          "ROLLING_BELOW_PRIOR_COMPLETED_LOW": 1,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T09:08:37.072798+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 5,
+          "MODULAR_STRATEGY_WAIT": 4
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "MODULAR_BLOCK_ENTRY": 3,
+          "MODULAR_HOLD": 1,
+          "NET_PROFIT_BELOW_FLOOR": 2,
+          "REWARD_RISK_BELOW_FLOOR": 5,
+          "ROLLING_BELOW_PRIOR_COMPLETED_LOW": 1,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T09:10:01.313120+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 5,
+          "MODULAR_STRATEGY_WAIT": 4
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "MODULAR_BLOCK_ENTRY": 3,
+          "MODULAR_HOLD": 1,
+          "NET_PROFIT_BELOW_FLOOR": 2,
+          "REWARD_RISK_BELOW_FLOOR": 5,
+          "ROLLING_BELOW_PRIOR_COMPLETED_LOW": 1,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T09:11:26.208590+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 5,
+          "MODULAR_STRATEGY_WAIT": 4
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "MODULAR_BLOCK_ENTRY": 3,
+          "MODULAR_HOLD": 1,
+          "NET_PROFIT_BELOW_FLOOR": 2,
+          "REWARD_RISK_BELOW_FLOOR": 5,
+          "ROLLING_BELOW_PRIOR_COMPLETED_LOW": 1,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T09:12:53.672466+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 5,
+          "MODULAR_STRATEGY_WAIT": 4
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "MODULAR_BLOCK_ENTRY": 3,
+          "MODULAR_HOLD": 1,
+          "NET_PROFIT_BELOW_FLOOR": 2,
+          "REWARD_RISK_BELOW_FLOOR": 5,
+          "ROLLING_BELOW_PRIOR_COMPLETED_LOW": 1,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T09:14:23.336325+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 5,
+          "MODULAR_STRATEGY_WAIT": 4
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "MODULAR_BLOCK_ENTRY": 3,
+          "MODULAR_HOLD": 1,
+          "NET_PROFIT_BELOW_FLOOR": 2,
+          "REWARD_RISK_BELOW_FLOOR": 5,
+          "ROLLING_BELOW_PRIOR_COMPLETED_LOW": 1,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T09:15:50.446158+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 5,
+          "MODULAR_STRATEGY_WAIT": 4
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "MODULAR_BLOCK_ENTRY": 2,
+          "MODULAR_HOLD": 1,
+          "NET_PROFIT_BELOW_FLOOR": 3,
+          "QUOTE_STALE_OR_FUTURE": 1,
+          "REWARD_RISK_BELOW_FLOOR": 5,
+          "ROLLING_BELOW_PRIOR_COMPLETED_LOW": 1,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T09:17:18.943299+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 5,
+          "MODULAR_STRATEGY_WAIT": 4
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "MODULAR_BLOCK_ENTRY": 3,
+          "MODULAR_HOLD": 1,
+          "NET_PROFIT_BELOW_FLOOR": 2,
+          "REWARD_RISK_BELOW_FLOOR": 5,
+          "ROLLING_BELOW_PRIOR_COMPLETED_LOW": 1,
+          "ROLLING_ENTRY_EXTENSION_OUTSIDE_BAND": 1,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T09:18:48.630100+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 5,
+          "MODULAR_STRATEGY_WAIT": 4
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "MODULAR_BLOCK_ENTRY": 3,
+          "MODULAR_HOLD": 1,
+          "NET_PROFIT_BELOW_FLOOR": 2,
+          "REWARD_RISK_BELOW_FLOOR": 5,
+          "ROLLING_BELOW_PRIOR_COMPLETED_LOW": 1,
+          "ROLLING_ENTRY_EXTENSION_OUTSIDE_BAND": 1,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T09:20:14.712103+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 5,
+          "MODULAR_STRATEGY_WAIT": 4
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "MODULAR_BLOCK_ENTRY": 3,
+          "MODULAR_HOLD": 1,
+          "NET_PROFIT_BELOW_FLOOR": 2,
+          "REWARD_RISK_BELOW_FLOOR": 5,
+          "ROLLING_ENTRY_EXTENSION_OUTSIDE_BAND": 1,
+          "ROLLING_STOP_ALREADY_BREACHED_THIS_SESSION": 1,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T09:21:41.251168+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 5,
+          "MODULAR_STRATEGY_WAIT": 4
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "MODULAR_BLOCK_ENTRY": 2,
+          "MODULAR_HOLD": 1,
+          "NET_PROFIT_BELOW_FLOOR": 2,
+          "QUOTE_STALE_OR_FUTURE": 1,
+          "REWARD_RISK_BELOW_FLOOR": 5,
+          "ROLLING_BELOW_PRIOR_COMPLETED_LOW": 1,
+          "ROLLING_ENTRY_EXTENSION_OUTSIDE_BAND": 1,
+          "ROLLING_STOP_ALREADY_BREACHED_THIS_SESSION": 1,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T09:23:10.566858+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 5,
+          "MODULAR_STRATEGY_WAIT": 4
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "MODULAR_BLOCK_ENTRY": 3,
+          "MODULAR_HOLD": 1,
+          "NET_PROFIT_BELOW_FLOOR": 2,
+          "REWARD_RISK_BELOW_FLOOR": 5,
+          "ROLLING_BELOW_PRIOR_COMPLETED_LOW": 1,
+          "ROLLING_ENTRY_EXTENSION_OUTSIDE_BAND": 2,
+          "ROLLING_STOP_ALREADY_BREACHED_THIS_SESSION": 1,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T09:24:43.230396+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 4,
+          "MODULAR_STRATEGY_WAIT": 5
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "MODULAR_BLOCK_ENTRY": 3,
+          "MODULAR_HOLD": 1,
+          "NET_PROFIT_BELOW_FLOOR": 2,
+          "QUOTE_STALE_OR_FUTURE": 1,
+          "REWARD_RISK_BELOW_FLOOR": 4,
+          "ROLLING_BELOW_PRIOR_COMPLETED_LOW": 1,
+          "ROLLING_ENTRY_EXTENSION_OUTSIDE_BAND": 1,
+          "ROLLING_STOP_ALREADY_BREACHED_THIS_SESSION": 1,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T09:26:14.293814+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 5,
+          "MODULAR_STRATEGY_WAIT": 4
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "MODULAR_BLOCK_ENTRY": 3,
+          "MODULAR_HOLD": 1,
+          "NET_PROFIT_BELOW_FLOOR": 3,
+          "REWARD_RISK_BELOW_FLOOR": 5,
+          "ROLLING_BELOW_PRIOR_COMPLETED_LOW": 1,
+          "ROLLING_STOP_ALREADY_BREACHED_THIS_SESSION": 1,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T09:27:40.558895+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 5,
+          "MODULAR_STRATEGY_WAIT": 4
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "MODULAR_BLOCK_ENTRY": 2,
+          "MODULAR_HOLD": 1,
+          "NET_PROFIT_BELOW_FLOOR": 3,
+          "QUOTE_STALE_OR_FUTURE": 1,
+          "REWARD_RISK_BELOW_FLOOR": 5,
+          "ROLLING_BELOW_PRIOR_COMPLETED_LOW": 1,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T09:29:09.836390+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 4,
+          "MODULAR_STRATEGY_WAIT": 5
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "MODULAR_BLOCK_ENTRY": 3,
+          "MODULAR_HOLD": 1,
+          "NET_PROFIT_BELOW_FLOOR": 1,
+          "QUOTE_STALE_OR_FUTURE": 1,
+          "REWARD_RISK_BELOW_FLOOR": 4,
+          "ROLLING_BELOW_PRIOR_COMPLETED_LOW": 1,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T09:30:38.828267+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 5,
+          "MODULAR_STRATEGY_WAIT": 4
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "MODULAR_BLOCK_ENTRY": 3,
+          "MODULAR_HOLD": 1,
+          "NET_PROFIT_BELOW_FLOOR": 3,
+          "REWARD_RISK_BELOW_FLOOR": 5,
+          "ROLLING_BELOW_PRIOR_COMPLETED_LOW": 2,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T09:32:09.574827+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 5,
+          "MODULAR_STRATEGY_WAIT": 4
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "MODULAR_BLOCK_ENTRY": 2,
+          "MODULAR_HOLD": 1,
+          "NET_PROFIT_BELOW_FLOOR": 2,
+          "QUOTE_STALE_OR_FUTURE": 1,
+          "REWARD_RISK_BELOW_FLOOR": 5,
+          "ROLLING_BELOW_PRIOR_COMPLETED_LOW": 2,
+          "ROLLING_ENTRY_EXTENSION_OUTSIDE_BAND": 1,
+          "ROLLING_STOP_ALREADY_BREACHED_THIS_SESSION": 1,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T09:33:32.904771+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 5,
+          "MODULAR_STRATEGY_WAIT": 4
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 5,
+          "MODULAR_BLOCK_ENTRY": 2,
+          "MODULAR_HOLD": 1,
+          "NET_PROFIT_BELOW_FLOOR": 4,
+          "NET_RETURN_BELOW_FLOOR": 1,
+          "QUOTE_STALE_OR_FUTURE": 1,
+          "REWARD_RISK_BELOW_FLOOR": 5,
+          "ROLLING_BELOW_PRIOR_COMPLETED_LOW": 2,
+          "ROLLING_ENTRY_EXTENSION_OUTSIDE_BAND": 1,
+          "ROLLING_STOP_ALREADY_BREACHED_THIS_SESSION": 1,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T09:34:59.439913+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 3,
+          "MODULAR_STRATEGY_WAIT": 6
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "MODULAR_BLOCK_ENTRY": 3,
+          "MODULAR_HOLD": 1,
+          "NET_PROFIT_BELOW_FLOOR": 1,
+          "QUOTE_STALE_OR_FUTURE": 2,
+          "REWARD_RISK_BELOW_FLOOR": 3,
+          "ROLLING_BELOW_PRIOR_COMPLETED_LOW": 1,
+          "ROLLING_ENTRY_EXTENSION_OUTSIDE_BAND": 2,
+          "ROLLING_STOP_ALREADY_BREACHED_THIS_SESSION": 1,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T09:36:23.968841+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 4,
+          "MODULAR_STRATEGY_WAIT": 5
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "MODULAR_BLOCK_ENTRY": 2,
+          "MODULAR_HOLD": 1,
+          "NET_PROFIT_BELOW_FLOOR": 1,
+          "QUOTE_STALE_OR_FUTURE": 2,
+          "REWARD_RISK_BELOW_FLOOR": 4,
+          "ROLLING_BELOW_PRIOR_COMPLETED_LOW": 1,
+          "ROLLING_ENTRY_EXTENSION_OUTSIDE_BAND": 1,
+          "ROLLING_STOP_ALREADY_BREACHED_THIS_SESSION": 1,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T09:37:48.661350+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 5,
+          "MODULAR_STRATEGY_WAIT": 4
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "MODULAR_BLOCK_ENTRY": 3,
+          "MODULAR_HOLD": 1,
+          "NET_PROFIT_BELOW_FLOOR": 1,
+          "REWARD_RISK_BELOW_FLOOR": 5,
+          "ROLLING_BELOW_PRIOR_COMPLETED_LOW": 2,
+          "ROLLING_ENTRY_EXTENSION_OUTSIDE_BAND": 2,
+          "ROLLING_STOP_ALREADY_BREACHED_THIS_SESSION": 1,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T09:39:18.438470+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 4,
+          "MODULAR_STRATEGY_WAIT": 5
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "MODULAR_BLOCK_ENTRY": 3,
+          "MODULAR_HOLD": 1,
+          "QUOTE_STALE_OR_FUTURE": 1,
+          "REWARD_RISK_BELOW_FLOOR": 4,
+          "ROLLING_BELOW_PRIOR_COMPLETED_LOW": 1,
+          "ROLLING_ENTRY_EXTENSION_OUTSIDE_BAND": 2,
+          "ROLLING_STOP_ALREADY_BREACHED_THIS_SESSION": 1,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T09:40:50.443629+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 5,
+          "MODULAR_STRATEGY_WAIT": 4
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "MODULAR_BLOCK_ENTRY": 3,
+          "MODULAR_HOLD": 1,
+          "NET_PROFIT_BELOW_FLOOR": 1,
+          "REWARD_RISK_BELOW_FLOOR": 5,
+          "ROLLING_BELOW_PRIOR_COMPLETED_LOW": 2,
+          "ROLLING_ENTRY_EXTENSION_OUTSIDE_BAND": 2,
+          "ROLLING_STOP_ALREADY_BREACHED_THIS_SESSION": 1,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T09:42:17.678693+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 4,
+          "MODULAR_STRATEGY_WAIT": 5
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "MODULAR_BLOCK_ENTRY": 2,
+          "MODULAR_HOLD": 1,
+          "QUOTE_STALE_OR_FUTURE": 2,
+          "REWARD_RISK_BELOW_FLOOR": 4,
+          "ROLLING_BELOW_PRIOR_COMPLETED_LOW": 1,
+          "ROLLING_ENTRY_EXTENSION_OUTSIDE_BAND": 1,
+          "ROLLING_STOP_ALREADY_BREACHED_THIS_SESSION": 1,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T09:43:43.722361+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 5,
+          "MODULAR_STRATEGY_WAIT": 4
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "MODULAR_BLOCK_ENTRY": 3,
+          "MODULAR_HOLD": 1,
+          "NET_PROFIT_BELOW_FLOOR": 2,
+          "REWARD_RISK_BELOW_FLOOR": 5,
+          "ROLLING_BELOW_PRIOR_COMPLETED_LOW": 2,
+          "ROLLING_ENTRY_EXTENSION_OUTSIDE_BAND": 1,
+          "ROLLING_STOP_ALREADY_BREACHED_THIS_SESSION": 1,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T09:45:07.772167+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 5,
+          "MODULAR_STRATEGY_WAIT": 4
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "MODULAR_BLOCK_ENTRY": 3,
+          "MODULAR_HOLD": 1,
+          "NET_PROFIT_BELOW_FLOOR": 2,
+          "REWARD_RISK_BELOW_FLOOR": 5,
+          "ROLLING_BELOW_PRIOR_COMPLETED_LOW": 2,
+          "ROLLING_ENTRY_EXTENSION_OUTSIDE_BAND": 1,
+          "ROLLING_STOP_ALREADY_BREACHED_THIS_SESSION": 1,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T09:46:34.372859+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 4,
+          "MODULAR_STRATEGY_WAIT": 5
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "MODULAR_BLOCK_ENTRY": 2,
+          "MODULAR_HOLD": 1,
+          "NET_PROFIT_BELOW_FLOOR": 1,
+          "QUOTE_STALE_OR_FUTURE": 2,
+          "REWARD_RISK_BELOW_FLOOR": 4,
+          "ROLLING_BELOW_PRIOR_COMPLETED_LOW": 2,
+          "ROLLING_ENTRY_EXTENSION_OUTSIDE_BAND": 1,
+          "ROLLING_STOP_ALREADY_BREACHED_THIS_SESSION": 1,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T09:48:01.451985+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 5,
+          "MODULAR_STRATEGY_WAIT": 4
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "MODULAR_BLOCK_ENTRY": 3,
+          "MODULAR_HOLD": 1,
+          "NET_PROFIT_BELOW_FLOOR": 3,
+          "REWARD_RISK_BELOW_FLOOR": 5,
+          "ROLLING_BELOW_PRIOR_COMPLETED_LOW": 2,
+          "ROLLING_ENTRY_EXTENSION_OUTSIDE_BAND": 2,
+          "ROLLING_STOP_ALREADY_BREACHED_THIS_SESSION": 1,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T09:49:26.077350+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 4,
+          "MODULAR_STRATEGY_WAIT": 5
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "MODULAR_BLOCK_ENTRY": 3,
+          "MODULAR_HOLD": 1,
+          "NET_PROFIT_BELOW_FLOOR": 1,
+          "QUOTE_STALE_OR_FUTURE": 1,
+          "REWARD_RISK_BELOW_FLOOR": 4,
+          "ROLLING_BELOW_PRIOR_COMPLETED_LOW": 1,
+          "ROLLING_ENTRY_EXTENSION_OUTSIDE_BAND": 1,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T09:50:50.862537+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 5,
+          "MODULAR_STRATEGY_WAIT": 4
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "MODULAR_BLOCK_ENTRY": 3,
+          "MODULAR_HOLD": 1,
+          "NET_PROFIT_BELOW_FLOOR": 2,
+          "REWARD_RISK_BELOW_FLOOR": 5,
+          "ROLLING_BELOW_PRIOR_COMPLETED_LOW": 2,
+          "ROLLING_ENTRY_EXTENSION_OUTSIDE_BAND": 1,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T09:52:19.058011+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 5,
+          "MODULAR_STRATEGY_WAIT": 4
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "MODULAR_BLOCK_ENTRY": 3,
+          "MODULAR_HOLD": 1,
+          "NET_PROFIT_BELOW_FLOOR": 2,
+          "REWARD_RISK_BELOW_FLOOR": 5,
+          "ROLLING_BELOW_PRIOR_COMPLETED_LOW": 2,
+          "ROLLING_ENTRY_EXTENSION_OUTSIDE_BAND": 1,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T09:53:59.343831+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 4,
+          "MODULAR_STRATEGY_WAIT": 5
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "LIVE_NON_TRIAL_QUOTE_REQUIRED": 1,
+          "MODULAR_BLOCK_ENTRY": 2,
+          "MODULAR_HOLD": 1,
+          "NET_PROFIT_BELOW_FLOOR": 1,
+          "QUOTE_STALE_OR_FUTURE": 1,
+          "REWARD_RISK_BELOW_FLOOR": 4,
+          "ROLLING_BELOW_PRIOR_COMPLETED_LOW": 1,
+          "ROLLING_ENTRY_EXTENSION_OUTSIDE_BAND": 1,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T09:55:30.591300+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 5,
+          "MODULAR_STRATEGY_WAIT": 4
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "MODULAR_BLOCK_ENTRY": 3,
+          "MODULAR_HOLD": 1,
+          "NET_PROFIT_BELOW_FLOOR": 2,
+          "REWARD_RISK_BELOW_FLOOR": 5,
+          "ROLLING_BELOW_PRIOR_COMPLETED_LOW": 2,
+          "ROLLING_ENTRY_EXTENSION_OUTSIDE_BAND": 1,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T09:57:16.441440+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 4,
+          "MODULAR_STRATEGY_WAIT": 5
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "LIVE_NON_TRIAL_QUOTE_REQUIRED": 1,
+          "MODULAR_BLOCK_ENTRY": 2,
+          "MODULAR_HOLD": 1,
+          "NET_PROFIT_BELOW_FLOOR": 1,
+          "QUOTE_STALE_OR_FUTURE": 1,
+          "REWARD_RISK_BELOW_FLOOR": 4,
+          "ROLLING_BELOW_PRIOR_COMPLETED_LOW": 2,
+          "ROLLING_ENTRY_EXTENSION_OUTSIDE_BAND": 1,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T09:58:44.690493+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 4,
+          "MODULAR_STRATEGY_WAIT": 5
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "MODULAR_BLOCK_ENTRY": 3,
+          "MODULAR_HOLD": 1,
+          "NET_PROFIT_BELOW_FLOOR": 1,
+          "QUOTE_STALE_OR_FUTURE": 1,
+          "REWARD_RISK_BELOW_FLOOR": 4,
+          "ROLLING_BELOW_PRIOR_COMPLETED_LOW": 1,
+          "ROLLING_ENTRY_EXTENSION_OUTSIDE_BAND": 1,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T10:00:09.630289+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 4,
+          "MODULAR_STRATEGY_WAIT": 5
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "MODULAR_BLOCK_ENTRY": 3,
+          "MODULAR_HOLD": 1,
+          "NET_PROFIT_BELOW_FLOOR": 1,
+          "QUOTE_STALE_OR_FUTURE": 1,
+          "REWARD_RISK_BELOW_FLOOR": 4,
+          "ROLLING_BELOW_PRIOR_COMPLETED_LOW": 2,
+          "ROLLING_ENTRY_EXTENSION_OUTSIDE_BAND": 1,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T10:01:35.241366+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 4,
+          "MODULAR_STRATEGY_WAIT": 5
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "MODULAR_BLOCK_ENTRY": 3,
+          "MODULAR_HOLD": 1,
+          "NET_PROFIT_BELOW_FLOOR": 1,
+          "QUOTE_STALE_OR_FUTURE": 1,
+          "REWARD_RISK_BELOW_FLOOR": 4,
+          "ROLLING_BELOW_PRIOR_COMPLETED_LOW": 1,
+          "ROLLING_ENTRY_EXTENSION_OUTSIDE_BAND": 1,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T10:03:06.159325+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 5,
+          "MODULAR_STRATEGY_WAIT": 4
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "MODULAR_BLOCK_ENTRY": 2,
+          "MODULAR_HOLD": 1,
+          "NET_PROFIT_BELOW_FLOOR": 2,
+          "QUOTE_STALE_OR_FUTURE": 1,
+          "REWARD_RISK_BELOW_FLOOR": 5,
+          "ROLLING_BELOW_PRIOR_COMPLETED_LOW": 2,
+          "ROLLING_ENTRY_EXTENSION_OUTSIDE_BAND": 1,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T10:04:34.692935+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 5,
+          "MODULAR_STRATEGY_WAIT": 4
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "MODULAR_BLOCK_ENTRY": 3,
+          "MODULAR_HOLD": 1,
+          "NET_PROFIT_BELOW_FLOOR": 1,
+          "REWARD_RISK_BELOW_FLOOR": 5,
+          "ROLLING_BELOW_PRIOR_COMPLETED_LOW": 2,
+          "ROLLING_ENTRY_EXTENSION_OUTSIDE_BAND": 1,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T10:06:01.172397+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 5,
+          "MODULAR_STRATEGY_WAIT": 4
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "MODULAR_BLOCK_ENTRY": 3,
+          "MODULAR_HOLD": 1,
+          "NET_PROFIT_BELOW_FLOOR": 1,
+          "REWARD_RISK_BELOW_FLOOR": 5,
+          "ROLLING_BELOW_PRIOR_COMPLETED_LOW": 2,
+          "ROLLING_ENTRY_EXTENSION_OUTSIDE_BAND": 1,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T10:07:27.937172+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 5,
+          "MODULAR_STRATEGY_WAIT": 4
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "MODULAR_BLOCK_ENTRY": 3,
+          "MODULAR_HOLD": 1,
+          "NET_PROFIT_BELOW_FLOOR": 1,
+          "REWARD_RISK_BELOW_FLOOR": 5,
+          "ROLLING_BELOW_PRIOR_COMPLETED_LOW": 2,
+          "ROLLING_ENTRY_EXTENSION_OUTSIDE_BAND": 1,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T10:08:56.926095+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 4,
+          "MODULAR_STRATEGY_WAIT": 5
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "MODULAR_BLOCK_ENTRY": 3,
+          "MODULAR_HOLD": 1,
+          "QUOTE_STALE_OR_FUTURE": 1,
+          "REWARD_RISK_BELOW_FLOOR": 4,
+          "ROLLING_BELOW_PRIOR_COMPLETED_LOW": 1,
+          "ROLLING_ENTRY_EXTENSION_OUTSIDE_BAND": 1,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T10:10:24.811293+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 4,
+          "MODULAR_STRATEGY_WAIT": 5
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "LIVE_NON_TRIAL_QUOTE_REQUIRED": 1,
+          "MODULAR_BLOCK_ENTRY": 3,
+          "MODULAR_HOLD": 1,
+          "NET_PROFIT_BELOW_FLOOR": 1,
+          "REWARD_RISK_BELOW_FLOOR": 4,
+          "ROLLING_BELOW_PRIOR_COMPLETED_LOW": 2,
+          "ROLLING_ENTRY_EXTENSION_OUTSIDE_BAND": 1,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T10:11:58.694780+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 5,
+          "MODULAR_STRATEGY_WAIT": 4
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "MODULAR_BLOCK_ENTRY": 3,
+          "MODULAR_HOLD": 1,
+          "NET_PROFIT_BELOW_FLOOR": 1,
+          "REWARD_RISK_BELOW_FLOOR": 5,
+          "ROLLING_BELOW_PRIOR_COMPLETED_LOW": 2,
+          "ROLLING_ENTRY_EXTENSION_OUTSIDE_BAND": 1,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T10:13:26.971600+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 4,
+          "MODULAR_STRATEGY_WAIT": 5
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "MODULAR_BLOCK_ENTRY": 1,
+          "MODULAR_HOLD": 1,
+          "NET_PROFIT_BELOW_FLOOR": 1,
+          "QUOTE_STALE_OR_FUTURE": 3,
+          "REWARD_RISK_BELOW_FLOOR": 4,
+          "ROLLING_BELOW_PRIOR_COMPLETED_LOW": 2,
+          "ROLLING_ENTRY_EXTENSION_OUTSIDE_BAND": 1,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T10:14:52.533168+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 5,
+          "MODULAR_STRATEGY_WAIT": 4
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "MODULAR_BLOCK_ENTRY": 3,
+          "MODULAR_HOLD": 1,
+          "NET_PROFIT_BELOW_FLOOR": 1,
+          "REWARD_RISK_BELOW_FLOOR": 5,
+          "ROLLING_BELOW_PRIOR_COMPLETED_LOW": 2,
+          "ROLLING_ENTRY_EXTENSION_OUTSIDE_BAND": 1,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T10:16:18.526740+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 5,
+          "MODULAR_STRATEGY_WAIT": 4
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "MODULAR_BLOCK_ENTRY": 3,
+          "MODULAR_HOLD": 1,
+          "NET_PROFIT_BELOW_FLOOR": 1,
+          "REWARD_RISK_BELOW_FLOOR": 5,
+          "ROLLING_BELOW_PRIOR_COMPLETED_LOW": 2,
+          "ROLLING_ENTRY_EXTENSION_OUTSIDE_BAND": 1,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T10:17:46.214713+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 5,
+          "MODULAR_STRATEGY_WAIT": 4
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "MODULAR_BLOCK_ENTRY": 3,
+          "MODULAR_HOLD": 1,
+          "NET_PROFIT_BELOW_FLOOR": 1,
+          "REWARD_RISK_BELOW_FLOOR": 5,
+          "ROLLING_BELOW_PRIOR_COMPLETED_LOW": 2,
+          "ROLLING_ENTRY_EXTENSION_OUTSIDE_BAND": 1,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T10:19:12.376902+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 4,
+          "MODULAR_STRATEGY_WAIT": 5
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "MODULAR_BLOCK_ENTRY": 2,
+          "MODULAR_HOLD": 1,
+          "QUOTE_STALE_OR_FUTURE": 2,
+          "REWARD_RISK_BELOW_FLOOR": 4,
+          "ROLLING_BELOW_PRIOR_COMPLETED_LOW": 1,
+          "ROLLING_ENTRY_EXTENSION_OUTSIDE_BAND": 1,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T10:20:42.803819+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 4,
+          "MODULAR_STRATEGY_WAIT": 5
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "LIVE_NON_TRIAL_QUOTE_REQUIRED": 1,
+          "MODULAR_BLOCK_ENTRY": 2,
+          "MODULAR_HOLD": 1,
+          "QUOTE_STALE_OR_FUTURE": 1,
+          "REWARD_RISK_BELOW_FLOOR": 4,
+          "ROLLING_BELOW_PRIOR_COMPLETED_LOW": 1,
+          "ROLLING_ENTRY_EXTENSION_OUTSIDE_BAND": 1,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T10:22:06.734323+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 3,
+          "MODULAR_STRATEGY_WAIT": 6
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "LIVE_NON_TRIAL_QUOTE_REQUIRED": 2,
+          "MODULAR_BLOCK_ENTRY": 2,
+          "MODULAR_HOLD": 1,
+          "QUOTE_STALE_OR_FUTURE": 1,
+          "REWARD_RISK_BELOW_FLOOR": 3,
+          "ROLLING_BELOW_PRIOR_COMPLETED_LOW": 1,
+          "ROLLING_ENTRY_EXTENSION_OUTSIDE_BAND": 1,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T10:23:31.099856+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 3,
+          "MODULAR_STRATEGY_WAIT": 6
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "MODULAR_BLOCK_ENTRY": 2,
+          "MODULAR_HOLD": 1,
+          "QUOTE_STALE_OR_FUTURE": 3,
+          "REWARD_RISK_BELOW_FLOOR": 3,
+          "ROLLING_ENTRY_EXTENSION_OUTSIDE_BAND": 1,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T10:25:04.329432+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 5,
+          "MODULAR_STRATEGY_WAIT": 4
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "MODULAR_BLOCK_ENTRY": 3,
+          "MODULAR_HOLD": 1,
+          "NET_PROFIT_BELOW_FLOOR": 2,
+          "REWARD_RISK_BELOW_FLOOR": 5,
+          "ROLLING_BELOW_PRIOR_COMPLETED_LOW": 2,
+          "ROLLING_ENTRY_EXTENSION_OUTSIDE_BAND": 1,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T10:26:36.596472+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 5,
+          "MODULAR_STRATEGY_WAIT": 4
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "MODULAR_BLOCK_ENTRY": 3,
+          "MODULAR_HOLD": 1,
+          "NET_PROFIT_BELOW_FLOOR": 2,
+          "REWARD_RISK_BELOW_FLOOR": 5,
+          "ROLLING_BELOW_PRIOR_COMPLETED_LOW": 2,
+          "ROLLING_ENTRY_EXTENSION_OUTSIDE_BAND": 1,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T10:28:07.494423+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 4,
+          "MODULAR_STRATEGY_WAIT": 5
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "MODULAR_BLOCK_ENTRY": 2,
+          "MODULAR_HOLD": 1,
+          "NET_PROFIT_BELOW_FLOOR": 1,
+          "QUOTE_STALE_OR_FUTURE": 2,
+          "REWARD_RISK_BELOW_FLOOR": 4,
+          "ROLLING_BELOW_PRIOR_COMPLETED_LOW": 1,
+          "ROLLING_ENTRY_EXTENSION_OUTSIDE_BAND": 1,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T10:29:41.370102+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 5,
+          "MODULAR_STRATEGY_WAIT": 4
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "MODULAR_BLOCK_ENTRY": 1,
+          "MODULAR_HOLD": 1,
+          "NET_PROFIT_BELOW_FLOOR": 2,
+          "QUOTE_STALE_OR_FUTURE": 2,
+          "REWARD_RISK_BELOW_FLOOR": 5,
+          "ROLLING_BELOW_PRIOR_COMPLETED_LOW": 2,
+          "ROLLING_ENTRY_EXTENSION_OUTSIDE_BAND": 1,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T10:31:07.911802+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 4,
+          "MODULAR_STRATEGY_WAIT": 5
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "MODULAR_BLOCK_ENTRY": 3,
+          "MODULAR_HOLD": 1,
+          "NET_PROFIT_BELOW_FLOOR": 1,
+          "QUOTE_STALE_OR_FUTURE": 1,
+          "REWARD_RISK_BELOW_FLOOR": 4,
+          "ROLLING_BELOW_PRIOR_COMPLETED_LOW": 1,
+          "ROLLING_ENTRY_EXTENSION_OUTSIDE_BAND": 1,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T10:32:45.309927+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 5,
+          "MODULAR_STRATEGY_WAIT": 4
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "LIVE_NON_TRIAL_QUOTE_REQUIRED": 1,
+          "MODULAR_BLOCK_ENTRY": 2,
+          "MODULAR_HOLD": 1,
+          "NET_PROFIT_BELOW_FLOOR": 1,
+          "REWARD_RISK_BELOW_FLOOR": 5,
+          "ROLLING_BELOW_PRIOR_COMPLETED_LOW": 2,
+          "ROLLING_ENTRY_EXTENSION_OUTSIDE_BAND": 1,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T10:34:12.078040+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 5,
+          "MODULAR_STRATEGY_WAIT": 4
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "MODULAR_BLOCK_ENTRY": 3,
+          "MODULAR_HOLD": 1,
+          "NET_PROFIT_BELOW_FLOOR": 1,
+          "REWARD_RISK_BELOW_FLOOR": 5,
+          "ROLLING_BELOW_PRIOR_COMPLETED_LOW": 2,
+          "ROLLING_ENTRY_EXTENSION_OUTSIDE_BAND": 1,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T10:35:41.409239+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 5,
+          "MODULAR_STRATEGY_WAIT": 4
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "MODULAR_BLOCK_ENTRY": 3,
+          "MODULAR_HOLD": 1,
+          "NET_PROFIT_BELOW_FLOOR": 1,
+          "REWARD_RISK_BELOW_FLOOR": 5,
+          "ROLLING_BELOW_PRIOR_COMPLETED_LOW": 2,
+          "ROLLING_ENTRY_EXTENSION_OUTSIDE_BAND": 1,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T10:37:10.005714+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 2,
+          "MODULAR_STRATEGY_WAIT": 7
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "LIVE_NON_TRIAL_QUOTE_REQUIRED": 2,
+          "MODULAR_BLOCK_ENTRY": 3,
+          "MODULAR_HOLD": 1,
+          "QUOTE_STALE_OR_FUTURE": 1,
+          "REWARD_RISK_BELOW_FLOOR": 2,
+          "ROLLING_ENTRY_EXTENSION_OUTSIDE_BAND": 1,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T10:38:35.171773+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 3,
+          "MODULAR_STRATEGY_WAIT": 6
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "LIVE_NON_TRIAL_QUOTE_REQUIRED": 2,
+          "MODULAR_BLOCK_ENTRY": 2,
+          "MODULAR_HOLD": 1,
+          "QUOTE_STALE_OR_FUTURE": 1,
+          "REWARD_RISK_BELOW_FLOOR": 3,
+          "ROLLING_ENTRY_EXTENSION_OUTSIDE_BAND": 1,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T10:40:00.396788+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 5,
+          "MODULAR_STRATEGY_WAIT": 4
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "MODULAR_BLOCK_ENTRY": 2,
+          "MODULAR_HOLD": 1,
+          "NET_PROFIT_BELOW_FLOOR": 2,
+          "QUOTE_STALE_OR_FUTURE": 1,
+          "REWARD_RISK_BELOW_FLOOR": 5,
+          "ROLLING_BELOW_PRIOR_COMPLETED_LOW": 2,
+          "ROLLING_ENTRY_EXTENSION_OUTSIDE_BAND": 1,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T10:41:25.909073+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 5,
+          "MODULAR_STRATEGY_WAIT": 4
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "MODULAR_BLOCK_ENTRY": 2,
+          "MODULAR_HOLD": 1,
+          "NET_PROFIT_BELOW_FLOOR": 2,
+          "QUOTE_STALE_OR_FUTURE": 1,
+          "REWARD_RISK_BELOW_FLOOR": 5,
+          "ROLLING_BELOW_PRIOR_COMPLETED_LOW": 2,
+          "ROLLING_ENTRY_EXTENSION_OUTSIDE_BAND": 1,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T10:42:56.056394+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 3,
+          "MODULAR_STRATEGY_WAIT": 6
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "MODULAR_BLOCK_ENTRY": 3,
+          "MODULAR_HOLD": 1,
+          "NET_PROFIT_BELOW_FLOOR": 1,
+          "QUOTE_STALE_OR_FUTURE": 2,
+          "REWARD_RISK_BELOW_FLOOR": 3,
+          "ROLLING_ENTRY_EXTENSION_OUTSIDE_BAND": 1,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T10:44:24.453974+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 4,
+          "MODULAR_STRATEGY_WAIT": 5
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "MODULAR_BLOCK_ENTRY": 2,
+          "MODULAR_HOLD": 1,
+          "NET_PROFIT_BELOW_FLOOR": 2,
+          "QUOTE_STALE_OR_FUTURE": 2,
+          "REWARD_RISK_BELOW_FLOOR": 4,
+          "ROLLING_BELOW_PRIOR_COMPLETED_LOW": 1,
+          "ROLLING_ENTRY_EXTENSION_OUTSIDE_BAND": 1,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T10:45:49.848745+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 4,
+          "MODULAR_STRATEGY_WAIT": 5
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "MODULAR_BLOCK_ENTRY": 2,
+          "MODULAR_HOLD": 1,
+          "NET_PROFIT_BELOW_FLOOR": 2,
+          "QUOTE_STALE_OR_FUTURE": 2,
+          "REWARD_RISK_BELOW_FLOOR": 4,
+          "ROLLING_BELOW_PRIOR_COMPLETED_LOW": 2,
+          "ROLLING_ENTRY_EXTENSION_OUTSIDE_BAND": 1,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 1
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T10:47:14.326222+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 4,
+          "MODULAR_STRATEGY_WAIT": 5
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "MODULAR_BLOCK_ENTRY": 2,
+          "MODULAR_HOLD": 1,
+          "NET_PROFIT_BELOW_FLOOR": 1,
+          "QUOTE_STALE_OR_FUTURE": 2,
+          "REWARD_RISK_BELOW_FLOOR": 4,
+          "ROLLING_BELOW_PRIOR_COMPLETED_LOW": 1,
+          "ROLLING_ENTRY_EXTENSION_OUTSIDE_BAND": 1,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T10:48:39.693630+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 4,
+          "MODULAR_STRATEGY_WAIT": 5
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "LIVE_NON_TRIAL_QUOTE_REQUIRED": 1,
+          "MODULAR_BLOCK_ENTRY": 2,
+          "MODULAR_HOLD": 1,
+          "NET_PROFIT_BELOW_FLOOR": 1,
+          "QUOTE_STALE_OR_FUTURE": 1,
+          "REWARD_RISK_BELOW_FLOOR": 4,
+          "ROLLING_BELOW_PRIOR_COMPLETED_LOW": 1,
+          "ROLLING_ENTRY_EXTENSION_OUTSIDE_BAND": 1,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T10:50:16.769246+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 4,
+          "MODULAR_STRATEGY_WAIT": 5
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "LIVE_NON_TRIAL_QUOTE_REQUIRED": 1,
+          "MODULAR_BLOCK_ENTRY": 2,
+          "MODULAR_HOLD": 1,
+          "NET_PROFIT_BELOW_FLOOR": 1,
+          "QUOTE_STALE_OR_FUTURE": 1,
+          "REWARD_RISK_BELOW_FLOOR": 4,
+          "ROLLING_BELOW_PRIOR_COMPLETED_LOW": 2,
+          "ROLLING_ENTRY_EXTENSION_OUTSIDE_BAND": 1,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T10:51:49.927110+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 2,
+          "MODULAR_STRATEGY_WAIT": 7
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "LIVE_NON_TRIAL_QUOTE_REQUIRED": 1,
+          "MODULAR_BLOCK_ENTRY": 2,
+          "MODULAR_HOLD": 1,
+          "QUOTE_STALE_OR_FUTURE": 3,
+          "REWARD_RISK_BELOW_FLOOR": 2,
+          "ROLLING_BELOW_PRIOR_COMPLETED_LOW": 1,
+          "ROLLING_ENTRY_EXTENSION_OUTSIDE_BAND": 1,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 1
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T10:53:15.073443+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 4,
+          "MODULAR_STRATEGY_WAIT": 5
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "MODULAR_BLOCK_ENTRY": 2,
+          "MODULAR_HOLD": 1,
+          "QUOTE_STALE_OR_FUTURE": 2,
+          "REWARD_RISK_BELOW_FLOOR": 4,
+          "ROLLING_BELOW_PRIOR_COMPLETED_LOW": 1,
+          "ROLLING_ENTRY_EXTENSION_OUTSIDE_BAND": 1,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T10:54:40.722661+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 3,
+          "MODULAR_STRATEGY_WAIT": 6
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "LIVE_NON_TRIAL_QUOTE_REQUIRED": 1,
+          "MODULAR_BLOCK_ENTRY": 3,
+          "MODULAR_HOLD": 1,
+          "QUOTE_STALE_OR_FUTURE": 1,
+          "REWARD_RISK_BELOW_FLOOR": 3,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T10:56:06.492100+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 4,
+          "MODULAR_STRATEGY_WAIT": 5
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "LIVE_NON_TRIAL_QUOTE_REQUIRED": 1,
+          "MODULAR_BLOCK_ENTRY": 3,
+          "MODULAR_HOLD": 1,
+          "REWARD_RISK_BELOW_FLOOR": 4,
+          "ROLLING_BELOW_PRIOR_COMPLETED_LOW": 1,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T10:57:31.760353+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 4,
+          "MODULAR_STRATEGY_WAIT": 5
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "MODULAR_BLOCK_ENTRY": 2,
+          "MODULAR_HOLD": 1,
+          "NET_PROFIT_BELOW_FLOOR": 1,
+          "QUOTE_STALE_OR_FUTURE": 2,
+          "REWARD_RISK_BELOW_FLOOR": 4,
+          "ROLLING_BELOW_PRIOR_COMPLETED_LOW": 1,
+          "ROLLING_STOP_ALREADY_BREACHED_THIS_SESSION": 1,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T10:59:06.464770+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 5,
+          "MODULAR_STRATEGY_WAIT": 4
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "MODULAR_BLOCK_ENTRY": 3,
+          "MODULAR_HOLD": 1,
+          "NET_PROFIT_BELOW_FLOOR": 2,
+          "REWARD_RISK_BELOW_FLOOR": 5,
+          "ROLLING_BELOW_PRIOR_COMPLETED_LOW": 2,
+          "ROLLING_STOP_ALREADY_BREACHED_THIS_SESSION": 1,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T11:00:34.007979+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 4,
+          "MODULAR_STRATEGY_WAIT": 5
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "MODULAR_BLOCK_ENTRY": 3,
+          "MODULAR_HOLD": 1,
+          "NET_PROFIT_BELOW_FLOOR": 1,
+          "QUOTE_STALE_OR_FUTURE": 1,
+          "REWARD_RISK_BELOW_FLOOR": 4,
+          "ROLLING_BELOW_PRIOR_COMPLETED_LOW": 1,
+          "ROLLING_STOP_ALREADY_BREACHED_THIS_SESSION": 1,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T11:02:08.906453+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 4,
+          "MODULAR_STRATEGY_WAIT": 5
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "LIVE_NON_TRIAL_QUOTE_REQUIRED": 1,
+          "MODULAR_BLOCK_ENTRY": 3,
+          "MODULAR_HOLD": 1,
+          "NET_PROFIT_BELOW_FLOOR": 1,
+          "REWARD_RISK_BELOW_FLOOR": 4,
+          "ROLLING_BELOW_PRIOR_COMPLETED_LOW": 1,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T11:03:36.935286+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 3,
+          "MODULAR_STRATEGY_WAIT": 6
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "MODULAR_BLOCK_ENTRY": 2,
+          "MODULAR_HOLD": 1,
+          "QUOTE_STALE_OR_FUTURE": 3,
+          "REWARD_RISK_BELOW_FLOOR": 3,
+          "ROLLING_BELOW_PRIOR_COMPLETED_LOW": 1,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T11:05:06.453997+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 5,
+          "MODULAR_STRATEGY_WAIT": 4
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "MODULAR_BLOCK_ENTRY": 3,
+          "MODULAR_HOLD": 1,
+          "NET_PROFIT_BELOW_FLOOR": 2,
+          "REWARD_RISK_BELOW_FLOOR": 5,
+          "ROLLING_BELOW_PRIOR_COMPLETED_LOW": 2,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T11:06:47.284065+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 4,
+          "MODULAR_STRATEGY_WAIT": 5
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "LIVE_NON_TRIAL_QUOTE_REQUIRED": 1,
+          "MODULAR_BLOCK_ENTRY": 2,
+          "MODULAR_HOLD": 1,
+          "NET_PROFIT_BELOW_FLOOR": 1,
+          "QUOTE_STALE_OR_FUTURE": 1,
+          "REWARD_RISK_BELOW_FLOOR": 4,
+          "ROLLING_BELOW_PRIOR_COMPLETED_LOW": 1,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T11:08:18.823768+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 4,
+          "MODULAR_STRATEGY_WAIT": 5
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "LIVE_NON_TRIAL_QUOTE_REQUIRED": 1,
+          "MODULAR_BLOCK_ENTRY": 2,
+          "MODULAR_HOLD": 1,
+          "NET_PROFIT_BELOW_FLOOR": 1,
+          "QUOTE_STALE_OR_FUTURE": 1,
+          "REWARD_RISK_BELOW_FLOOR": 4,
+          "ROLLING_BELOW_PRIOR_COMPLETED_LOW": 1,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T11:09:46.849599+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 4,
+          "MODULAR_STRATEGY_WAIT": 5
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "MODULAR_BLOCK_ENTRY": 2,
+          "MODULAR_HOLD": 1,
+          "NET_PROFIT_BELOW_FLOOR": 1,
+          "QUOTE_STALE_OR_FUTURE": 2,
+          "REWARD_RISK_BELOW_FLOOR": 4,
+          "ROLLING_BELOW_PRIOR_COMPLETED_LOW": 2,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T11:11:21.094433+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 2,
+          "MODULAR_STRATEGY_WAIT": 7
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "LIVE_NON_TRIAL_QUOTE_REQUIRED": 3,
+          "MODULAR_BLOCK_ENTRY": 2,
+          "MODULAR_HOLD": 1,
+          "QUOTE_STALE_OR_FUTURE": 1,
+          "REWARD_RISK_BELOW_FLOOR": 2,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T11:12:55.171652+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 4,
+          "MODULAR_STRATEGY_WAIT": 5
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "LIVE_NON_TRIAL_QUOTE_REQUIRED": 1,
+          "MODULAR_BLOCK_ENTRY": 2,
+          "MODULAR_HOLD": 1,
+          "NET_PROFIT_BELOW_FLOOR": 1,
+          "QUOTE_STALE_OR_FUTURE": 1,
+          "REWARD_RISK_BELOW_FLOOR": 4,
+          "ROLLING_BELOW_PRIOR_COMPLETED_LOW": 1,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T11:14:39.654905+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 2,
+          "MODULAR_STRATEGY_WAIT": 7
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "LIVE_NON_TRIAL_QUOTE_REQUIRED": 2,
+          "MODULAR_HOLD": 1,
+          "QUOTE_STALE_OR_FUTURE": 4,
+          "REWARD_RISK_BELOW_FLOOR": 2,
+          "ROLLING_BELOW_PRIOR_COMPLETED_LOW": 1,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 1
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T11:16:25.350436+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 4,
+          "MODULAR_STRATEGY_WAIT": 5
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "LIVE_NON_TRIAL_QUOTE_REQUIRED": 2,
+          "MODULAR_BLOCK_ENTRY": 2,
+          "MODULAR_HOLD": 1,
+          "NET_PROFIT_BELOW_FLOOR": 1,
+          "REWARD_RISK_BELOW_FLOOR": 4,
+          "ROLLING_BELOW_PRIOR_COMPLETED_LOW": 2,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T11:17:53.970344+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 3,
+          "MODULAR_STRATEGY_WAIT": 6
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "MODULAR_BLOCK_ENTRY": 3,
+          "MODULAR_HOLD": 1,
+          "QUOTE_STALE_OR_FUTURE": 2,
+          "REWARD_RISK_BELOW_FLOOR": 3,
+          "ROLLING_BELOW_PRIOR_COMPLETED_LOW": 1,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T11:19:21.754487+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 5,
+          "MODULAR_STRATEGY_WAIT": 4
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "MODULAR_BLOCK_ENTRY": 3,
+          "MODULAR_HOLD": 1,
+          "NET_PROFIT_BELOW_FLOOR": 2,
+          "REWARD_RISK_BELOW_FLOOR": 5,
+          "ROLLING_BELOW_PRIOR_COMPLETED_LOW": 2,
+          "ROLLING_ENTRY_EXTENSION_OUTSIDE_BAND": 1,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T11:20:52.652126+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 3,
+          "MODULAR_STRATEGY_WAIT": 6
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "MODULAR_BLOCK_ENTRY": 2,
+          "MODULAR_HOLD": 1,
+          "NET_PROFIT_BELOW_FLOOR": 1,
+          "QUOTE_STALE_OR_FUTURE": 3,
+          "REWARD_RISK_BELOW_FLOOR": 3,
+          "ROLLING_BELOW_PRIOR_COMPLETED_LOW": 1,
+          "ROLLING_ENTRY_EXTENSION_OUTSIDE_BAND": 1,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T11:22:30.222012+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 4,
+          "MODULAR_STRATEGY_WAIT": 5
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "LIVE_NON_TRIAL_QUOTE_REQUIRED": 2,
+          "MODULAR_BLOCK_ENTRY": 2,
+          "MODULAR_HOLD": 1,
+          "NET_PROFIT_BELOW_FLOOR": 1,
+          "REWARD_RISK_BELOW_FLOOR": 4,
+          "ROLLING_BELOW_PRIOR_COMPLETED_LOW": 2,
+          "ROLLING_ENTRY_EXTENSION_OUTSIDE_BAND": 1,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T11:23:58.316882+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 3,
+          "MODULAR_STRATEGY_WAIT": 6
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "LIVE_NON_TRIAL_QUOTE_REQUIRED": 2,
+          "MODULAR_BLOCK_ENTRY": 2,
+          "MODULAR_HOLD": 1,
+          "QUOTE_STALE_OR_FUTURE": 1,
+          "REWARD_RISK_BELOW_FLOOR": 3,
+          "ROLLING_BELOW_PRIOR_COMPLETED_LOW": 1,
+          "ROLLING_ENTRY_EXTENSION_OUTSIDE_BAND": 1,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T11:25:23.685922+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 5,
+          "MODULAR_STRATEGY_WAIT": 4
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "MODULAR_BLOCK_ENTRY": 3,
+          "MODULAR_HOLD": 1,
+          "NET_PROFIT_BELOW_FLOOR": 2,
+          "REWARD_RISK_BELOW_FLOOR": 5,
+          "ROLLING_BELOW_PRIOR_COMPLETED_LOW": 2,
+          "ROLLING_ENTRY_EXTENSION_OUTSIDE_BAND": 1,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T11:27:02.919955+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 4,
+          "MODULAR_STRATEGY_WAIT": 5
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "LIVE_NON_TRIAL_QUOTE_REQUIRED": 1,
+          "MODULAR_BLOCK_ENTRY": 2,
+          "MODULAR_HOLD": 1,
+          "NET_PROFIT_BELOW_FLOOR": 1,
+          "QUOTE_STALE_OR_FUTURE": 1,
+          "REWARD_RISK_BELOW_FLOOR": 4,
+          "ROLLING_BELOW_PRIOR_COMPLETED_LOW": 2,
+          "ROLLING_ENTRY_EXTENSION_OUTSIDE_BAND": 1,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T11:28:32.024955+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 5,
+          "MODULAR_STRATEGY_WAIT": 4
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "MODULAR_BLOCK_ENTRY": 2,
+          "MODULAR_HOLD": 1,
+          "NET_PROFIT_BELOW_FLOOR": 2,
+          "QUOTE_STALE_OR_FUTURE": 1,
+          "REWARD_RISK_BELOW_FLOOR": 5,
+          "ROLLING_BELOW_PRIOR_COMPLETED_LOW": 2,
+          "ROLLING_ENTRY_EXTENSION_OUTSIDE_BAND": 1,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T11:30:06.758970+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 4,
+          "MODULAR_STRATEGY_WAIT": 5
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "LIVE_NON_TRIAL_QUOTE_REQUIRED": 1,
+          "MODULAR_BLOCK_ENTRY": 2,
+          "MODULAR_HOLD": 1,
+          "NET_PROFIT_BELOW_FLOOR": 2,
+          "QUOTE_STALE_OR_FUTURE": 1,
+          "REWARD_RISK_BELOW_FLOOR": 4,
+          "ROLLING_BELOW_PRIOR_COMPLETED_LOW": 2,
+          "ROLLING_ENTRY_EXTENSION_OUTSIDE_BAND": 1,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T11:31:36.119886+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 4,
+          "MODULAR_STRATEGY_WAIT": 5
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "LIVE_NON_TRIAL_QUOTE_REQUIRED": 1,
+          "MODULAR_BLOCK_ENTRY": 1,
+          "MODULAR_HOLD": 1,
+          "NET_PROFIT_BELOW_FLOOR": 1,
+          "QUOTE_STALE_OR_FUTURE": 2,
+          "REWARD_RISK_BELOW_FLOOR": 4,
+          "ROLLING_BELOW_PRIOR_COMPLETED_LOW": 2,
+          "ROLLING_ENTRY_EXTENSION_OUTSIDE_BAND": 1,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T11:33:03.654862+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 3,
+          "MODULAR_STRATEGY_WAIT": 6
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "LIVE_NON_TRIAL_QUOTE_REQUIRED": 1,
+          "MODULAR_BLOCK_ENTRY": 3,
+          "MODULAR_HOLD": 1,
+          "QUOTE_STALE_OR_FUTURE": 1,
+          "REWARD_RISK_BELOW_FLOOR": 3,
+          "ROLLING_BELOW_PRIOR_COMPLETED_LOW": 1,
+          "ROLLING_ENTRY_EXTENSION_OUTSIDE_BAND": 1,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T11:34:29.369255+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 4,
+          "MODULAR_STRATEGY_WAIT": 5
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "LIVE_NON_TRIAL_QUOTE_REQUIRED": 1,
+          "MODULAR_BLOCK_ENTRY": 2,
+          "MODULAR_HOLD": 1,
+          "NET_PROFIT_BELOW_FLOOR": 1,
+          "QUOTE_STALE_OR_FUTURE": 1,
+          "REWARD_RISK_BELOW_FLOOR": 4,
+          "ROLLING_BELOW_PRIOR_COMPLETED_LOW": 1,
+          "ROLLING_ENTRY_EXTENSION_OUTSIDE_BAND": 1,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T11:36:10.723756+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 4,
+          "MODULAR_STRATEGY_WAIT": 5
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "LIVE_NON_TRIAL_QUOTE_REQUIRED": 1,
+          "MODULAR_BLOCK_ENTRY": 2,
+          "MODULAR_HOLD": 1,
+          "NET_PROFIT_BELOW_FLOOR": 1,
+          "QUOTE_STALE_OR_FUTURE": 1,
+          "REWARD_RISK_BELOW_FLOOR": 4,
+          "ROLLING_BELOW_PRIOR_COMPLETED_LOW": 1,
+          "ROLLING_ENTRY_EXTENSION_OUTSIDE_BAND": 1,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T11:37:36.722109+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 4,
+          "MODULAR_STRATEGY_WAIT": 5
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "MODULAR_BLOCK_ENTRY": 3,
+          "MODULAR_HOLD": 1,
+          "NET_PROFIT_BELOW_FLOOR": 1,
+          "QUOTE_STALE_OR_FUTURE": 1,
+          "REWARD_RISK_BELOW_FLOOR": 4,
+          "ROLLING_BELOW_PRIOR_COMPLETED_LOW": 1,
+          "ROLLING_ENTRY_EXTENSION_OUTSIDE_BAND": 1,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T11:39:07.266107+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 5,
+          "MODULAR_STRATEGY_WAIT": 4
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "MODULAR_BLOCK_ENTRY": 3,
+          "MODULAR_HOLD": 1,
+          "NET_PROFIT_BELOW_FLOOR": 2,
+          "REWARD_RISK_BELOW_FLOOR": 5,
+          "ROLLING_BELOW_PRIOR_COMPLETED_LOW": 2,
+          "ROLLING_ENTRY_EXTENSION_OUTSIDE_BAND": 1,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T11:40:32.538052+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 3,
+          "MODULAR_STRATEGY_WAIT": 6
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "MODULAR_BLOCK_ENTRY": 3,
+          "MODULAR_HOLD": 1,
+          "QUOTE_STALE_OR_FUTURE": 2,
+          "REWARD_RISK_BELOW_FLOOR": 3,
+          "ROLLING_BELOW_PRIOR_COMPLETED_LOW": 1,
+          "ROLLING_ENTRY_EXTENSION_OUTSIDE_BAND": 1,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T11:42:01.022700+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 4,
+          "MODULAR_STRATEGY_WAIT": 5
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "LIVE_NON_TRIAL_QUOTE_REQUIRED": 1,
+          "MODULAR_BLOCK_ENTRY": 3,
+          "MODULAR_HOLD": 1,
+          "REWARD_RISK_BELOW_FLOOR": 4,
+          "ROLLING_BELOW_PRIOR_COMPLETED_LOW": 1,
+          "ROLLING_ENTRY_EXTENSION_OUTSIDE_BAND": 1,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T11:43:32.500344+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 4,
+          "MODULAR_STRATEGY_WAIT": 5
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "MODULAR_BLOCK_ENTRY": 3,
+          "MODULAR_HOLD": 1,
+          "NET_PROFIT_BELOW_FLOOR": 1,
+          "QUOTE_STALE_OR_FUTURE": 1,
+          "REWARD_RISK_BELOW_FLOOR": 4,
+          "ROLLING_BELOW_PRIOR_COMPLETED_LOW": 2,
+          "ROLLING_ENTRY_EXTENSION_OUTSIDE_BAND": 1,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T11:44:59.997648+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 4,
+          "MODULAR_STRATEGY_WAIT": 5
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "MODULAR_BLOCK_ENTRY": 2,
+          "MODULAR_HOLD": 1,
+          "QUOTE_STALE_OR_FUTURE": 2,
+          "REWARD_RISK_BELOW_FLOOR": 4,
+          "ROLLING_BELOW_PRIOR_COMPLETED_LOW": 1,
+          "ROLLING_ENTRY_EXTENSION_OUTSIDE_BAND": 1,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T11:46:27.008285+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 3,
+          "MODULAR_STRATEGY_WAIT": 6
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "LIVE_NON_TRIAL_QUOTE_REQUIRED": 1,
+          "MODULAR_BLOCK_ENTRY": 2,
+          "MODULAR_HOLD": 1,
+          "QUOTE_STALE_OR_FUTURE": 2,
+          "REWARD_RISK_BELOW_FLOOR": 3,
+          "ROLLING_BELOW_PRIOR_COMPLETED_LOW": 1,
+          "ROLLING_ENTRY_EXTENSION_OUTSIDE_BAND": 1,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T11:48:01.397561+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 3,
+          "MODULAR_STRATEGY_WAIT": 6
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "LIVE_NON_TRIAL_QUOTE_REQUIRED": 3,
+          "MODULAR_BLOCK_ENTRY": 2,
+          "MODULAR_HOLD": 1,
+          "REWARD_RISK_BELOW_FLOOR": 3,
+          "ROLLING_BELOW_PRIOR_COMPLETED_LOW": 1,
+          "ROLLING_ENTRY_EXTENSION_OUTSIDE_BAND": 1,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T11:49:36.107269+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 5,
+          "MODULAR_STRATEGY_WAIT": 4
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "LIVE_NON_TRIAL_QUOTE_REQUIRED": 2,
+          "MODULAR_BLOCK_ENTRY": 1,
+          "MODULAR_HOLD": 1,
+          "NET_PROFIT_BELOW_FLOOR": 1,
+          "REWARD_RISK_BELOW_FLOOR": 5,
+          "ROLLING_BELOW_PRIOR_COMPLETED_LOW": 2,
+          "ROLLING_ENTRY_EXTENSION_OUTSIDE_BAND": 1,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T11:51:01.797690+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 5,
+          "MODULAR_STRATEGY_WAIT": 4
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "MODULAR_BLOCK_ENTRY": 3,
+          "MODULAR_HOLD": 1,
+          "NET_PROFIT_BELOW_FLOOR": 1,
+          "REWARD_RISK_BELOW_FLOOR": 5,
+          "ROLLING_BELOW_PRIOR_COMPLETED_LOW": 2,
+          "ROLLING_ENTRY_EXTENSION_OUTSIDE_BAND": 1,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T11:52:26.935982+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 4,
+          "MODULAR_STRATEGY_WAIT": 5
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "LIVE_NON_TRIAL_QUOTE_REQUIRED": 1,
+          "MODULAR_BLOCK_ENTRY": 2,
+          "MODULAR_HOLD": 1,
+          "NET_PROFIT_BELOW_FLOOR": 1,
+          "QUOTE_STALE_OR_FUTURE": 1,
+          "REWARD_RISK_BELOW_FLOOR": 4,
+          "ROLLING_BELOW_PRIOR_COMPLETED_LOW": 2,
+          "ROLLING_ENTRY_EXTENSION_OUTSIDE_BAND": 1,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T11:53:59.336641+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 2,
+          "MODULAR_STRATEGY_WAIT": 7
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "LIVE_NON_TRIAL_QUOTE_REQUIRED": 2,
+          "MODULAR_BLOCK_ENTRY": 2,
+          "MODULAR_HOLD": 1,
+          "QUOTE_STALE_OR_FUTURE": 2,
+          "REWARD_RISK_BELOW_FLOOR": 2,
+          "ROLLING_ENTRY_EXTENSION_OUTSIDE_BAND": 1,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T11:55:24.635012+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 4,
+          "MODULAR_STRATEGY_WAIT": 5
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "LIVE_NON_TRIAL_QUOTE_REQUIRED": 2,
+          "MODULAR_BLOCK_ENTRY": 1,
+          "MODULAR_HOLD": 1,
+          "NET_PROFIT_BELOW_FLOOR": 1,
+          "QUOTE_STALE_OR_FUTURE": 1,
+          "REWARD_RISK_BELOW_FLOOR": 4,
+          "ROLLING_BELOW_PRIOR_COMPLETED_LOW": 2,
+          "ROLLING_ENTRY_EXTENSION_OUTSIDE_BAND": 1,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T11:56:52.922441+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 4,
+          "MODULAR_STRATEGY_WAIT": 5
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "LIVE_NON_TRIAL_QUOTE_REQUIRED": 1,
+          "MODULAR_BLOCK_ENTRY": 2,
+          "MODULAR_HOLD": 1,
+          "NET_PROFIT_BELOW_FLOOR": 1,
+          "QUOTE_STALE_OR_FUTURE": 1,
+          "REWARD_RISK_BELOW_FLOOR": 4,
+          "ROLLING_BELOW_PRIOR_COMPLETED_LOW": 2,
+          "ROLLING_ENTRY_EXTENSION_OUTSIDE_BAND": 1,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T11:58:18.034758+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 3,
+          "MODULAR_STRATEGY_WAIT": 6
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "LIVE_NON_TRIAL_QUOTE_REQUIRED": 1,
+          "MODULAR_BLOCK_ENTRY": 2,
+          "MODULAR_HOLD": 1,
+          "NET_PROFIT_BELOW_FLOOR": 1,
+          "QUOTE_STALE_OR_FUTURE": 2,
+          "REWARD_RISK_BELOW_FLOOR": 3,
+          "ROLLING_BELOW_PRIOR_COMPLETED_LOW": 1,
+          "ROLLING_ENTRY_EXTENSION_OUTSIDE_BAND": 1,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T11:59:44.684564+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 4,
+          "MODULAR_STRATEGY_WAIT": 5
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "LIVE_NON_TRIAL_QUOTE_REQUIRED": 1,
+          "MODULAR_BLOCK_ENTRY": 3,
+          "MODULAR_HOLD": 1,
+          "NET_PROFIT_BELOW_FLOOR": 1,
+          "REWARD_RISK_BELOW_FLOOR": 4,
+          "ROLLING_BELOW_PRIOR_COMPLETED_LOW": 2,
+          "ROLLING_ENTRY_EXTENSION_OUTSIDE_BAND": 1,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T12:01:11.108468+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 3,
+          "MODULAR_STRATEGY_WAIT": 6
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "LIVE_NON_TRIAL_QUOTE_REQUIRED": 2,
+          "MODULAR_BLOCK_ENTRY": 2,
+          "MODULAR_HOLD": 1,
+          "QUOTE_STALE_OR_FUTURE": 1,
+          "REWARD_RISK_BELOW_FLOOR": 3,
+          "ROLLING_BELOW_PRIOR_COMPLETED_LOW": 1,
+          "ROLLING_ENTRY_EXTENSION_OUTSIDE_BAND": 1,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T12:02:38.152037+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 3,
+          "MODULAR_STRATEGY_WAIT": 6
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "LIVE_NON_TRIAL_QUOTE_REQUIRED": 2,
+          "MODULAR_BLOCK_ENTRY": 3,
+          "MODULAR_HOLD": 1,
+          "NET_PROFIT_BELOW_FLOOR": 1,
+          "REWARD_RISK_BELOW_FLOOR": 3,
+          "ROLLING_BELOW_PRIOR_COMPLETED_LOW": 1,
+          "ROLLING_ENTRY_EXTENSION_OUTSIDE_BAND": 1,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T12:04:04.587193+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 4,
+          "MODULAR_STRATEGY_WAIT": 5
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "LIVE_NON_TRIAL_QUOTE_REQUIRED": 1,
+          "MODULAR_BLOCK_ENTRY": 3,
+          "MODULAR_HOLD": 1,
+          "NET_PROFIT_BELOW_FLOOR": 2,
+          "REWARD_RISK_BELOW_FLOOR": 4,
+          "ROLLING_BELOW_PRIOR_COMPLETED_LOW": 1,
+          "ROLLING_ENTRY_EXTENSION_OUTSIDE_BAND": 1,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T12:05:32.857125+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 4,
+          "MODULAR_STRATEGY_WAIT": 5
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "MODULAR_BLOCK_ENTRY": 2,
+          "MODULAR_HOLD": 1,
+          "NET_PROFIT_BELOW_FLOOR": 2,
+          "QUOTE_STALE_OR_FUTURE": 2,
+          "REWARD_RISK_BELOW_FLOOR": 4,
+          "ROLLING_BELOW_PRIOR_COMPLETED_LOW": 1,
+          "ROLLING_ENTRY_EXTENSION_OUTSIDE_BAND": 1,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T12:07:08.853960+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 3,
+          "MODULAR_STRATEGY_WAIT": 6
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "LIVE_NON_TRIAL_QUOTE_REQUIRED": 2,
+          "MODULAR_BLOCK_ENTRY": 2,
+          "MODULAR_HOLD": 1,
+          "NET_PROFIT_BELOW_FLOOR": 1,
+          "QUOTE_STALE_OR_FUTURE": 1,
+          "REWARD_RISK_BELOW_FLOOR": 3,
+          "ROLLING_BELOW_PRIOR_COMPLETED_LOW": 1,
+          "ROLLING_ENTRY_EXTENSION_OUTSIDE_BAND": 1,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T12:08:50.542717+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 3,
+          "MODULAR_STRATEGY_WAIT": 6
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "LIVE_NON_TRIAL_QUOTE_REQUIRED": 2,
+          "MODULAR_BLOCK_ENTRY": 1,
+          "MODULAR_HOLD": 1,
+          "NET_PROFIT_BELOW_FLOOR": 1,
+          "QUOTE_STALE_OR_FUTURE": 2,
+          "REWARD_RISK_BELOW_FLOOR": 3,
+          "ROLLING_BELOW_PRIOR_COMPLETED_LOW": 1,
+          "ROLLING_ENTRY_EXTENSION_OUTSIDE_BAND": 1,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T12:10:18.676057+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 4,
+          "MODULAR_STRATEGY_WAIT": 5
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "MODULAR_BLOCK_ENTRY": 3,
+          "MODULAR_HOLD": 1,
+          "NET_PROFIT_BELOW_FLOOR": 2,
+          "QUOTE_STALE_OR_FUTURE": 1,
+          "REWARD_RISK_BELOW_FLOOR": 4,
+          "ROLLING_BELOW_PRIOR_COMPLETED_LOW": 2,
+          "ROLLING_ENTRY_EXTENSION_OUTSIDE_BAND": 1,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T12:11:43.895734+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 4,
+          "MODULAR_STRATEGY_WAIT": 5
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "LIVE_NON_TRIAL_QUOTE_REQUIRED": 1,
+          "MODULAR_BLOCK_ENTRY": 1,
+          "MODULAR_HOLD": 1,
+          "NET_PROFIT_BELOW_FLOOR": 2,
+          "QUOTE_STALE_OR_FUTURE": 2,
+          "REWARD_RISK_BELOW_FLOOR": 4,
+          "ROLLING_BELOW_PRIOR_COMPLETED_LOW": 2,
+          "ROLLING_ENTRY_EXTENSION_OUTSIDE_BAND": 1,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T12:13:08.247110+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 4,
+          "MODULAR_STRATEGY_WAIT": 5
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "LIVE_NON_TRIAL_QUOTE_REQUIRED": 1,
+          "MODULAR_BLOCK_ENTRY": 2,
+          "MODULAR_HOLD": 1,
+          "NET_PROFIT_BELOW_FLOOR": 2,
+          "QUOTE_STALE_OR_FUTURE": 1,
+          "REWARD_RISK_BELOW_FLOOR": 4,
+          "ROLLING_BELOW_PRIOR_COMPLETED_LOW": 2,
+          "ROLLING_ENTRY_EXTENSION_OUTSIDE_BAND": 1,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T12:14:33.335846+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 4,
+          "MODULAR_STRATEGY_WAIT": 5
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "LIVE_NON_TRIAL_QUOTE_REQUIRED": 1,
+          "MODULAR_BLOCK_ENTRY": 2,
+          "MODULAR_HOLD": 1,
+          "NET_PROFIT_BELOW_FLOOR": 2,
+          "QUOTE_STALE_OR_FUTURE": 1,
+          "REWARD_RISK_BELOW_FLOOR": 4,
+          "ROLLING_BELOW_PRIOR_COMPLETED_LOW": 2,
+          "ROLLING_ENTRY_EXTENSION_OUTSIDE_BAND": 1,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T12:16:07.150872+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 5,
+          "MODULAR_STRATEGY_WAIT": 4
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "MODULAR_BLOCK_ENTRY": 2,
+          "MODULAR_HOLD": 1,
+          "NET_PROFIT_BELOW_FLOOR": 3,
+          "QUOTE_STALE_OR_FUTURE": 1,
+          "REWARD_RISK_BELOW_FLOOR": 5,
+          "ROLLING_BELOW_PRIOR_COMPLETED_LOW": 2,
+          "ROLLING_ENTRY_EXTENSION_OUTSIDE_BAND": 1,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T12:17:45.081398+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 5,
+          "MODULAR_STRATEGY_WAIT": 4
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "LIVE_NON_TRIAL_QUOTE_REQUIRED": 1,
+          "MODULAR_BLOCK_ENTRY": 2,
+          "MODULAR_HOLD": 1,
+          "NET_PROFIT_BELOW_FLOOR": 3,
+          "REWARD_RISK_BELOW_FLOOR": 5,
+          "ROLLING_BELOW_PRIOR_COMPLETED_LOW": 2,
+          "ROLLING_ENTRY_EXTENSION_OUTSIDE_BAND": 1,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T12:19:14.667372+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 4,
+          "MODULAR_STRATEGY_WAIT": 5
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "MODULAR_BLOCK_ENTRY": 3,
+          "MODULAR_HOLD": 1,
+          "NET_PROFIT_BELOW_FLOOR": 2,
+          "QUOTE_STALE_OR_FUTURE": 1,
+          "REWARD_RISK_BELOW_FLOOR": 4,
+          "ROLLING_BELOW_PRIOR_COMPLETED_LOW": 1,
+          "ROLLING_ENTRY_EXTENSION_OUTSIDE_BAND": 1,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T12:20:40.536590+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 5,
+          "MODULAR_STRATEGY_WAIT": 4
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "MODULAR_BLOCK_ENTRY": 3,
+          "MODULAR_HOLD": 1,
+          "NET_PROFIT_BELOW_FLOOR": 1,
+          "REWARD_RISK_BELOW_FLOOR": 5,
+          "ROLLING_BELOW_PRIOR_COMPLETED_LOW": 2,
+          "ROLLING_ENTRY_EXTENSION_OUTSIDE_BAND": 1,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T12:22:19.217448+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 5,
+          "MODULAR_STRATEGY_WAIT": 4
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "LIVE_NON_TRIAL_QUOTE_REQUIRED": 1,
+          "MODULAR_BLOCK_ENTRY": 2,
+          "MODULAR_HOLD": 1,
+          "NET_PROFIT_BELOW_FLOOR": 3,
+          "REWARD_RISK_BELOW_FLOOR": 5,
+          "ROLLING_BELOW_PRIOR_COMPLETED_LOW": 2,
+          "ROLLING_ENTRY_EXTENSION_OUTSIDE_BAND": 1,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T12:23:47.667807+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 4,
+          "MODULAR_STRATEGY_WAIT": 5
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "MODULAR_BLOCK_ENTRY": 3,
+          "MODULAR_HOLD": 1,
+          "NET_PROFIT_BELOW_FLOOR": 2,
+          "QUOTE_STALE_OR_FUTURE": 1,
+          "REWARD_RISK_BELOW_FLOOR": 4,
+          "ROLLING_BELOW_PRIOR_COMPLETED_LOW": 2,
+          "ROLLING_ENTRY_EXTENSION_OUTSIDE_BAND": 1,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T12:25:13.408532+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 5,
+          "MODULAR_STRATEGY_WAIT": 4
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "LIVE_NON_TRIAL_QUOTE_REQUIRED": 1,
+          "MODULAR_BLOCK_ENTRY": 1,
+          "MODULAR_HOLD": 1,
+          "NET_PROFIT_BELOW_FLOOR": 3,
+          "QUOTE_STALE_OR_FUTURE": 1,
+          "REWARD_RISK_BELOW_FLOOR": 5,
+          "ROLLING_BELOW_PRIOR_COMPLETED_LOW": 2,
+          "ROLLING_ENTRY_EXTENSION_OUTSIDE_BAND": 1,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T12:26:40.832232+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 4,
+          "MODULAR_STRATEGY_WAIT": 5
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "MODULAR_BLOCK_ENTRY": 3,
+          "MODULAR_HOLD": 1,
+          "NET_PROFIT_BELOW_FLOOR": 2,
+          "QUOTE_STALE_OR_FUTURE": 1,
+          "REWARD_RISK_BELOW_FLOOR": 4,
+          "ROLLING_BELOW_PRIOR_COMPLETED_LOW": 2,
+          "ROLLING_ENTRY_EXTENSION_OUTSIDE_BAND": 1,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T12:28:10.155844+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 5,
+          "MODULAR_STRATEGY_WAIT": 4
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "MODULAR_BLOCK_ENTRY": 2,
+          "MODULAR_HOLD": 1,
+          "NET_PROFIT_BELOW_FLOOR": 3,
+          "QUOTE_STALE_OR_FUTURE": 1,
+          "REWARD_RISK_BELOW_FLOOR": 5,
+          "ROLLING_BELOW_PRIOR_COMPLETED_LOW": 2,
+          "ROLLING_ENTRY_EXTENSION_OUTSIDE_BAND": 1,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T12:29:38.255705+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 4,
+          "MODULAR_STRATEGY_WAIT": 5
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "MODULAR_BLOCK_ENTRY": 2,
+          "MODULAR_HOLD": 1,
+          "NET_PROFIT_BELOW_FLOOR": 2,
+          "QUOTE_STALE_OR_FUTURE": 2,
+          "REWARD_RISK_BELOW_FLOOR": 4,
+          "ROLLING_BELOW_PRIOR_COMPLETED_LOW": 2,
+          "ROLLING_ENTRY_EXTENSION_OUTSIDE_BAND": 1,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T12:31:16.368689+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 4,
+          "MODULAR_STRATEGY_WAIT": 5
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "LIVE_NON_TRIAL_QUOTE_REQUIRED": 1,
+          "MODULAR_BLOCK_ENTRY": 1,
+          "MODULAR_HOLD": 1,
+          "NET_PROFIT_BELOW_FLOOR": 2,
+          "QUOTE_STALE_OR_FUTURE": 2,
+          "REWARD_RISK_BELOW_FLOOR": 4,
+          "ROLLING_BELOW_PRIOR_COMPLETED_LOW": 1,
+          "ROLLING_ENTRY_EXTENSION_OUTSIDE_BAND": 1,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T12:32:55.999262+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 4,
+          "MODULAR_STRATEGY_WAIT": 5
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "LIVE_NON_TRIAL_QUOTE_REQUIRED": 1,
+          "MODULAR_BLOCK_ENTRY": 2,
+          "MODULAR_HOLD": 1,
+          "NET_PROFIT_BELOW_FLOOR": 2,
+          "QUOTE_STALE_OR_FUTURE": 1,
+          "REWARD_RISK_BELOW_FLOOR": 4,
+          "ROLLING_BELOW_PRIOR_COMPLETED_LOW": 2,
+          "ROLLING_ENTRY_EXTENSION_OUTSIDE_BAND": 1,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T12:34:32.794870+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 3,
+          "MODULAR_STRATEGY_WAIT": 6
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "LIVE_NON_TRIAL_QUOTE_REQUIRED": 1,
+          "MODULAR_BLOCK_ENTRY": 1,
+          "MODULAR_HOLD": 1,
+          "NET_PROFIT_BELOW_FLOOR": 1,
+          "QUOTE_STALE_OR_FUTURE": 3,
+          "REWARD_RISK_BELOW_FLOOR": 3,
+          "ROLLING_BELOW_PRIOR_COMPLETED_LOW": 1,
+          "ROLLING_ENTRY_EXTENSION_OUTSIDE_BAND": 1,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T12:36:03.179094+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 4,
+          "MODULAR_STRATEGY_WAIT": 5
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "LIVE_NON_TRIAL_QUOTE_REQUIRED": 1,
+          "MODULAR_BLOCK_ENTRY": 3,
+          "MODULAR_HOLD": 1,
+          "NET_PROFIT_BELOW_FLOOR": 1,
+          "REWARD_RISK_BELOW_FLOOR": 4,
+          "ROLLING_BELOW_PRIOR_COMPLETED_LOW": 2,
+          "ROLLING_ENTRY_EXTENSION_OUTSIDE_BAND": 1,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T12:37:31.973008+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 5,
+          "MODULAR_STRATEGY_WAIT": 4
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "MODULAR_BLOCK_ENTRY": 3,
+          "MODULAR_HOLD": 1,
+          "NET_PROFIT_BELOW_FLOOR": 1,
+          "REWARD_RISK_BELOW_FLOOR": 5,
+          "ROLLING_BELOW_PRIOR_COMPLETED_LOW": 2,
+          "ROLLING_ENTRY_EXTENSION_OUTSIDE_BAND": 1,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T12:39:05.858076+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 5,
+          "MODULAR_STRATEGY_WAIT": 4
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "MODULAR_BLOCK_ENTRY": 2,
+          "MODULAR_HOLD": 1,
+          "NET_PROFIT_BELOW_FLOOR": 2,
+          "QUOTE_STALE_OR_FUTURE": 1,
+          "REWARD_RISK_BELOW_FLOOR": 5,
+          "ROLLING_BELOW_PRIOR_COMPLETED_LOW": 2,
+          "ROLLING_ENTRY_EXTENSION_OUTSIDE_BAND": 1,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T12:40:34.372002+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 5,
+          "MODULAR_STRATEGY_WAIT": 4
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "MODULAR_BLOCK_ENTRY": 2,
+          "MODULAR_HOLD": 1,
+          "NET_PROFIT_BELOW_FLOOR": 2,
+          "QUOTE_STALE_OR_FUTURE": 1,
+          "REWARD_RISK_BELOW_FLOOR": 5,
+          "ROLLING_BELOW_PRIOR_COMPLETED_LOW": 2,
+          "ROLLING_ENTRY_EXTENSION_OUTSIDE_BAND": 1,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T12:42:03.984418+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 4,
+          "MODULAR_STRATEGY_WAIT": 5
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "MODULAR_BLOCK_ENTRY": 2,
+          "MODULAR_HOLD": 1,
+          "NET_PROFIT_BELOW_FLOOR": 1,
+          "QUOTE_STALE_OR_FUTURE": 2,
+          "REWARD_RISK_BELOW_FLOOR": 4,
+          "ROLLING_BELOW_PRIOR_COMPLETED_LOW": 2,
+          "ROLLING_ENTRY_EXTENSION_OUTSIDE_BAND": 1,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T12:43:30.228563+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 5,
+          "MODULAR_STRATEGY_WAIT": 4
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "MODULAR_BLOCK_ENTRY": 2,
+          "MODULAR_HOLD": 1,
+          "NET_PROFIT_BELOW_FLOOR": 2,
+          "QUOTE_STALE_OR_FUTURE": 1,
+          "REWARD_RISK_BELOW_FLOOR": 5,
+          "ROLLING_BELOW_PRIOR_COMPLETED_LOW": 2,
+          "ROLLING_ENTRY_EXTENSION_OUTSIDE_BAND": 1,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T12:44:54.170907+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 5,
+          "MODULAR_STRATEGY_WAIT": 4
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "MODULAR_BLOCK_ENTRY": 3,
+          "MODULAR_HOLD": 1,
+          "NET_PROFIT_BELOW_FLOOR": 2,
+          "REWARD_RISK_BELOW_FLOOR": 5,
+          "ROLLING_BELOW_PRIOR_COMPLETED_LOW": 2,
+          "ROLLING_ENTRY_EXTENSION_OUTSIDE_BAND": 1,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T12:46:20.448419+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 5,
+          "MODULAR_STRATEGY_WAIT": 4
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "MODULAR_BLOCK_ENTRY": 2,
+          "MODULAR_HOLD": 1,
+          "NET_PROFIT_BELOW_FLOOR": 2,
+          "QUOTE_STALE_OR_FUTURE": 1,
+          "REWARD_RISK_BELOW_FLOOR": 5,
+          "ROLLING_BELOW_PRIOR_COMPLETED_LOW": 2,
+          "ROLLING_ENTRY_EXTENSION_OUTSIDE_BAND": 1,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T12:47:50.228673+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 4,
+          "MODULAR_STRATEGY_WAIT": 5
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "MODULAR_BLOCK_ENTRY": 1,
+          "MODULAR_HOLD": 1,
+          "NET_PROFIT_BELOW_FLOOR": 1,
+          "QUOTE_STALE_OR_FUTURE": 3,
+          "REWARD_RISK_BELOW_FLOOR": 4,
+          "ROLLING_BELOW_PRIOR_COMPLETED_LOW": 2,
+          "ROLLING_ENTRY_EXTENSION_OUTSIDE_BAND": 1,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T12:49:21.784868+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 4,
+          "MODULAR_STRATEGY_WAIT": 5
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "MODULAR_BLOCK_ENTRY": 3,
+          "MODULAR_HOLD": 1,
+          "NET_PROFIT_BELOW_FLOOR": 1,
+          "QUOTE_STALE_OR_FUTURE": 1,
+          "REWARD_RISK_BELOW_FLOOR": 4,
+          "ROLLING_BELOW_PRIOR_COMPLETED_LOW": 1,
+          "ROLLING_ENTRY_EXTENSION_OUTSIDE_BAND": 1,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T12:50:46.282688+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 4,
+          "MODULAR_STRATEGY_WAIT": 5
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "MODULAR_BLOCK_ENTRY": 3,
+          "MODULAR_HOLD": 1,
+          "NET_PROFIT_BELOW_FLOOR": 2,
+          "QUOTE_STALE_OR_FUTURE": 1,
+          "REWARD_RISK_BELOW_FLOOR": 4,
+          "ROLLING_BELOW_PRIOR_COMPLETED_LOW": 1,
+          "ROLLING_ENTRY_EXTENSION_OUTSIDE_BAND": 1,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T12:52:18.776926+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 4,
+          "MODULAR_STRATEGY_WAIT": 5
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "LIVE_NON_TRIAL_QUOTE_REQUIRED": 1,
+          "MODULAR_BLOCK_ENTRY": 2,
+          "MODULAR_HOLD": 1,
+          "NET_PROFIT_BELOW_FLOOR": 1,
+          "QUOTE_STALE_OR_FUTURE": 1,
+          "REWARD_RISK_BELOW_FLOOR": 4,
+          "ROLLING_BELOW_PRIOR_COMPLETED_LOW": 2,
+          "ROLLING_ENTRY_EXTENSION_OUTSIDE_BAND": 1,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T12:53:45.210852+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 5,
+          "MODULAR_STRATEGY_WAIT": 4
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "MODULAR_BLOCK_ENTRY": 3,
+          "MODULAR_HOLD": 1,
+          "NET_PROFIT_BELOW_FLOOR": 2,
+          "REWARD_RISK_BELOW_FLOOR": 5,
+          "ROLLING_BELOW_PRIOR_COMPLETED_LOW": 2,
+          "ROLLING_ENTRY_EXTENSION_OUTSIDE_BAND": 1,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T12:55:27.725209+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 5,
+          "MODULAR_STRATEGY_WAIT": 4
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "MODULAR_BLOCK_ENTRY": 3,
+          "MODULAR_HOLD": 1,
+          "NET_PROFIT_BELOW_FLOOR": 2,
+          "REWARD_RISK_BELOW_FLOOR": 5,
+          "ROLLING_BELOW_PRIOR_COMPLETED_LOW": 2,
+          "ROLLING_ENTRY_EXTENSION_OUTSIDE_BAND": 1,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T12:56:55.878151+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 2,
+          "MODULAR_STRATEGY_WAIT": 7
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "MODULAR_BLOCK_ENTRY": 1,
+          "MODULAR_HOLD": 1,
+          "QUOTE_STALE_OR_FUTURE": 5,
+          "REWARD_RISK_BELOW_FLOOR": 2,
+          "ROLLING_ENTRY_EXTENSION_OUTSIDE_BAND": 1,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T12:58:20.850608+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 4,
+          "MODULAR_STRATEGY_WAIT": 5
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "LIVE_NON_TRIAL_QUOTE_REQUIRED": 1,
+          "MODULAR_BLOCK_ENTRY": 3,
+          "MODULAR_HOLD": 1,
+          "REWARD_RISK_BELOW_FLOOR": 4,
+          "ROLLING_BELOW_PRIOR_COMPLETED_LOW": 1,
+          "ROLLING_ENTRY_EXTENSION_OUTSIDE_BAND": 1,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T12:59:54.328451+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 5,
+          "MODULAR_STRATEGY_WAIT": 4
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "MODULAR_BLOCK_ENTRY": 3,
+          "MODULAR_HOLD": 1,
+          "NET_PROFIT_BELOW_FLOOR": 2,
+          "REWARD_RISK_BELOW_FLOOR": 5,
+          "ROLLING_BELOW_PRIOR_COMPLETED_LOW": 2,
+          "ROLLING_ENTRY_EXTENSION_OUTSIDE_BAND": 1,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T13:01:24.509196+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 4,
+          "MODULAR_STRATEGY_WAIT": 5
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "MODULAR_BLOCK_ENTRY": 3,
+          "MODULAR_HOLD": 1,
+          "QUOTE_STALE_OR_FUTURE": 1,
+          "REWARD_RISK_BELOW_FLOOR": 4,
+          "ROLLING_BELOW_PRIOR_COMPLETED_LOW": 1,
+          "ROLLING_ENTRY_EXTENSION_OUTSIDE_BAND": 1,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T13:02:53.475480+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 4,
+          "MODULAR_STRATEGY_WAIT": 5
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "MODULAR_BLOCK_ENTRY": 3,
+          "MODULAR_HOLD": 1,
+          "NET_PROFIT_BELOW_FLOOR": 1,
+          "QUOTE_STALE_OR_FUTURE": 1,
+          "REWARD_RISK_BELOW_FLOOR": 4,
+          "ROLLING_BELOW_PRIOR_COMPLETED_LOW": 2,
+          "ROLLING_ENTRY_EXTENSION_OUTSIDE_BAND": 1,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T13:04:21.059965+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 4,
+          "MODULAR_STRATEGY_WAIT": 5
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "LIVE_NON_TRIAL_QUOTE_REQUIRED": 1,
+          "MODULAR_BLOCK_ENTRY": 2,
+          "MODULAR_HOLD": 1,
+          "NET_PROFIT_BELOW_FLOOR": 1,
+          "QUOTE_STALE_OR_FUTURE": 1,
+          "REWARD_RISK_BELOW_FLOOR": 4,
+          "ROLLING_BELOW_PRIOR_COMPLETED_LOW": 2,
+          "ROLLING_ENTRY_EXTENSION_OUTSIDE_BAND": 1,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T13:05:49.032948+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 5,
+          "MODULAR_STRATEGY_WAIT": 4
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "MODULAR_BLOCK_ENTRY": 2,
+          "MODULAR_HOLD": 1,
+          "NET_PROFIT_BELOW_FLOOR": 1,
+          "QUOTE_STALE_OR_FUTURE": 1,
+          "REWARD_RISK_BELOW_FLOOR": 5,
+          "ROLLING_BELOW_PRIOR_COMPLETED_LOW": 2,
+          "ROLLING_ENTRY_EXTENSION_OUTSIDE_BAND": 1,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T13:07:15.967586+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 5,
+          "MODULAR_STRATEGY_WAIT": 4
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "MODULAR_BLOCK_ENTRY": 3,
+          "MODULAR_HOLD": 1,
+          "NET_PROFIT_BELOW_FLOOR": 1,
+          "REWARD_RISK_BELOW_FLOOR": 5,
+          "ROLLING_BELOW_PRIOR_COMPLETED_LOW": 2,
+          "ROLLING_ENTRY_EXTENSION_OUTSIDE_BAND": 1,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T13:08:44.490180+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 5,
+          "MODULAR_STRATEGY_WAIT": 4
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "MODULAR_BLOCK_ENTRY": 2,
+          "MODULAR_HOLD": 1,
+          "NET_PROFIT_BELOW_FLOOR": 1,
+          "QUOTE_STALE_OR_FUTURE": 1,
+          "REWARD_RISK_BELOW_FLOOR": 5,
+          "ROLLING_BELOW_PRIOR_COMPLETED_LOW": 2,
+          "ROLLING_ENTRY_EXTENSION_OUTSIDE_BAND": 1,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T13:10:11.428516+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 4,
+          "MODULAR_STRATEGY_WAIT": 5
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "MODULAR_BLOCK_ENTRY": 3,
+          "MODULAR_HOLD": 1,
+          "NET_PROFIT_BELOW_FLOOR": 1,
+          "QUOTE_STALE_OR_FUTURE": 1,
+          "REWARD_RISK_BELOW_FLOOR": 4,
+          "ROLLING_BELOW_PRIOR_COMPLETED_LOW": 2,
+          "ROLLING_ENTRY_EXTENSION_OUTSIDE_BAND": 1,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 1
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T13:11:39.928406+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 5,
+          "MODULAR_STRATEGY_WAIT": 4
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "MODULAR_BLOCK_ENTRY": 3,
+          "MODULAR_HOLD": 1,
+          "NET_PROFIT_BELOW_FLOOR": 1,
+          "REWARD_RISK_BELOW_FLOOR": 5,
+          "ROLLING_BELOW_PRIOR_COMPLETED_LOW": 2,
+          "ROLLING_ENTRY_EXTENSION_OUTSIDE_BAND": 1,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T13:13:12.261461+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 5,
+          "MODULAR_STRATEGY_WAIT": 4
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "MODULAR_BLOCK_ENTRY": 3,
+          "MODULAR_HOLD": 1,
+          "NET_PROFIT_BELOW_FLOOR": 2,
+          "REWARD_RISK_BELOW_FLOOR": 5,
+          "ROLLING_BELOW_PRIOR_COMPLETED_LOW": 2,
+          "ROLLING_ENTRY_EXTENSION_OUTSIDE_BAND": 1,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T13:14:37.995523+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 4,
+          "MODULAR_STRATEGY_WAIT": 5
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "MODULAR_BLOCK_ENTRY": 3,
+          "MODULAR_HOLD": 1,
+          "QUOTE_STALE_OR_FUTURE": 1,
+          "REWARD_RISK_BELOW_FLOOR": 4,
+          "ROLLING_BELOW_PRIOR_COMPLETED_LOW": 1,
+          "ROLLING_ENTRY_EXTENSION_OUTSIDE_BAND": 1,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T13:16:12.393557+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 4,
+          "MODULAR_STRATEGY_WAIT": 5
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "MODULAR_BLOCK_ENTRY": 3,
+          "MODULAR_HOLD": 1,
+          "NET_PROFIT_BELOW_FLOOR": 1,
+          "QUOTE_STALE_OR_FUTURE": 1,
+          "REWARD_RISK_BELOW_FLOOR": 4,
+          "ROLLING_BELOW_PRIOR_COMPLETED_LOW": 2,
+          "ROLLING_ENTRY_EXTENSION_OUTSIDE_BAND": 1,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T13:17:47.894117+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 5,
+          "MODULAR_STRATEGY_WAIT": 4
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "LIVE_NON_TRIAL_QUOTE_REQUIRED": 1,
+          "MODULAR_BLOCK_ENTRY": 2,
+          "MODULAR_HOLD": 1,
+          "NET_PROFIT_BELOW_FLOOR": 1,
+          "REWARD_RISK_BELOW_FLOOR": 5,
+          "ROLLING_BELOW_PRIOR_COMPLETED_LOW": 2,
+          "ROLLING_ENTRY_EXTENSION_OUTSIDE_BAND": 1,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T13:19:15.598879+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 5,
+          "MODULAR_STRATEGY_WAIT": 4
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "MODULAR_BLOCK_ENTRY": 3,
+          "MODULAR_HOLD": 1,
+          "NET_PROFIT_BELOW_FLOOR": 1,
+          "REWARD_RISK_BELOW_FLOOR": 5,
+          "ROLLING_BELOW_PRIOR_COMPLETED_LOW": 2,
+          "ROLLING_ENTRY_EXTENSION_OUTSIDE_BAND": 1,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T13:20:44.209549+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 4,
+          "MODULAR_STRATEGY_WAIT": 5
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "MODULAR_BLOCK_ENTRY": 3,
+          "MODULAR_HOLD": 1,
+          "NET_PROFIT_BELOW_FLOOR": 1,
+          "QUOTE_STALE_OR_FUTURE": 1,
+          "REWARD_RISK_BELOW_FLOOR": 4,
+          "ROLLING_BELOW_PRIOR_COMPLETED_LOW": 1,
+          "ROLLING_ENTRY_EXTENSION_OUTSIDE_BAND": 1,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T13:22:12.520696+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 4,
+          "MODULAR_STRATEGY_WAIT": 5
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "MODULAR_BLOCK_ENTRY": 3,
+          "MODULAR_HOLD": 1,
+          "NET_PROFIT_BELOW_FLOOR": 1,
+          "QUOTE_STALE_OR_FUTURE": 1,
+          "REWARD_RISK_BELOW_FLOOR": 4,
+          "ROLLING_BELOW_PRIOR_COMPLETED_LOW": 2,
+          "ROLLING_ENTRY_EXTENSION_OUTSIDE_BAND": 1,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T13:23:41.807519+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 4,
+          "MODULAR_STRATEGY_WAIT": 5
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "MODULAR_BLOCK_ENTRY": 3,
+          "MODULAR_HOLD": 1,
+          "NET_PROFIT_BELOW_FLOOR": 1,
+          "QUOTE_STALE_OR_FUTURE": 1,
+          "REWARD_RISK_BELOW_FLOOR": 4,
+          "ROLLING_BELOW_PRIOR_COMPLETED_LOW": 1,
+          "ROLLING_ENTRY_EXTENSION_OUTSIDE_BAND": 1,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T13:25:07.286392+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 5,
+          "MODULAR_STRATEGY_WAIT": 4
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "MODULAR_BLOCK_ENTRY": 3,
+          "MODULAR_HOLD": 1,
+          "NET_PROFIT_BELOW_FLOOR": 2,
+          "REWARD_RISK_BELOW_FLOOR": 5,
+          "ROLLING_BELOW_PRIOR_COMPLETED_LOW": 2,
+          "ROLLING_ENTRY_EXTENSION_OUTSIDE_BAND": 1,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T13:26:31.765588+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 4,
+          "MODULAR_STRATEGY_WAIT": 5
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "MODULAR_BLOCK_ENTRY": 3,
+          "MODULAR_HOLD": 1,
+          "NET_PROFIT_BELOW_FLOOR": 1,
+          "QUOTE_STALE_OR_FUTURE": 1,
+          "REWARD_RISK_BELOW_FLOOR": 4,
+          "ROLLING_BELOW_PRIOR_COMPLETED_LOW": 2,
+          "ROLLING_ENTRY_EXTENSION_OUTSIDE_BAND": 1,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T13:28:04.522646+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 4,
+          "MODULAR_STRATEGY_WAIT": 5
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "LIVE_NON_TRIAL_QUOTE_REQUIRED": 1,
+          "MODULAR_BLOCK_ENTRY": 2,
+          "MODULAR_HOLD": 1,
+          "NET_PROFIT_BELOW_FLOOR": 1,
+          "QUOTE_STALE_OR_FUTURE": 1,
+          "REWARD_RISK_BELOW_FLOOR": 4,
+          "ROLLING_BELOW_PRIOR_COMPLETED_LOW": 2,
+          "ROLLING_ENTRY_EXTENSION_OUTSIDE_BAND": 1,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      },
+      {
+        "at": "2026-12-15T13:29:31.810785+08:00",
+        "symbols_observed": 9,
+        "review_scope": [
+          "2207",
+          "2345",
+          "2385",
+          "2633",
+          "3023",
+          "6163",
+          "6199",
+          "7765",
+          "8016"
+        ],
+        "states": {
+          "ECONOMIC_BLOCKED": 5,
+          "MODULAR_STRATEGY_WAIT": 4
+        },
+        "blockers": {
+          "CAPITAL_OR_RISK_CAP": 1,
+          "LIVE_NON_TRIAL_QUOTE_REQUIRED": 1,
+          "MODULAR_BLOCK_ENTRY": 2,
+          "MODULAR_HOLD": 1,
+          "NET_PROFIT_BELOW_FLOOR": 2,
+          "REWARD_RISK_BELOW_FLOOR": 5,
+          "ROLLING_BELOW_PRIOR_COMPLETED_LOW": 2,
+          "ROLLING_ENTRY_EXTENSION_OUTSIDE_BAND": 1,
+          "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 2
+        },
+        "llm_calls": 0,
+        "orders_sent": 0
+      }
+    ]
+  },
+  "quotes": {
+    "latest_batch_at_taipei": "2026-12-15T13:31:07.324149+08:00",
+    "latest_batch_size": 9,
+    "last_batch_issue_counts": {
+      "LIVE_NON_TRIAL_QUOTE_REQUIRED": 9
+    },
+    "missing_fields": {
+      "bid": 0,
+      "ask": 0,
+      "last_price": 0
+    },
+    "intraday_history_coverage": {
+      "2207": {
+        "stored_observations": 182,
+        "last_at": "2026-12-15T13:29:25+08:00"
+      },
+      "2385": {
+        "stored_observations": 98,
+        "last_at": "2026-12-15T13:29:03+08:00"
+      },
+      "2633": {
+        "stored_observations": 76,
+        "last_at": "2026-12-15T13:26:26+08:00"
+      },
+      "6163": {
+        "stored_observations": 401,
+        "last_at": "2026-12-15T13:29:57+08:00"
+      },
+      "8016": {
+        "stored_observations": 86,
+        "last_at": "2026-12-15T13:28:55+08:00"
+      },
+      "7765": {
+        "stored_observations": 331,
+        "last_at": "2026-12-15T13:29:26+08:00"
+      },
+      "3023": {
+        "stored_observations": 100,
+        "last_at": "2026-12-15T13:29:27+08:00"
+      },
+      "2345": {
+        "stored_observations": 1496,
+        "last_at": "2026-12-15T13:29:59+08:00"
+      },
+      "6199": {
+        "stored_observations": 178,
+        "last_at": "2026-12-15T13:29:08+08:00"
+      }
+    },
+    "latest_batch": [
+      {
+        "symbol": "2207",
+        "exchange": "TWSE",
+        "quote_status": "LAST_KNOWN",
+        "is_trial": false,
+        "quote_timestamp": "2026-12-15T13:30:00+08:00",
+        "quote_basis": "capital_intraday_odd_lot",
+        "problem": "LIVE_NON_TRIAL_QUOTE_REQUIRED",
+        "bid": 529.0,
+        "ask": 534.0,
+        "last_price": 533.0
+      },
+      {
+        "symbol": "2345",
+        "exchange": "TWSE",
+        "quote_status": "LAST_KNOWN",
+        "is_trial": false,
+        "quote_timestamp": "2026-12-15T13:30:00+08:00",
+        "quote_basis": "capital_intraday_odd_lot",
+        "problem": "LIVE_NON_TRIAL_QUOTE_REQUIRED",
+        "bid": 1590.0,
+        "ask": 1595.0,
+        "last_price": 1595.0
+      },
+      {
+        "symbol": "2385",
+        "exchange": "TWSE",
+        "quote_status": "LAST_KNOWN",
+        "is_trial": false,
+        "quote_timestamp": "2026-12-15T13:30:00+08:00",
+        "quote_basis": "capital_intraday_odd_lot",
+        "problem": "LIVE_NON_TRIAL_QUOTE_REQUIRED",
+        "bid": 93.5,
+        "ask": 93.6,
+        "last_price": 93.8
+      },
+      {
+        "symbol": "2633",
+        "exchange": "TWSE",
+        "quote_status": "LAST_KNOWN",
+        "is_trial": false,
+        "quote_timestamp": "2026-12-15T13:30:00+08:00",
+        "quote_basis": "capital_intraday_odd_lot",
+        "problem": "LIVE_NON_TRIAL_QUOTE_REQUIRED",
+        "bid": 25.2,
+        "ask": 25.25,
+        "last_price": 25.25
+      },
+      {
+        "symbol": "6163",
+        "exchange": "TPEX",
+        "quote_status": "LAST_KNOWN",
+        "is_trial": false,
+        "quote_timestamp": "2026-12-15T13:30:00+08:00",
+        "quote_basis": "capital_intraday_odd_lot",
+        "problem": "LIVE_NON_TRIAL_QUOTE_REQUIRED",
+        "bid": 39.5,
+        "ask": 39.55,
+        "last_price": 39.55
+      },
+      {
+        "symbol": "8016",
+        "exchange": "TWSE",
+        "quote_status": "LAST_KNOWN",
+        "is_trial": false,
+        "quote_timestamp": "2026-12-15T13:30:00+08:00",
+        "quote_basis": "capital_intraday_odd_lot",
+        "problem": "LIVE_NON_TRIAL_QUOTE_REQUIRED",
+        "bid": 243.5,
+        "ask": 246.0,
+        "last_price": 246.0
+      },
+      {
+        "symbol": "7765",
+        "exchange": "TWSE",
+        "quote_status": "LAST_KNOWN",
+        "is_trial": false,
+        "quote_timestamp": "2026-12-15T13:30:00+08:00",
+        "quote_basis": "capital_intraday_odd_lot",
+        "problem": "LIVE_NON_TRIAL_QUOTE_REQUIRED",
+        "bid": 472.5,
+        "ask": 473.0,
+        "last_price": 473.0
+      },
+      {
+        "symbol": "6199",
+        "exchange": "TPEX",
+        "quote_status": "LAST_KNOWN",
+        "is_trial": false,
+        "quote_timestamp": "2026-12-15T13:30:00+08:00",
+        "quote_basis": "capital_intraday_odd_lot",
+        "problem": "LIVE_NON_TRIAL_QUOTE_REQUIRED",
+        "bid": 183.5,
+        "ask": 184.0,
+        "last_price": 183.0
+      },
+      {
+        "symbol": "3023",
+        "exchange": "TWSE",
+        "quote_status": "LAST_KNOWN",
+        "is_trial": false,
+        "quote_timestamp": "2026-12-15T13:30:00+08:00",
+        "quote_basis": "capital_intraday_odd_lot",
+        "problem": "LIVE_NON_TRIAL_QUOTE_REQUIRED",
+        "bid": 275.0,
+        "ask": 277.5,
+        "last_price": 277.5
+      }
+    ]
+  },
+  "trading": {
+    "attempts": 0,
+    "broker_submissions": 0,
+    "broker_accepted": 0,
+    "broker_confirmed_orders": 0,
+    "broker_confirmed_shares": 0,
+    "unresolved": 0,
+    "pending_buy_orders": 0,
+    "ledger_fill_repairs": 0,
+    "ledger_position_repairs": 0,
+    "orders_with_event_today_started_earlier": 0,
+    "historical_attempts_excluded": 40,
+    "broker_crosschecks": [],
+    "handoffs": [],
+    "attempt_details": [],
+    "ledger_events": []
+  },
+  "errors": {
+    "feed_event_counts": {
+      "BROKER_READ_ERROR": 28,
+      "BROKER_READ_RECOVERED": 28
+    },
+    "broker_read_errors": [
+      {
+        "at": "2026-12-15T01:42:50.809588+08:00",
+        "code": "BROKER_READ_DEADLINE_EXCEEDED:RESTART_REQUIRED"
+      },
+      {
+        "at": "2026-12-15T01:48:18.013677+08:00",
+        "code": "BROKER_READ_DEADLINE_EXCEEDED:RESTART_REQUIRED"
+      },
+      {
+        "at": "2026-12-15T02:00:17.124279+08:00",
+        "code": "BROKER_READ_DEADLINE_EXCEEDED:RESTART_REQUIRED"
+      },
+      {
+        "at": "2026-12-15T02:06:44.972885+08:00",
+        "code": "BROKER_READ_DEADLINE_EXCEEDED:RESTART_REQUIRED"
+      },
+      {
+        "at": "2026-12-15T03:31:39.332157+08:00",
+        "code": "BROKER_READ_DEADLINE_EXCEEDED:RESTART_REQUIRED"
+      },
+      {
+        "at": "2026-12-15T03:35:20.704189+08:00",
+        "code": "BROKER_READ_DEADLINE_EXCEEDED:RESTART_REQUIRED"
+      },
+      {
+        "at": "2026-12-15T03:39:05.804628+08:00",
+        "code": "BROKER_READ_DEADLINE_EXCEEDED:RESTART_REQUIRED"
+      },
+      {
+        "at": "2026-12-15T03:53:24.775865+08:00",
+        "code": "BROKER_READ_DEADLINE_EXCEEDED:RESTART_REQUIRED"
+      },
+      {
+        "at": "2026-12-15T04:21:18.474474+08:00",
+        "code": "BROKER_READ_DEADLINE_EXCEEDED:RESTART_REQUIRED"
+      },
+      {
+        "at": "2026-12-15T05:07:19.583562+08:00",
+        "code": "BROKER_READ_DEADLINE_EXCEEDED:RESTART_REQUIRED"
+      },
+      {
+        "at": "2026-12-15T05:15:43.996158+08:00",
+        "code": "BROKER_READ_DEADLINE_EXCEEDED:RESTART_REQUIRED"
+      },
+      {
+        "at": "2026-12-15T05:24:21.554067+08:00",
+        "code": "BROKER_READ_DEADLINE_EXCEEDED:RESTART_REQUIRED"
+      },
+      {
+        "at": "2026-12-15T05:38:24.541771+08:00",
+        "code": "BROKER_READ_DEADLINE_EXCEEDED:RESTART_REQUIRED"
+      },
+      {
+        "at": "2026-12-15T05:51:02.773870+08:00",
+        "code": "BROKER_READ_DEADLINE_EXCEEDED:RESTART_REQUIRED"
+      },
+      {
+        "at": "2026-12-15T05:59:01.966303+08:00",
+        "code": "BROKER_READ_DEADLINE_EXCEEDED:RESTART_REQUIRED"
+      },
+      {
+        "at": "2026-12-15T06:02:30.914379+08:00",
+        "code": "BROKER_READ_DEADLINE_EXCEEDED:RESTART_REQUIRED"
+      },
+      {
+        "at": "2026-12-15T06:17:16.175876+08:00",
+        "code": "BROKER_READ_DEADLINE_EXCEEDED:RESTART_REQUIRED"
+      },
+      {
+        "at": "2026-12-15T06:24:58.179103+08:00",
+        "code": "BROKER_READ_DEADLINE_EXCEEDED:RESTART_REQUIRED"
+      },
+      {
+        "at": "2026-12-15T06:34:26.386064+08:00",
+        "code": "BROKER_READ_DEADLINE_EXCEEDED:RESTART_REQUIRED"
+      },
+      {
+        "at": "2026-12-15T07:32:08.246302+08:00",
+        "code": "BROKER_READ_DEADLINE_EXCEEDED:RESTART_REQUIRED"
+      },
+      {
+        "at": "2026-12-15T07:42:03.837880+08:00",
+        "code": "BROKER_READ_DEADLINE_EXCEEDED:RESTART_REQUIRED"
+      },
+      {
+        "at": "2026-12-15T07:54:46.292964+08:00",
+        "code": "BROKER_READ_DEADLINE_EXCEEDED:RESTART_REQUIRED"
+      },
+      {
+        "at": "2026-12-15T08:07:11.483769+08:00",
+        "code": "BROKER_READ_DEADLINE_EXCEEDED:RESTART_REQUIRED"
+      },
+      {
+        "at": "2026-12-15T08:15:03.669053+08:00",
+        "code": "BROKER_READ_DEADLINE_EXCEEDED:RESTART_REQUIRED"
+      },
+      {
+        "at": "2026-12-15T08:28:33.691123+08:00",
+        "code": "BROKER_READ_DEADLINE_EXCEEDED:RESTART_REQUIRED"
+      },
+      {
+        "at": "2026-12-15T08:34:17.566601+08:00",
+        "code": "BROKER_READ_DEADLINE_EXCEEDED:RESTART_REQUIRED"
+      },
+      {
+        "at": "2026-12-15T08:44:45.313435+08:00",
+        "code": "BROKER_READ_DEADLINE_EXCEEDED:RESTART_REQUIRED"
+      },
+      {
+        "at": "2026-12-15T08:51:27.780891+08:00",
+        "code": "BROKER_READ_DEADLINE_EXCEEDED:RESTART_REQUIRED"
+      }
+    ],
+    "broker_read_recoveries": [
+      {
+        "at": "2026-12-15T01:44:27.904436+08:00",
+        "checked_at": "2026-12-15T01:43:54+08:00"
+      },
+      {
+        "at": "2026-12-15T01:50:03.443354+08:00",
+        "checked_at": "2026-12-15T01:49:31+08:00"
+      },
+      {
+        "at": "2026-12-15T02:01:37.743930+08:00",
+        "checked_at": "2026-12-15T02:01:17+08:00"
+      },
+      {
+        "at": "2026-12-15T02:12:59.414760+08:00",
+        "checked_at": "2026-12-15T02:12:50+08:00"
+      },
+      {
+        "at": "2026-12-15T03:33:20.542365+08:00",
+        "checked_at": "2026-12-15T03:33:10+08:00"
+      },
+      {
+        "at": "2026-12-15T03:37:05.534934+08:00",
+        "checked_at": "2026-12-15T03:36:42+08:00"
+      },
+      {
+        "at": "2026-12-15T03:40:20.248074+08:00",
+        "checked_at": "2026-12-15T03:40:06+08:00"
+      },
+      {
+        "at": "2026-12-15T03:55:24.362061+08:00",
+        "checked_at": "2026-12-15T03:54:24+08:00"
+      },
+      {
+        "at": "2026-12-15T04:22:48.824790+08:00",
+        "checked_at": "2026-12-15T04:22:18+08:00"
+      },
+      {
+        "at": "2026-12-15T05:08:45.040848+08:00",
+        "checked_at": "2026-12-15T05:08:19+08:00"
+      },
+      {
+        "at": "2026-12-15T05:19:29.388760+08:00",
+        "checked_at": "2026-12-15T05:18:44+08:00"
+      },
+      {
+        "at": "2026-12-15T05:25:45.494060+08:00",
+        "checked_at": "2026-12-15T05:25:21+08:00"
+      },
+      {
+        "at": "2026-12-15T05:40:10.508532+08:00",
+        "checked_at": "2026-12-15T05:39:24+08:00"
+      },
+      {
+        "at": "2026-12-15T05:57:01.694695+08:00",
+        "checked_at": "2026-12-15T05:56:06+08:00"
+      },
+      {
+        "at": "2026-12-15T06:00:30.722293+08:00",
+        "checked_at": "2026-12-15T06:00:02+08:00"
+      },
+      {
+        "at": "2026-12-15T06:11:49.834962+08:00",
+        "checked_at": "2026-12-15T06:11:41+08:00"
+      },
+      {
+        "at": "2026-12-15T06:22:58.035163+08:00",
+        "checked_at": "2026-12-15T06:22:17+08:00"
+      },
+      {
+        "at": "2026-12-15T06:28:50.482053+08:00",
+        "checked_at": "2026-12-15T06:28:10+08:00"
+      },
+      {
+        "at": "2026-12-15T07:26:33.115816+08:00",
+        "checked_at": "2026-12-15T07:26:12+08:00"
+      },
+      {
+        "at": "2026-12-15T07:38:18.232899+08:00",
+        "checked_at": "2026-12-15T07:37:09+08:00"
+      },
+      {
+        "at": "2026-12-15T07:49:18.824445+08:00",
+        "checked_at": "2026-12-15T07:49:09+08:00"
+      },
+      {
+        "at": "2026-12-15T08:05:11.207062+08:00",
+        "checked_at": "2026-12-15T08:03:49+08:00"
+      },
+      {
+        "at": "2026-12-15T08:13:03.460335+08:00",
+        "checked_at": "2026-12-15T08:12:11+08:00"
+      },
+      {
+        "at": "2026-12-15T08:24:14.602553+08:00",
+        "checked_at": "2026-12-15T08:24:04+08:00"
+      },
+      {
+        "at": "2026-12-15T08:32:05.969796+08:00",
+        "checked_at": "2026-12-15T08:31:36+08:00"
+      },
+      {
+        "at": "2026-12-15T08:35:41.255062+08:00",
+        "checked_at": "2026-12-15T08:35:17+08:00"
+      },
+      {
+        "at": "2026-12-15T08:46:36.569944+08:00",
+        "checked_at": "2026-12-15T08:45:45+08:00"
+      },
+      {
+        "at": "2026-12-15T08:58:52.685728+08:00",
+        "checked_at": "2026-12-15T08:58:35+08:00"
+      }
+    ],
+    "broker_read_errors_in_regular_session": 0,
+    "supervisor_abnormal_exits": [],
+    "memory_pressure_events": [],
+    "windows_inspection_unavailable_observations": [
+      {
+        "at": "2026-12-15T08:00:40.337615+08:00",
+        "last_observation": "STARTUP_INSPECTION_UNAVAILABLE"
+      },
+      {
+        "at": "2026-12-15T12:01:14.187075+08:00",
+        "last_observation": "STARTUP_INSPECTION_UNAVAILABLE"
+      }
+    ]
+  },
+  "scope": {
+    "sqlite": "Separate SQLite mode=ro read transactions. File snapshots have their own timestamps.",
+    "market": "Ordinary session close snapshot before the after-hours odd-lot match. Actual per-symbol last matching time not independently verified.",
+    "trades": "Formal automated execution and persisted broker reconciliation. Unobserved external manual trades are UNKNOWN.",
+    "cycle_counts": "Repeated cross-cycle observations; not a count of unique trading opportunities."
+  }
+}
