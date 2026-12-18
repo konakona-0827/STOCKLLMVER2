@@ -10,21 +10,30 @@ from .company_events import event_facts
 from .data import validate_quote,validate_reference,plan_quote_problem
 
 
+def commission(gross, p):
+    rate = Decimal(str(p["commission_rate"]))
+    return max(Decimal(str(p["minimum_commission_twd"])),
+               (gross * rate).to_integral_value(rounding=ROUND_FLOOR))
+
+
+def net_exit(price, quantity, spread, p):
+    d = lambda x: Decimal(str(x))
+    gross = (d(price) - d(spread)) * (1 - d(p["slippage_bps_each_side"]) / 10000) * quantity
+    if gross <= 0:
+        raise ValueError("EXIT_PRICE_NONPOSITIVE")
+    tax = (gross * d(p["sell_tax_rate"])).to_integral_value(rounding=ROUND_CEILING)
+    return gross - commission(gross, p) - tax
+
+
 def economics(entry, stop, target, quantity, spread, p):
     d = lambda x: Decimal(str(x))
     if type(quantity) is not int or quantity <= 0 or not 0 < stop < entry < target or spread < 0:
         raise ValueError("INVALID_SCENARIO")
     slip = d(p["slippage_bps_each_side"]) / 10000
     cost = d(entry) * (1 + slip) * quantity
-    proceeds = (d(target) - d(spread)) * (1 - slip) * quantity
-    salvage = (d(stop) - d(spread)) * (1 - slip) * quantity
-    if salvage <= 0:
-        raise ValueError("EXIT_PRICE_NONPOSITIVE")
-    fee = lambda gross: max(d(p["minimum_commission_twd"]), (gross * d(p["commission_rate"])).to_integral_value(rounding=ROUND_FLOOR))
-    tax = lambda gross: (gross * d(p["sell_tax_rate"])).to_integral_value(rounding=ROUND_CEILING)
-    invested = cost + fee(cost)
-    gain = proceeds - fee(proceeds) - tax(proceeds) - invested
-    loss = invested - (salvage - fee(salvage) - tax(salvage))
+    invested = cost + commission(cost, p)
+    gain = net_exit(target, quantity, spread, p) - invested
+    loss = invested - net_exit(stop, quantity, spread, p)
     return dict(quantity=quantity, entry=entry, stop=stop, target=target,
         invested_twd=round(float(invested), 4), net_profit_twd=round(float(gain), 4),
         modeled_loss_twd=round(float(loss), 4), net_return=round(float(gain / invested), 6),
@@ -235,6 +244,9 @@ def build(symbol, dataset, at, p, raw_quote=None, event=None, account=None):
     rolling=(account or {}).get('rolling_plan')
     scenarios = (rolling_routes(rolling,bars,f,q,p,routing_account) if q and rolling_applies(rolling,modular)
                  else routes(bars, f, q, p,price_reference,routing_account))
+    if q and rolling_applies(rolling, modular) and rolling['version'] == 'rolling-plan-20261207-v1':
+        from .rolling_plan import shadow
+        base['s05_shadow'] = shadow(rolling, bars, f, q, p, routing_account)
     # Data availability and trade economics are explicit, separate dimensions.
     eligible = [r for r in scenarios if r["eligible"]]
     base.update(state="REVIEW_PENDING" if eligible else "ECONOMIC_BLOCKED",

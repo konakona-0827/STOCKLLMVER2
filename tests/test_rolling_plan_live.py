@@ -71,6 +71,14 @@ class RollingLivePlanTests(unittest.TestCase):
             modular_strategy=dict(action='BUY',selected_skill='S05',position_ratio='0.20',
                 version='TEST',latest_completed_bar='2026-12-06'))
         result=build('1111',ds,'2026-12-07T10:00:00+08:00',self.p,self.quote,account=account)
+        blocked = build('1111', ds, '2026-12-07T10:00:00+08:00', self.p,
+                        dict(self.quote, bid=99.9), account=account)
+        self.assertEqual(blocked['state'], 'ECONOMIC_BLOCKED')
+        self.assertEqual(blocked['packet']['selected_routes'], [])
+        self.assertTrue(blocked['s05_shadow']['reviewable'])
+        self.assertNotIn('s05_shadow', blocked['packet'])
+        self.assertNotIn('route_id', blocked['s05_shadow'])
+        self.assertEqual(blocked['s05_shadow']['economics']['stop'], 97)
         self.assertEqual(result['state'],'REVIEW_PENDING',result['reasons'])
         self.assertEqual(result['packet']['decision_scope'],'RESEARCH_ONLY_NOT_ORDER_PERMISSION')
         self.assertEqual(result['packet']['evidence'][2]['facts'][0]['plan_revision'],self.cfg['version'])

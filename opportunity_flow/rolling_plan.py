@@ -4,6 +4,17 @@ from pathlib import Path
 from .common import digest,read
 
 
+V2 = 'rolling-plan-20261218-v2'
+
+
+def revised(config):
+    # One predeclared hypothesis. Never switch live accounts implicitly.
+    c = dict(config, version=V2, stop_fraction=.03, target_fraction=.08,
+             evidence_scope='S05_FORWARD_VALIDATION')
+    c.pop('sha256', None)
+    return dict(c, sha256=digest(c))
+
+
 def load(account_root):
     path=Path(account_root)/'config/rolling_plan_live.json'
     if not path.exists():return None
@@ -63,8 +74,9 @@ def routes(config,bars,features,quote,policy,account):
     if e['net_return']<policy['minimum_net_return']:reasons.append('NET_RETURN_BELOW_FLOOR')
     if e['reward_risk'] is None or e['reward_risk']<policy['minimum_reward_risk']:reasons.append('REWARD_RISK_BELOW_FLOOR')
     overhead=[r['price'] for r in levels(bars)[1] if entry<r['price']<target]
+    v2 = config['version'] == V2
     route=dict(entry=entry,kind='ROLLING_S05_FIXED_REVIEWED_LIMIT',eligible=not reasons,
-        stop=dict(price=stop,date=bars[-1]['date'],known_on=bars[-1]['date'],kind='MODELED_FOUR_PERCENT_RISK_LIMIT'),
+        stop=dict(price=stop,date=bars[-1]['date'],known_on=bars[-1]['date'],kind='MODELED_THREE_PERCENT_RISK_LIMIT' if v2 else 'MODELED_FOUR_PERCENT_RISK_LIMIT'),
         target=dict(price=target,date=bars[-1]['date'],known_on=bars[-1]['date'],kind='MODELED_EIGHT_PERCENT_NOT_OBSERVED_RESISTANCE'),
         economics=e,blockers=sorted(set(reasons)),existing_modeled_risk_twd=existing_risk,
         allocation_remaining_twd=funding,target_required_return=target/entry-1,
@@ -72,6 +84,15 @@ def routes(config,bars,features,quote,policy,account):
         plan_revision=config['version'],plan_config_sha256=config['sha256'],
         intervening_observed_resistances=overhead,
         requires_resistance_and_horizon_review=True,
-        limitation='MODELED_4PCT_STOP_8PCT_TARGET; NOT_BACKTEST_PROOF_OF_ODDLOT_FILL_OR_PROFIT')
+        limitation='MODELED_3PCT_STOP_8PCT_TARGET; REQUIRES_FORWARD_VALIDATION' if v2 else 'MODELED_4PCT_STOP_8PCT_TARGET; NOT_BACKTEST_PROOF_OF_ODDLOT_FILL_OR_PROFIT')
     route['route_id']=digest(route)[:16]
     return [route]
+
+
+def shadow(config, bars, features, quote, policy, account):
+    # No packet, route ID or executable order. Use the same gates and prices.
+    candidate = revised(config)
+    r = routes(candidate, bars, features, quote, policy, account)[0]
+    return dict(version=V2, config_hash=candidate['sha256'], scope='SHADOW_ONLY',
+                reviewable=r['eligible'], blockers=r['blockers'], economics=r['economics'],
+                bid=quote['bid'], ask=quote['ask'], at=quote.get('quote_timestamp'))
