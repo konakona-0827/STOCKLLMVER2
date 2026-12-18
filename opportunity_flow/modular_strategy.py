@@ -13,12 +13,17 @@ from hashlib import sha256
 from .data import validate_quote
 
 CONFIG = ROOT / 'config/modular_strategy_live.json'
-ENTRY_FAMILIES = {'S02': 'TREND_SKILL_S02_MA20_PULLBACK', 'S04': 'BREAKOUT_SKILL_S04_VOLUME_PULLBACK',
+ENTRY_FAMILIES = {'CYCLE20':'TREND_ROTATION_CYCLE20', 'S02': 'TREND_SKILL_S02_MA20_PULLBACK', 'S04': 'BREAKOUT_SKILL_S04_VOLUME_PULLBACK',
                   'S05': 'TREND_SKILL_S05_MA_CROSS'}
 
 
 class LiveStrategy:
-    def __init__(self, path=CONFIG, *, research=False):
+    def __init__(self, path=CONFIG, *, research=False, cycle_live=False):
+        self.cycle = None
+        self.cycle_rows = {}
+        if cycle_live:
+            from .cycle_live import Screen
+            self.cycle = Screen()
         self.path = Path(path)
         config = read(self.path)
         self.config_sha256 = digest(config)
@@ -43,11 +48,21 @@ class LiveStrategy:
         self._selection_day = None
         self.adapter_sha256 = sha256(Path(__file__).read_bytes().replace(b'\r\n',b'\n')).hexdigest()
         self.version = digest([self.config_sha256,self.engine.version,self.adapter_sha256])
+        if self.cycle:
+            self.version = digest([self.version, 'CYCLE20', self._cycle_hash()])
         self.enabled = {s: self.engine.profile(s) for s in self.watchlist}
         if any(profile['S03']['enabled'] for profile in self.enabled.values()):
             raise ValueError('S03_REQUIRES_VERIFIED_LIVE_ALL_MARKET_VOLUME_AND_SHARE_CAPITAL_ADAPTER')
 
+    @staticmethod
+    def _cycle_hash():
+        return digest([sha256(Path(__file__).with_name(n).read_bytes().replace(b'\r\n', b'\n')).hexdigest()
+                       for n in ('cycle.py','cycle_live.py')])
+
     def verify(self):
+        if self.cycle and self.version != digest([digest([self.config_sha256,self.engine.version,self.adapter_sha256]),
+                                                  'CYCLE20',self._cycle_hash()]):
+            raise ValueError('CYCLE_CHANGED_RESTART_REQUIRED')
         from research.strategy_skills.engine import source_archive
         if (digest(read(self.path)) != self.config_sha256 or source_archive() != self.engine.sources
                 or sha256(Path(__file__).read_bytes().replace(b'\r\n',b'\n')).hexdigest() != self.adapter_sha256):
@@ -69,6 +84,17 @@ class LiveStrategy:
         """
         self.verify()
         at = stamp(at)
+        if self.cycle:
+            from .common import policy as default_policy
+            info, rows = self.cycle.poll(dataset, at, policy or default_policy())
+            self.cycle_rows = rows
+            self._dataset, self._selection_day = dataset, at.date()
+            self.watchlist = tuple(dict.fromkeys([*rows, *self.seed_watchlist]))
+            self.enabled = {s:self.engine.profile(s) for s in self.watchlist}
+            self.discovery = dict(mode='CYCLE20', evaluated_at=at.isoformat(), evidence=info,
+                                  signal_symbols=list(rows), entry_signals=len(rows),
+                                  quote_batch_size=self.selection['quote_batch_size'], order_permission=False)
+            return
         if self.selection['mode'] == 'FIXED' or (self._dataset is dataset and self._selection_day == at.date()):
             return
         if policy is None:
@@ -166,6 +192,9 @@ class LiveStrategy:
 
     def entry(self, symbol, dataset, quote, at, quantity):
         result = dict(version=self.version, action='BLOCK_ENTRY')
+        if self.cycle and (symbol not in self.cycle_rows or self._dataset is not dataset
+                           or self._selection_day != stamp(at).date()):
+            return dict(result, reason='CYCLE_NO_CURRENT_SIGNAL')
         if symbol not in self.enabled:
             return dict(result,reason='OUTSIDE_MODULAR_WATCHLIST')
         if quantity:
@@ -187,13 +216,23 @@ class LiveStrategy:
             signals.append(dict(signal,skill=key,version=config['version'],priority=config['priority'],
                                 position_ratio=config['position_ratio']))
         intent = resolve(signals,held)
+        if self.cycle:
+            row = self.cycle_rows[symbol]
+            if intent['action'] == 'BLOCK_ENTRY' or row['asof'] != features['bars'][-1]['date']:
+                return dict(result, reason='CYCLE_BLOCKED_OR_STALE')
+            return dict(result, action='BUY', selected_skill='CYCLE20', position_ratio='0.20',
+                        reason='CYCLE20_SIGNAL', cycle=row, cycle_hash=digest(row),
+                        signals=signals, latest_completed_bar=row['asof'])
         return dict(result,**{k:v for k,v in intent.items() if k!='execution_status'},
                     reason='MODULAR_'+intent['action'], signals=signals,
                     latest_completed_bar=features['bars'][-1]['date'] if features['bars'] else None)
 
     def exit(self, candidate, at):
         symbol = candidate['symbol']
-        config = self.enabled.get(symbol,{}).get('S01')
+        profile = self.enabled.get(symbol,{})
+        if self.cycle and not profile:
+            profile = self.engine.profile(symbol)
+        config = profile.get('S01')
         if not config or not config['enabled'] or candidate.get('pending_execution'):
             return None
         held = int(candidate['paper_position']['qty'])
@@ -230,6 +269,6 @@ class EntryChangedError(ValueError):
 def require_matching_entry(frozen, current):
     if frozen is None and current is None:  # Legacy entry in a checkout without the pilot.
         return
-    keys = ('version','action','selected_skill','position_ratio','latest_completed_bar')
+    keys = ('version','action','selected_skill','position_ratio','latest_completed_bar','cycle_hash')
     if not frozen or not current or current.get('action') != 'BUY' or any(frozen.get(k)!=current.get(k) for k in keys):
         raise EntryChangedError(frozen, current, keys)

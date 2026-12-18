@@ -90,6 +90,15 @@ def validate_buy(candidate,quote,snapshot,context,p,at,*,planned_limits=False,su
         raise ValueError('COMPANY_EVENT_EVIDENCE_STALE')
     route=next((r for r in packet['evidence'][2]['facts'] if r['route_id']==route_id and r['eligible']),None)
     if not route:raise ValueError('REVIEWED_ROUTE_NOT_ELIGIBLE')
+    if modular and modular.get('selected_skill')=='CYCLE20':
+        from .cycle_live import TERM
+        from .common import digest as cycle_digest
+        row=modular['cycle']
+        if (cycle_digest(row)!=modular['cycle_hash'] or route['kind']!='CYCLE20_ASK'
+                or p['holding_sessions']!=TERM or q.get('low') is None
+                or not .97<=q['ask']/row['close']<=1.04 or q['ask']<row['prior_low']
+                or q['ask']>route['entry'] or context.get('held_qty') or context.get('order_replan')):
+            raise ValueError('CYCLE_REVALIDATION_FAILED')
     if route.get('plan_revision'):
         from .rolling_plan import guard as rolling_guard
         daily=next(e['facts'] for e in packet['evidence'] if e['evidence_id']=='E_DAILY_HISTORY')
@@ -104,6 +113,9 @@ def validate_buy(candidate,quote,snapshot,context,p,at,*,planned_limits=False,su
     if replacement and (replacement.get('blocked') or qty>replacement['remaining_quantity']):
         raise ValueError('BUY_REPLACEMENT_EXCEEDS_CONFIRMED_REMAINDER')
     e=economics(route['entry'],route['stop']['price'],route['target']['price'],qty,q['ask']-q['bid'],p)
+    if modular and modular.get('selected_skill')=='CYCLE20' and (
+            e['modeled_loss_twd']>50 or e['invested_twd']>1000):
+        raise ValueError('CYCLE_LIMIT_EXCEEDED')
     oldrisk=context.get('risk_by_stop',{}).get(str(float(route['stop']['price'])))
     if context.get('held_qty',0)>0 and oldrisk is None:raise ValueError('EXISTING_POSITION_RISK_UNKNOWN')
     oldrisk=float(oldrisk or 0)

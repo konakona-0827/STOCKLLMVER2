@@ -45,7 +45,7 @@ class LegacyRuntime:
         self.read_only,self.stop_event=read_only,stop_event
         self.production_skill=load_profile()
         from .modular_strategy import LiveStrategy
-        self.modular_strategy=LiveStrategy()
+        self.modular_strategy=LiveStrategy(cycle_live=True)
         from .rolling_plan import load as load_rolling_plan
         self.rolling_plan=load_rolling_plan(selected)
         self.operation_lock=threading.RLock()
@@ -286,6 +286,9 @@ class LegacyRuntime:
                         # Completing only the broker-confirmed remainder of an
                         # original entry is distinct from an unconstrained add.
                         context[symbol]['modular_strategy']=modular.entry(symbol,dataset,quotes.get(symbol),now,0)
+            if getattr(modular,'cycle',None) and (any(int(n)>0 for n in held.values()) or pending or
+                    context[symbol].get('order_replan')):
+                context[symbol]['buy_block_reason']='CYCLE_SLOT_OCCUPIED_OR_PENDING'
         return context
 
     def configure_position(self,symbol,quantity,unit_cost=None):
@@ -315,6 +318,9 @@ class LegacyRuntime:
         p=deepcopy(p)
         cap=(self.snapshot or {}).get('strategy_cap_twd')
         if cap is None or Decimal(str(cap))<=0:raise ValueError('FORMAL_CAPITAL_LIMIT_UNKNOWN')
+        if getattr(getattr(self,'modular_strategy',None),'cycle',None):
+            from .cycle_live import TERM
+            p['holding_sessions']=TERM
         p['capital_twd']=float(cap)
         p['minimum_commission_twd']=float(self.config.economic_minimum_commission_twd)
         return p
@@ -483,6 +489,15 @@ class LegacyRuntime:
                 if row['decision']=='BUY' and (row['symbol'] not in modular.watchlist or
                         gate.get('version')!=modular.version or gate.get('action')!='BUY'):
                     raise ValueError('MODULAR_BUY_HANDOFF_REQUIRED')
+        if getattr(modular,'cycle',None):
+            buys=[r for r in payload.get('recommendations',[]) if r['decision']=='BUY']
+            if buys:
+                gate=buys[0].get('modular_strategy') or {}
+                if (len(buys)!=1 or gate.get('selected_skill')!='CYCLE20'
+                        or gate.get('cycle_hash')!=digest(modular.cycle_rows.get(buys[0]['symbol']))
+                        or self.store.pending_reconciliation_symbols()
+                        or any(int(v)>0 for v in self.store.ai_positions().values())):
+                    raise ValueError('CYCLE_HANDOFF_BLOCKED')
         from execution.timing import current_trace
         if current_trace() is not None:current_trace().enable(self.root)
         from config import redact

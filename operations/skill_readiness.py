@@ -20,7 +20,10 @@ def inspect(state_root=None,dataset=None):
     market=read(manifest) if manifest.is_file() else {}
     d=doctor(state_root)
     from opportunity_flow.modular_strategy import LiveStrategy
-    modular=LiveStrategy()
+    modular=LiveStrategy(cycle_live=True)
+    from opportunity_flow.cycle_live import members,TERM
+    cycle=dict(skill='CYCLE20', universe=len(members()), max_positions=1, holding_sessions=TERM,
+               market='BULL', requires_current_public_data=True, symbol_cap_twd=1000, risk_twd=50)
     from opportunity_flow.rolling_plan import load as load_rolling_plan
     rolling=load_rolling_plan(account)
     from execution.order_lifecycle import load_policy as load_order_policy
@@ -45,7 +48,7 @@ def inspect(state_root=None,dataset=None):
         buy_cash_buffer_rate=config.get('buy_cash_buffer_rate'),planned_limits_enabled=config.get('planned_limits_enabled') is True,
         executor_enabled=config.get('enabled') is True,model=p['model'],dataset=str(manifest.parent),
         universe_symbols=len(market.get('symbols',[])),calendar_verified_through=market.get('calendar_verified_through'),
-        live_authorization_changed=False,modular_strategy=modular.status,rolling_plan=rolling,order_management=orders,
+        live_authorization_changed=False,cycle=cycle,modular_strategy=modular.status,rolling_plan=rolling,order_management=orders,
         completed_market_sessions=history_sessions,modular_daily_history=history_by_symbol)
 
 

@@ -240,7 +240,9 @@ class LiveCoordinator:
                      for s,bars in dataset['grouped'].items() if bars}
             for s in symbols:
                 if s not in markets:markets[s]=(self.quotes.get(s) or {}).get('exchange')
-            self.events=for_symbols(source,markets,datetime.now(TAIPEI),self.policy['holding_sessions'])
+            from .cycle_live import TERM
+            horizon=TERM if getattr(modular,'cycle',None) else self.policy['holding_sessions']
+            self.events=for_symbols(source,markets,datetime.now(TAIPEI),horizon)
             self.last_quote_refresh=time.monotonic()
         self.runtime.disclosures=deepcopy(self.events)
         # Reconcile context after any fills/handoff; quote errors never use MIS as execution evidence.

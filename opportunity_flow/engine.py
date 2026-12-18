@@ -242,8 +242,14 @@ def build(symbol, dataset, at, p, raw_quote=None, event=None, account=None):
         routing_account=dict(account,available_cash_twd=min(float(account['available_cash_twd']),cap))
     from .rolling_plan import applies as rolling_applies,routes as rolling_routes
     rolling=(account or {}).get('rolling_plan')
-    scenarios = (rolling_routes(rolling,bars,f,q,p,routing_account) if q and rolling_applies(rolling,modular)
-                 else routes(bars, f, q, p,price_reference,routing_account))
+    if modular and modular.get('selected_skill')=='CYCLE20':
+        from .cycle_live import routes as cycle_routes
+        scenarios = cycle_routes(modular['cycle'],q,p,routing_account)
+        if not scenarios:
+            return dict(base,state='ECONOMIC_BLOCKED',reasons=['CYCLE_PRICE_RISK_OR_FUNDING'],quote=q)
+    else:
+        scenarios = (rolling_routes(rolling,bars,f,q,p,routing_account) if q and rolling_applies(rolling,modular)
+                     else routes(bars, f, q, p,price_reference,routing_account))
     if q and rolling_applies(rolling, modular) and rolling['version'] == 'rolling-plan-20261207-v1':
         from .rolling_plan import shadow
         base['s05_shadow'] = shadow(rolling, bars, f, q, p, routing_account)
@@ -297,6 +303,8 @@ def build(symbol, dataset, at, p, raw_quote=None, event=None, account=None):
     if modular is not None:
         stable_context=dict(stable_context,modular_strategy={k:modular[k] for k in
             ('version','action','selected_skill','position_ratio','latest_completed_bar')})
+        if modular.get('cycle_hash'):
+            stable_context['modular_strategy']['cycle_hash']=modular['cycle_hash']
     material = dict(structure=digest({**core,"execution_context":stable_context,"evidence":[*evidence[:2],stable_limits]}),
         price_band=math.floor(math.log((q["ask"] if q else price_reference["price"])/f["close"])/math.log(1+p["material_price_change_fraction"])) if q or price_reference else "NO_QUOTE",
         eligible_routes=[r["kind"] for r in eligible], quote_problem=quote_error,
