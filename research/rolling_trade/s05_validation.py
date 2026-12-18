@@ -44,6 +44,24 @@ def restore():
             path.write_bytes(raw)
 
 
+def parse_session(data, key):
+    rows = next(t['data'] for t in data['tables'] if t.get('fields', [])[:1] == ['證券代號'])
+    day = datetime.strptime(key, '%Y%m%d').date().isoformat()
+    book = {}
+    for row in rows:
+        symbol = row[0]
+        if len(symbol) != 4 or not symbol.isdigit() or symbol.startswith('0'):
+            continue
+        try:
+            v, amount, o, h, l, c = [float(row[k].replace(',', '')) for k in (2, 4, 5, 6, 7, 8)]
+        except ValueError:
+            continue
+        if 0 < l <= min(o, c) <= max(o, c) <= h and v > 0:
+            book[symbol] = dict(date=day, open=o, high=h, low=l, close=c,
+                                      volume=v, turnover_twd=amount)
+    return day, book
+
+
 def market():
     books, hashes = {}, {}
     for path in sorted(CACHE.glob('2026????.json')):
@@ -54,20 +72,8 @@ def market():
         if data['date'] != path.stem:
             raise ValueError(path)
         hashes[path.stem] = hashlib.sha256(raw).hexdigest()
-        rows = next(t['data'] for t in data['tables'] if t.get('fields', [])[:1] == ['證券代號'])
-        day = datetime.strptime(path.stem, '%Y%m%d').date().isoformat()
-        books[day] = {}
-        for row in rows:
-            symbol = row[0]
-            if len(symbol) != 4 or not symbol.isdigit() or symbol.startswith('0'):
-                continue
-            try:
-                v, amount, o, h, l, c = [float(row[k].replace(',', '')) for k in (2, 4, 5, 6, 7, 8)]
-            except ValueError:
-                continue
-            if 0 < l <= min(o, c) <= max(o, c) <= h and v > 0:
-                books[day][symbol] = dict(date=day, open=o, high=h, low=l, close=c,
-                                          volume=v, turnover_twd=amount)
+        day, book = parse_session(data, path.stem)
+        books[day] = book
     if len(books) != 57 or len([d for d in books if d >= '2026-12-01']) != 14:
         raise ValueError('Incomplete TWSE calendar')
     manifest = OUT/'results.json'
