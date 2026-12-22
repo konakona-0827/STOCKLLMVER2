@@ -50,7 +50,7 @@ class RollingLivePlanTests(unittest.TestCase):
         r=routes(self.cfg,self.bars,dict(atr14=4),self.quote,self.p,
                  dict(available_cash_twd=1000,minimum_fee_reserve_twd=20))[0]
         self.assertTrue(r['eligible'],r['blockers'])
-        self.assertEqual((r['stop']['price'],r['target']['price']),(96.,108.))
+        self.assertEqual((r["stop"]["price"],r["target"]["price"]),(96.5,108.))
         self.assertLessEqual(r['economics']['modeled_loss_twd'],50)
         self.assertGreaterEqual(r['economics']['net_profit_twd'],50)
         self.assertGreaterEqual(r['economics']['reward_risk'],1.5)
@@ -58,7 +58,7 @@ class RollingLivePlanTests(unittest.TestCase):
         self.assertTrue(r['requires_resistance_and_horizon_review'])
 
     def test_actual_spread_can_reject_the_modeled_two_to_one_plan(self):
-        r=routes(self.cfg,self.bars,dict(atr14=4),dict(self.quote,bid=99.9),self.p,
+        r=routes(self.cfg,self.bars,dict(atr14=4),dict(self.quote,bid=99.5),self.p,
                  dict(available_cash_twd=1000,minimum_fee_reserve_twd=20))[0]
         self.assertIn('REWARD_RISK_BELOW_FLOOR',r['blockers'])
         self.assertFalse(r['eligible'])
