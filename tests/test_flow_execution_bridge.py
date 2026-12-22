@@ -22,7 +22,8 @@ class FakeRuntime:
         self.read_only=False;self.support_policy='advisory';self.sent=[];self.positions={};self.pending=set();self.stop=False
         self.config=SimpleNamespace(planned_limits_enabled=False)
         self.snapshot=dict(checked_at=at,status='OK',errors=[],inventory_checked=True,reconciliation_errors=[],
-            broker_inventory_verified=True,budget_status='READY',current_buy_budget_twd=10000,strategy_cap_twd=10000)
+            broker_inventory_verified=True,budget_status='READY',current_buy_budget_twd=10000,strategy_cap_twd=10000,
+            ai_committed_positions=[])
         self.store=SimpleNamespace(ai_positions=lambda:self.positions,pending_reconciliation_symbols=lambda:self.pending)
         self.fail_send=False;self.alter_review=False
         self.account_identity='isolated-test'
@@ -89,6 +90,15 @@ class BridgeTests(unittest.TestCase):
         self.assertEqual(intents[0].side.value,'BUY')
         self.assertEqual(payload['recommendations'][0]['flow_plan']['limit_cap'],self.quote['ask'])
         self.assertEqual(payload['pretrade_review_status'],'VALID')
+
+    def test_exposure_cap_blocks_new_entry_before_pretrade(self):
+        self.runtime.snapshot['ai_committed_positions']=[dict(symbol=s,qty=10) for s in ('2352','2371','2354')]
+        calls=[]
+        original=self.runtime.pretrade
+        self.runtime.pretrade=lambda d,c:(calls.append(1),original(d,c))[1]
+        result=self.bridge.step(self.result,self.ds,self.now)
+        self.assertEqual([b['reason'] for b in result['blocked']],['EXPOSURE_MAX_OPEN_POSITIONS'])
+        self.assertEqual((self.runtime.sent,calls),([],[]))
 
     def test_new_handoff_is_durable_across_bridge_restart(self):
         self.bridge.step(self.result,self.ds,self.now)

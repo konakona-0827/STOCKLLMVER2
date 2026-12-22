@@ -16,6 +16,7 @@ from .state import Ledger
 from .recovery import observe,observe_execution
 from .skill_profile import load_profile,validate_review_profile
 from .modular_strategy import EntryChangedError,entry_budget,require_matching_entry
+from .exposure_caps import check as exposure_check,load as load_exposure_caps
 
 
 class FreshEconomicsError(ValueError):
@@ -471,6 +472,7 @@ class ExecutionBridge:
             quotes={}
             validation_phase='BEFORE_PRETRADE'
             try:
+                exposure_check(load_exposure_caps(),symbol,runtime.snapshot,dataset.get('master'))
                 quotes=fetch_buy_quotes(runtime,[symbol],dataset)
                 context=runtime.contexts(dataset,quotes)[symbol]
                 events=runtime.disclosures.get(symbol,{})
