@@ -1,0 +1,648 @@
+{
+  "taipei": "2026-12-23T11:35:27+08:00",
+  "japan": "2026-12-23T12:35:27+09:00",
+  "session": "INTRADAY",
+  "branch": "codex/modular-strategy-skills",
+  "revision": "18931960c124023bce2386a438636b7edb23c9e7",
+  "fingerprint": "ec37bcf5b14de2ad71b16fe7b678e864ce16cae3e9b53f9769c6463258165bb5",
+  "run_id_match": true,
+  "supervisor": {
+    "supervisor_pid": 6932,
+    "child_pid": 21980,
+    "state": "AWAITING_FRESH_ACCOUNT",
+    "heartbeat": "2026-12-23T11:35:22+08:00"
+  },
+  "runtime": {
+    "desired_running": true,
+    "executor_enabled": true,
+    "read_only": false,
+    "account_verified": false,
+    "broker_read_blocked": true,
+    "quote_feed_blocked": false,
+    "heartbeat": "2026-12-23T11:35:25+08:00",
+    "started": "2026-12-23T11:08:04+08:00"
+  },
+  "audit": {
+    "state": "AWAITING_FRESH_ACCOUNT",
+    "checks": {
+      "startup_verified": true,
+      "current_process_heartbeat": true,
+      "running_version_verified": true,
+      "fresh_account_reconciled": false,
+      "watch_loop_running": true,
+      "automatic_execution_enabled": false,
+      "research_cycle_observed": true
+    },
+    "execution_block_reasons": [],
+    "diagnostics": {
+      "heartbeat_read_degraded": false,
+      "quote_feed_blocked": false,
+      "heartbeat_write_failures": 0,
+      "last_write_failed_at": null,
+      "last_write_succeeded_at": "2026-12-23T03:35:20.092013+00:00"
+    }
+  },
+  "account": {
+    "checked_at": "2026-12-23T11:33:41+08:00",
+    "status": "OK",
+    "broker_inventory_verified": true,
+    "budget_status": "READY",
+    "current_buy_budget_twd": "5162.0500",
+    "minimum_balance_twd": "5000",
+    "daily_buy_remaining_twd": "30000",
+    "strategy_cap_twd": "10000",
+    "buy_block_reasons": [],
+    "valid_for_current_use": false
+  },
+  "errors": 0,
+  "feed": [
+    {
+      "at": "2026-12-23T06:44:06+08:00",
+      "event": "BROKER_READ_RECOVERED"
+    },
+    {
+      "at": "2026-12-23T07:29:41+08:00",
+      "event": "BROKER_READ_ERROR"
+    },
+    {
+      "at": "2026-12-23T07:31:30+08:00",
+      "event": "BROKER_READ_RECOVERED"
+    },
+    {
+      "at": "2026-12-23T07:38:12+08:00",
+      "event": "BROKER_READ_ERROR"
+    },
+    {
+      "at": "2026-12-23T10:25:26+08:00",
+      "event": "BROKER_READ_ERROR"
+    },
+    {
+      "at": "2026-12-23T11:35:11+08:00",
+      "event": "BROKER_READ_ERROR"
+    }
+  ],
+  "cycles_today": 40,
+  "regular_cycles": 40,
+  "first": "2026-12-23T10:57:17+08:00",
+  "last": "2026-12-23T11:33:41+08:00",
+  "observations": 2863,
+  "states": {
+    "ECONOMIC_BLOCKED": 174,
+    "MODULAR_STRATEGY_WAIT": 2591,
+    "REVIEW_PENDING": 59,
+    "RESEARCH_WATCH": 20,
+    "REVIEW_DEFERRED_EVENT_RISK": 7,
+    "RESEARCH_READY": 9,
+    "RESEARCH_REJECT": 1,
+    "REVIEW_IN_FLIGHT": 2
+  },
+  "blockers": {
+    "MODULAR_QUOTE_NOT_IN_CURRENT_BATCH": 2574,
+    "REWARD_RISK_BELOW_FLOOR": 108,
+    "ROLLING_BELOW_PRIOR_COMPLETED_LOW": 124,
+    "ROLLING_ENTRY_EXTENSION_OUTSIDE_BAND": 94,
+    "ROLLING_STOP_TOO_TIGHT_FOR_ATR_OR_SPREAD": 118,
+    "QUOTE_STALE_OR_FUTURE": 11,
+    "ROLLING_FIVE_DAY_OVEREXTENSION": 6,
+    "NET_PROFIT_BELOW_FLOOR": 18,
+    "UPCOMING_CORPORATE_ACTION_REQUIRES_NEW_PLAN": 6,
+    "LIVE_NON_TRIAL_QUOTE_REQUIRED": 3,
+    "CAPITAL_OR_RISK_CAP": 6,
+    "IN_FLIGHT": 2,
+    "ROLLING_STOP_ALREADY_BREACHED_THIS_SESSION": 1,
+    "MATERIAL_TRADING_OR_CAPITAL_EVENT": 1,
+    "MODULAR_BLOCK_ENTRY": 2,
+    "MODULAR_HOLD": 1
+  },
+  "quotes": {
+    "at": "2026-12-23T11:33:41+08:00",
+    "statuses": {
+      "LIVE": 15
+    },
+    "live": 15,
+    "latest": "2026-12-23T11:33:37+08:00",
+    "missing": {
+      "ask": 0,
+      "bid": 0,
+      "last_price": 0,
+      "quote_timestamp": 0
+    }
+  },
+  "call_roles": {
+    "position_exit": 63,
+    "researcher": 14,
+    "challenger": 14,
+    "pretrade": 9
+  },
+  "call_status": {
+    "VALID": 100
+  },
+  "paired_outcomes": {
+    "RESEARCH_WATCH": 19,
+    "RESEARCH_READY": 9,
+    "RESEARCH_REJECT": 1
+  },
+  "researcher": {
+    "WATCH": 18,
+    "RESEARCH": 11
+  },
+  "challenger": {
+    "WATCH": 19,
+    "RESEARCH": 9,
+    "REJECT": 1
+  },
+  "pretrade_approved": 1,
+  "blocked": {
+    "EXPOSURE_MAX_OPEN_POSITIONS": 7
+  },
+  "handoff": {
+    "COMPLETE": 1
+  },
+  "ledger_events": {
+    "STARTED": 1,
+    "SEND_PENDING": 1,
+    "SUBMITTED": 1,
+    "FILLED": 1
+  },
+  "unresolved_statuses": "UNKNOWN",
+  "orders": [
+    {
+      "attempt": "2026-12-23T11:33:48+08:00",
+      "symbol": "2371",
+      "side": "SELL",
+      "limit": "25.1",
+      "submitted": true,
+      "accepted": true,
+      "ledger": "FILLED",
+      "reconciliation": "UNKNOWN",
+      "shares": 37,
+      "broker_shares": "UNKNOWN",
+      "gross": "UNKNOWN",
+      "fills": [],
+      "filled_at": "2026-12-23T11:33:53+08:00",
+      "runtime_fill_confirmed_at": "2026-12-23T11:33:53+08:00",
+      "deal_events": 2,
+      "crosscheck_status": "PARTIALLY_FILLED"
+    }
+  ],
+  "pretrade": [
+    {
+      "at": "2026-12-23T11:00:13+08:00",
+      "symbol": "2317",
+      "approved": false,
+      "decision": "WAIT"
+    },
+    {
+      "at": "2026-12-23T11:01:38+08:00",
+      "symbol": "2317",
+      "approved": false,
+      "decision": "WAIT"
+    },
+    {
+      "at": "2026-12-23T11:06:56+08:00",
+      "symbol": "2317",
+      "approved": false,
+      "decision": "WAIT"
+    },
+    {
+      "at": "2026-12-23T11:12:01+08:00",
+      "symbol": "2317",
+      "approved": false,
+      "decision": "WAIT"
+    },
+    {
+      "at": "2026-12-23T11:14:00+08:00",
+      "symbol": "2317",
+      "approved": false,
+      "decision": "WAIT"
+    },
+    {
+      "at": "2026-12-23T11:30:03+08:00",
+      "symbol": "2317",
+      "approved": false,
+      "decision": "WAIT"
+    },
+    {
+      "at": "2026-12-23T11:31:31+08:00",
+      "symbol": "2328",
+      "approved": false,
+      "decision": "WAIT"
+    },
+    {
+      "at": "2026-12-23T11:32:09+08:00",
+      "symbol": "2317",
+      "approved": false,
+      "decision": "WAIT"
+    },
+    {
+      "at": "2026-12-23T11:33:31+08:00",
+      "symbol": "2371",
+      "approved": true,
+      "decision": "SELL"
+    }
+  ],
+  "paths": [
+    {
+      "at": "2026-12-23T11:01:51+08:00",
+      "symbol": "2324",
+      "stage": "OFFER_RECEIVED",
+      "reason": ""
+    },
+    {
+      "at": "2026-12-23T11:01:51+08:00",
+      "symbol": "2324",
+      "stage": "QUEUED",
+      "reason": ""
+    },
+    {
+      "at": "2026-12-23T11:01:51+08:00",
+      "symbol": "2324",
+      "stage": "STARTED",
+      "reason": ""
+    },
+    {
+      "at": "2026-12-23T11:02:15+08:00",
+      "symbol": "2324",
+      "stage": "BLOCKED",
+      "reason": "EXPOSURE_MAX_OPEN_POSITIONS"
+    },
+    {
+      "at": "2026-12-23T11:12:13+08:00",
+      "symbol": "1301",
+      "stage": "OFFER_RECEIVED",
+      "reason": ""
+    },
+    {
+      "at": "2026-12-23T11:12:13+08:00",
+      "symbol": "1301",
+      "stage": "QUEUED",
+      "reason": ""
+    },
+    {
+      "at": "2026-12-23T11:12:13+08:00",
+      "symbol": "1301",
+      "stage": "STARTED",
+      "reason": ""
+    },
+    {
+      "at": "2026-12-23T11:14:01+08:00",
+      "symbol": "1301",
+      "stage": "BLOCKED",
+      "reason": "EXPOSURE_MAX_OPEN_POSITIONS"
+    },
+    {
+      "at": "2026-12-23T11:15:03+08:00",
+      "symbol": "2324",
+      "stage": "OFFER_RECEIVED",
+      "reason": ""
+    },
+    {
+      "at": "2026-12-23T11:15:03+08:00",
+      "symbol": "2324",
+      "stage": "QUEUED",
+      "reason": "WAITING_FOR_EXECUTION_WORKER"
+    },
+    {
+      "at": "2026-12-23T11:15:33+08:00",
+      "symbol": "2324",
+      "stage": "STARTED",
+      "reason": ""
+    },
+    {
+      "at": "2026-12-23T11:16:15+08:00",
+      "symbol": "2324",
+      "stage": "BLOCKED",
+      "reason": "EXPOSURE_MAX_OPEN_POSITIONS"
+    },
+    {
+      "at": "2026-12-23T11:18:05+08:00",
+      "symbol": "2324",
+      "stage": "OFFER_RECEIVED",
+      "reason": ""
+    },
+    {
+      "at": "2026-12-23T11:18:05+08:00",
+      "symbol": "2324",
+      "stage": "QUEUED",
+      "reason": ""
+    },
+    {
+      "at": "2026-12-23T11:18:05+08:00",
+      "symbol": "2324",
+      "stage": "STARTED",
+      "reason": ""
+    },
+    {
+      "at": "2026-12-23T11:19:01+08:00",
+      "symbol": "2324",
+      "stage": "BLOCKED",
+      "reason": "EXPOSURE_MAX_OPEN_POSITIONS"
+    },
+    {
+      "at": "2026-12-23T11:20:44+08:00",
+      "symbol": "2324",
+      "stage": "OFFER_RECEIVED",
+      "reason": ""
+    },
+    {
+      "at": "2026-12-23T11:20:44+08:00",
+      "symbol": "2324",
+      "stage": "QUEUED",
+      "reason": ""
+    },
+    {
+      "at": "2026-12-23T11:20:44+08:00",
+      "symbol": "2324",
+      "stage": "STARTED",
+      "reason": ""
+    },
+    {
+      "at": "2026-12-23T11:21:31+08:00",
+      "symbol": "2324",
+      "stage": "BLOCKED",
+      "reason": "EXPOSURE_MAX_OPEN_POSITIONS"
+    },
+    {
+      "at": "2026-12-23T11:23:23+08:00",
+      "symbol": "2324",
+      "stage": "OFFER_RECEIVED",
+      "reason": ""
+    },
+    {
+      "at": "2026-12-23T11:23:23+08:00",
+      "symbol": "2324",
+      "stage": "QUEUED",
+      "reason": "WAITING_FOR_EXECUTION_WORKER"
+    },
+    {
+      "at": "2026-12-23T11:23:54+08:00",
+      "symbol": "2324",
+      "stage": "STARTED",
+      "reason": ""
+    },
+    {
+      "at": "2026-12-23T11:24:51+08:00",
+      "symbol": "2324",
+      "stage": "BLOCKED",
+      "reason": "EXPOSURE_MAX_OPEN_POSITIONS"
+    },
+    {
+      "at": "2026-12-23T11:26:04+08:00",
+      "symbol": "2324",
+      "stage": "OFFER_RECEIVED",
+      "reason": ""
+    },
+    {
+      "at": "2026-12-23T11:26:04+08:00",
+      "symbol": "2324",
+      "stage": "QUEUED",
+      "reason": ""
+    },
+    {
+      "at": "2026-12-23T11:26:04+08:00",
+      "symbol": "2324",
+      "stage": "STARTED",
+      "reason": ""
+    },
+    {
+      "at": "2026-12-23T11:26:51+08:00",
+      "symbol": "2324",
+      "stage": "BLOCKED",
+      "reason": "EXPOSURE_MAX_OPEN_POSITIONS"
+    },
+    {
+      "at": "2026-12-23T11:32:51+08:00",
+      "symbol": "1785",
+      "stage": "OFFER_RECEIVED",
+      "reason": ""
+    },
+    {
+      "at": "2026-12-23T11:32:51+08:00",
+      "symbol": "1785",
+      "stage": "QUEUED",
+      "reason": "WAITING_FOR_EXECUTION_WORKER"
+    }
+  ],
+  "paired_reviews": [
+    {
+      "at": "2026-12-23T10:58:36+08:00",
+      "symbol": "1301",
+      "researcher": "WATCH",
+      "challenger": "WATCH",
+      "result": "RESEARCH_WATCH"
+    },
+    {
+      "at": "2026-12-23T11:01:15+08:00",
+      "symbol": "2324",
+      "researcher": "RESEARCH",
+      "challenger": "RESEARCH",
+      "result": "RESEARCH_READY"
+    },
+    {
+      "at": "2026-12-23T11:01:15+08:00",
+      "symbol": "2376",
+      "researcher": "WATCH",
+      "challenger": "WATCH",
+      "result": "RESEARCH_WATCH"
+    },
+    {
+      "at": "2026-12-23T11:04:04+08:00",
+      "symbol": "2324",
+      "researcher": "RESEARCH",
+      "challenger": "WATCH",
+      "result": "RESEARCH_WATCH"
+    },
+    {
+      "at": "2026-12-23T11:04:04+08:00",
+      "symbol": "2376",
+      "researcher": "WATCH",
+      "challenger": "WATCH",
+      "result": "RESEARCH_WATCH"
+    },
+    {
+      "at": "2026-12-23T11:06:27+08:00",
+      "symbol": "2324",
+      "researcher": "WATCH",
+      "challenger": "WATCH",
+      "result": "RESEARCH_WATCH"
+    },
+    {
+      "at": "2026-12-23T11:11:40+08:00",
+      "symbol": "1785",
+      "researcher": "WATCH",
+      "challenger": "WATCH",
+      "result": "RESEARCH_WATCH"
+    },
+    {
+      "at": "2026-12-23T11:11:40+08:00",
+      "symbol": "1301",
+      "researcher": "RESEARCH",
+      "challenger": "RESEARCH",
+      "result": "RESEARCH_READY"
+    },
+    {
+      "at": "2026-12-23T11:14:31+08:00",
+      "symbol": "1301",
+      "researcher": "WATCH",
+      "challenger": "WATCH",
+      "result": "RESEARCH_WATCH"
+    },
+    {
+      "at": "2026-12-23T11:14:31+08:00",
+      "symbol": "2324",
+      "researcher": "RESEARCH",
+      "challenger": "RESEARCH",
+      "result": "RESEARCH_READY"
+    },
+    {
+      "at": "2026-12-23T11:17:14+08:00",
+      "symbol": "2535",
+      "researcher": "WATCH",
+      "challenger": "WATCH",
+      "result": "RESEARCH_WATCH"
+    },
+    {
+      "at": "2026-12-23T11:17:14+08:00",
+      "symbol": "2324",
+      "researcher": "RESEARCH",
+      "challenger": "RESEARCH",
+      "result": "RESEARCH_READY"
+    },
+    {
+      "at": "2026-12-23T11:17:14+08:00",
+      "symbol": "2882",
+      "researcher": "WATCH",
+      "challenger": "REJECT",
+      "result": "RESEARCH_REJECT"
+    },
+    {
+      "at": "2026-12-23T11:20:10+08:00",
+      "symbol": "2324",
+      "researcher": "RESEARCH",
+      "challenger": "RESEARCH",
+      "result": "RESEARCH_READY"
+    },
+    {
+      "at": "2026-12-23T11:20:10+08:00",
+      "symbol": "2882",
+      "researcher": "WATCH",
+      "challenger": "WATCH",
+      "result": "RESEARCH_WATCH"
+    },
+    {
+      "at": "2026-12-23T11:22:53+08:00",
+      "symbol": "4915",
+      "researcher": "WATCH",
+      "challenger": "WATCH",
+      "result": "RESEARCH_WATCH"
+    },
+    {
+      "at": "2026-12-23T11:22:53+08:00",
+      "symbol": "4966",
+      "researcher": "WATCH",
+      "challenger": "WATCH",
+      "result": "RESEARCH_WATCH"
+    },
+    {
+      "at": "2026-12-23T11:22:53+08:00",
+      "symbol": "2324",
+      "researcher": "RESEARCH",
+      "challenger": "RESEARCH",
+      "result": "RESEARCH_READY"
+    },
+    {
+      "at": "2026-12-23T11:25:52+08:00",
+      "symbol": "4915",
+      "researcher": "WATCH",
+      "challenger": "WATCH",
+      "result": "RESEARCH_WATCH"
+    },
+    {
+      "at": "2026-12-23T11:25:52+08:00",
+      "symbol": "4966",
+      "researcher": "WATCH",
+      "challenger": "WATCH",
+      "result": "RESEARCH_WATCH"
+    },
+    {
+      "at": "2026-12-23T11:25:52+08:00",
+      "symbol": "2324",
+      "researcher": "RESEARCH",
+      "challenger": "RESEARCH",
+      "result": "RESEARCH_READY"
+    },
+    {
+      "at": "2026-12-23T11:28:08+08:00",
+      "symbol": "4915",
+      "researcher": "WATCH",
+      "challenger": "WATCH",
+      "result": "RESEARCH_WATCH"
+    },
+    {
+      "at": "2026-12-23T11:28:08+08:00",
+      "symbol": "2324",
+      "researcher": "RESEARCH",
+      "challenger": "WATCH",
+      "result": "RESEARCH_WATCH"
+    },
+    {
+      "at": "2026-12-23T11:30:33+08:00",
+      "symbol": "4915",
+      "researcher": "WATCH",
+      "challenger": "WATCH",
+      "result": "RESEARCH_WATCH"
+    },
+    {
+      "at": "2026-12-23T11:32:10+08:00",
+      "symbol": "4915",
+      "researcher": "WATCH",
+      "challenger": "WATCH",
+      "result": "RESEARCH_WATCH"
+    },
+    {
+      "at": "2026-12-23T11:32:10+08:00",
+      "symbol": "1785",
+      "researcher": "RESEARCH",
+      "challenger": "RESEARCH",
+      "result": "RESEARCH_READY"
+    },
+    {
+      "at": "2026-12-23T11:35:04+08:00",
+      "symbol": "4915",
+      "researcher": "WATCH",
+      "challenger": "WATCH",
+      "result": "RESEARCH_WATCH"
+    },
+    {
+      "at": "2026-12-23T11:35:04+08:00",
+      "symbol": "1785",
+      "researcher": "RESEARCH",
+      "challenger": "RESEARCH",
+      "result": "RESEARCH_READY"
+    },
+    {
+      "at": "2026-12-23T11:35:04+08:00",
+      "symbol": "2376",
+      "researcher": "WATCH",
+      "challenger": "WATCH",
+      "result": "RESEARCH_WATCH"
+    }
+  ],
+  "followup": {
+    "taipei": "2026-12-23T11:36:35+08:00",
+    "state": "AWAITING_FRESH_ACCOUNT",
+    "last_account": "2026-12-23T11:33:41+08:00",
+    "verified": false,
+    "budget": "UNKNOWN",
+    "symbol_2371_local_qty": 0,
+    "reconciliation": {
+      "status": "UNKNOWN",
+      "broker_verified_filled_qty": "UNKNOWN",
+      "ledger_filled_qty": "UNKNOWN",
+      "broker_replay_fill_gross_twd": "UNKNOWN"
+    },
+    "unresolved": "UNKNOWN"
+  },
+  "last_account_unresolved": 0,
+  "unresolved": "UNKNOWN"
+}
