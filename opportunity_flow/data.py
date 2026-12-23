@@ -43,18 +43,30 @@ def _load_dataset_locked(folder):
             raise ValueError("DATASET_PATH_ESCAPE")
         if hashlib.sha256(candidate.read_bytes()).hexdigest() != expected:
             raise ValueError("DATASET_HASH_MISMATCH:" + name)
-    with (folder / "bars.csv").open(encoding="utf-8-sig", newline="") as f:
-        rows = list(csv.DictReader(f))
     with (folder / "sessions.csv").open(encoding="utf-8-sig", newline="") as f:
         sessions = [date.fromisoformat(r["date"]).isoformat() for r in csv.DictReader(f)]
     if sessions != sorted(set(sessions)):
         raise ValueError("CALENDAR_NOT_UNIQUE_SORTED")
-    symbols = manifest.get("symbols") or sorted({r["symbol"] for r in rows})
+    symbols = manifest.get("symbols")
+    if not symbols:
+        with (folder / "bars.csv").open(encoding="utf-8-sig", newline="") as f:
+            symbols = sorted({r["symbol"] for r in csv.DictReader(f)})
+    # Memory: stream the CSV instead of holding every raw row, and share the
+    # few distinct values of the repeated text columns (symbol, date, source,
+    # hash, retrieval time) across all ~156k bars. Values are unchanged.
+    shared = {}
+    def text(value):
+        if value is None:
+            return None
+        return shared.setdefault(value, value)
+    bars_file = (folder / "bars.csv").open(encoding="utf-8-sig", newline="")
+    rows = csv.DictReader(bars_file)
     grouped = {s: [] for s in symbols}
     errors = {s: [] for s in symbols}
     seen = set()
-    for row in rows:
-        symbol = row.get("symbol", "UNKNOWN")
+    with bars_file:
+      for row in rows:
+        symbol = text(row.get("symbol", "UNKNOWN"))
         if symbol not in grouped:
             raise ValueError("ROW_OUTSIDE_DECLARED_UNIVERSE")
         grouped.setdefault(symbol, [])
@@ -71,10 +83,10 @@ def _load_dataset_locked(folder):
             if not volume.is_integer():
                 raise ValueError("VOLUME_NOT_INTEGER_SHARES")
             amount = None if row.get("turnover_twd") in (None, "") else number(row["turnover_twd"])
-            grouped[symbol].append(dict(symbol=symbol, exchange=row["exchange"], date=day,
-                **values, volume=int(volume), turnover_twd=amount, source=row.get("source", "UNKNOWN"),
-                source_sha256=row.get("source_sha256", ""), retrieved_at=row.get("retrieved_at"),
-                price_basis=row.get("price_basis", "RAW_UNADJUSTED_UNVERIFIED_ACTIONS")))
+            grouped[symbol].append(dict(symbol=symbol, exchange=text(row["exchange"]), date=text(day),
+                **values, volume=int(volume), turnover_twd=amount, source=text(row.get("source", "UNKNOWN")),
+                source_sha256=text(row.get("source_sha256", "")), retrieved_at=text(row.get("retrieved_at")),
+                price_basis=text(row.get("price_basis", "RAW_UNADJUSTED_UNVERIFIED_ACTIONS"))))
         except (KeyError, ValueError, TypeError) as exc:
             errors[symbol].append(dict(date=row.get("date"), reason=str(exc)))
     for bars in grouped.values():
