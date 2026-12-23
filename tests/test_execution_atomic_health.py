@@ -151,6 +151,25 @@ class AtomicAndHealthTests(unittest.TestCase):
                              reused["broker_order_reconciliation"][0]["status"])
             self.assertEqual(10, reused["broker_order_reconciliation"][0]["broker_verified_filled_qty"])
 
+    def test_quick_check_runs_once_per_process_and_failures_repeat(self):
+        import execution.execution_store as store_module
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "live_execution.sqlite3"
+            ExecutionStore(path)
+            con = Mock()
+            con.execute.return_value.fetchone.return_value = ("ok",)
+            with patch.object(store_module, "_QUICK_CHECK_PASSED", set()):
+                self.assertEqual("ok", store_module.quick_check_once(con, path))
+                self.assertEqual("ok", store_module.quick_check_once(con, path))
+                self.assertEqual(1, con.execute.call_count)
+                ExecutionStore(path, must_exist=True)
+                bad = Mock()
+                bad.execute.return_value.fetchone.return_value = ("corrupt page",)
+                other = Path(tmp) / "other.sqlite3"
+                self.assertEqual("corrupt page", store_module.quick_check_once(bad, other))
+                self.assertEqual("corrupt page", store_module.quick_check_once(bad, other))
+                self.assertEqual(2, bad.execute.call_count)
+
     def test_missing_live_database_is_not_silently_recreated(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "live_execution.sqlite3"

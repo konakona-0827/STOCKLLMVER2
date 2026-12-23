@@ -6,11 +6,36 @@ from decimal import Decimal
 from pathlib import Path
 import json
 import sqlite3
+import threading
 from typing import Any
 
 from .models import Side
 from .ownership import is_manual_diagnostic
 from config import TAIPEI
+
+
+_QUICK_CHECK_PASSED: set[str] = set()
+_QUICK_CHECK_LOCK = threading.Lock()
+
+
+def quick_check_once(con: sqlite3.Connection, path: str | Path) -> str:
+    """Run SQLite quick_check on a database once per process.
+
+    A full quick_check reads every page. On the multi-GB live ledger it took
+    2.5-5.5 minutes per call (2026-12-23), longer than the 60 s broker health
+    deadline, so every account check timed out and trading stayed blocked.
+    The integrity proof is kept at the first open in each process (startup);
+    later opens skip it. A failed check is never cached and repeats.
+    """
+    key = str(Path(path).resolve()).casefold()
+    with _QUICK_CHECK_LOCK:
+        if key in _QUICK_CHECK_PASSED:
+            return "ok"
+    result = con.execute("PRAGMA quick_check").fetchone()[0]
+    if result == "ok":
+        with _QUICK_CHECK_LOCK:
+            _QUICK_CHECK_PASSED.add(key)
+    return result
 
 
 class ExecutionStore:
@@ -26,7 +51,7 @@ class ExecutionStore:
             raise RuntimeError(f"execution DB missing; restore a backup: {self.path}")
         with closing(sqlite3.connect(f"file:{self.path.as_posix()}?mode=ro",
                                      uri=True, timeout=10)) as con:
-            if con.execute("PRAGMA quick_check").fetchone()[0] != "ok":
+            if quick_check_once(con, self.path) != "ok":
                 raise RuntimeError("execution DB failed SQLite quick_check")
             names = {row[0] for row in con.execute(
                 "SELECT name FROM sqlite_master WHERE type='table'"

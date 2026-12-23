@@ -22,6 +22,7 @@ from .auto_advice_executor import LiveExecutionConfig
 from .capital_crosscheck import parse_reply_row
 from .settlement_balance import assess_settlement_balance
 from .timing import timed
+from .execution_store import quick_check_once
 from .ownership import is_manual_diagnostic,MANUAL_DIAGNOSTIC,RECORD_ONLY
 
 
@@ -72,7 +73,7 @@ def _read_execution_db(path: Path):
     if not path.exists():
         raise FileNotFoundError(f"execution database missing: {path}")
     with closing(sqlite3.connect(f"file:{path.as_posix()}?mode=ro", uri=True, timeout=10)) as con:
-        integrity = con.execute("PRAGMA quick_check").fetchone()[0]
+        integrity = quick_check_once(con, path)
         if integrity != "ok":
             raise RuntimeError(f"SQLite quick_check: {integrity}")
         positions = {str(symbol).upper(): int(qty) for symbol, qty in con.execute(
