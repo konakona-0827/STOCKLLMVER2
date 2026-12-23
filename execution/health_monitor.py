@@ -104,14 +104,27 @@ def _read_analysis_positions(path: Path) -> dict[str, dict[str, int]]:
 def _read_order_keys(path: Path) -> list[dict]:
     with closing(sqlite3.connect(f"file:{path.as_posix()}?mode=ro", uri=True, timeout=10)) as con:
         return [dict(decision_id=decision_id, symbol=symbol, side=side,
-                     status=status,
+                     status=status, started_at=started_at,
                      detail=json.loads(detail_json or "{}"))
-                for decision_id, symbol, side, status, detail_json in con.execute(
-                    """SELECT decision_id,symbol,side,status,detail_json FROM execution_attempts
+                for decision_id, symbol, side, status, started_at, detail_json in con.execute(
+                    """SELECT decision_id,symbol,side,status,started_at,detail_json FROM execution_attempts
                        WHERE status IN ('FILLED','PARTIALLY_FILLED','ACKNOWLEDGED','UNCONFIRMED',
                                         'CANCELLED','PARTIALLY_FILLED_CANCELLED',
                                         'EXPIRED','PARTIALLY_FILLED_EXPIRED')
                        ORDER BY started_at DESC LIMIT 100""")]
+
+
+# Snapshot and attempt clocks are the same machine's; the margin only absorbs
+# rounding and an odd clock step, never a real day boundary.
+ARCHIVE_SCAN_MARGIN_SECONDS = 600
+
+
+def _parse_time(value):
+    try:
+        parsed = datetime.fromisoformat(str(value))
+    except (TypeError, ValueError):
+        return None
+    return parsed if parsed.tzinfo is not None else None
 
 
 def _archived_fill_evidence(path: Path, attempts: list[dict]) -> dict[str, dict]:
@@ -121,6 +134,12 @@ def _archived_fill_evidence(path: Path, attempts: list[dict]) -> dict[str, dict]
     refresh snapshots are durable broker evidence, but only an exact order
     identity, quantity and priced fill may be carried forward. A subsequent
     snapshot that already preserved that evidence can satisfy the lookup.
+
+    A snapshot saved before an order was started cannot hold its fill, so the
+    newest-first scan stops once every remaining order is newer than the
+    snapshot. Without that bound one fresh fill made each refresh read the
+    whole multi-GB history and miss the 60 s broker deadline (2026-12-23).
+    An order or snapshot without a parseable time keeps the full scan.
     """
     wanted = {}
     for attempt in attempts:
@@ -139,8 +158,15 @@ def _archived_fill_evidence(path: Path, attempts: list[dict]) -> dict[str, dict]
         if not con.execute("""SELECT 1 FROM sqlite_master WHERE type='table'
                               AND name='broker_refresh_snapshots'""").fetchone():
             return found
-        for (payload_json,) in con.execute(
-                "SELECT payload_json FROM broker_refresh_snapshots ORDER BY id DESC"):
+        started = {decision_id: _parse_time(attempt.get("started_at"))
+                   for decision_id, attempt in wanted.items()}
+        for (snapshot_at, payload_json) in con.execute(
+                "SELECT checked_at, payload_json FROM broker_refresh_snapshots ORDER BY id DESC"):
+            remaining = [started[d] for d in wanted if d not in found]
+            snapshot_time = _parse_time(snapshot_at)
+            if (snapshot_time is not None and remaining and None not in remaining and
+                    (min(remaining) - snapshot_time).total_seconds() > ARCHIVE_SCAN_MARGIN_SECONDS):
+                break
             payload = json.loads(payload_json)
             for check in payload.get("broker_order_reconciliation") or []:
                 decision_id = check.get("decision_id")

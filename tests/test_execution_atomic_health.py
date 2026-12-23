@@ -88,6 +88,11 @@ class AtomicAndHealthTests(unittest.TestCase):
             store.mark_send_pending("D1", detail)
             store.mark_submitted("D1", detail)
             store.finish_with_fill("D1", "FILLED", detail, "2603", Side.BUY, 10)
+            with closing(sqlite3.connect(db_path)) as con:
+                # The order precedes the snapshots that saw its fill.
+                con.execute("UPDATE execution_attempts SET started_at=? WHERE decision_id='D1'",
+                            ("2026-10-13T04:00:00+00:00",))
+                con.commit()
             valid_check = dict(decision_id="D1", symbol="2603", side="BUY",
                                seq13="1234567890123", ordered_qty=10,
                                ledger_filled_qty=10, broker_replay_filled_qty=10,
@@ -150,6 +155,29 @@ class AtomicAndHealthTests(unittest.TestCase):
             self.assertEqual("ARCHIVED_BROKER_FILL_VERIFIED",
                              reused["broker_order_reconciliation"][0]["status"])
             self.assertEqual(10, reused["broker_order_reconciliation"][0]["broker_verified_filled_qty"])
+
+    def test_archived_fill_scan_stops_at_snapshots_older_than_the_order(self):
+        from execution.health_monitor import _archived_fill_evidence
+        with tempfile.TemporaryDirectory() as tmp:
+            db_path = Path(tmp) / "live_execution.sqlite3"
+            with closing(sqlite3.connect(db_path)) as con:
+                con.execute("""CREATE TABLE broker_refresh_snapshots (
+                    id INTEGER PRIMARY KEY, checked_at TEXT NOT NULL,
+                    status TEXT NOT NULL, payload_json TEXT NOT NULL)""")
+                # An unreadable old row proves the scan never reached it.
+                con.execute("INSERT INTO broker_refresh_snapshots(checked_at,status,payload_json) VALUES(?,?,?)",
+                            ("2026-12-22T09:00:00+08:00", "OK", "not json"))
+                con.execute("INSERT INTO broker_refresh_snapshots(checked_at,status,payload_json) VALUES(?,?,?)",
+                            ("2026-12-23T11:33:41+08:00", "OK", json.dumps(dict(broker_order_reconciliation=[]))))
+                con.commit()
+            fresh = dict(decision_id="S1", symbol="2371", side="SELL",
+                         started_at="2026-12-23T03:33:48.721969+00:00",
+                         detail=dict(seq13="2313378529225", quantity=37,
+                                     filled_quantity=37, send_return_code=0))
+            self.assertEqual({}, _archived_fill_evidence(db_path, [fresh]))
+            undated = dict(fresh, started_at=None)
+            with self.assertRaises(json.JSONDecodeError):
+                _archived_fill_evidence(db_path, [undated])
 
     def test_quick_check_runs_once_per_process_and_failures_repeat(self):
         import execution.execution_store as store_module
