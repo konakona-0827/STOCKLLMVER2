@@ -21,6 +21,9 @@ class ModularLiveTests(unittest.TestCase):
         self.case = case
         cfg = json.loads(CONFIG.read_text(encoding='utf-8'))
         cfg['watchlist'] = ['1111']
+        # These tests exercise the S05 route contract itself, independent of whether
+        # the live config currently enables S05 (paused since 2026-12-25).
+        cfg['skills']['S05'] = {'enabled': True}
         config = case.root/'modular.json'
         config.write_text(json.dumps(cfg),encoding='utf-8')
         self.strategy = LiveStrategy(config)
@@ -28,6 +31,13 @@ class ModularLiveTests(unittest.TestCase):
             row['retrieved_at']=row['date']+'T18:00:00+08:00'
         self.fixture_quote = dict(case.quote,high=case.quote['last_price'],low=case.quote['last_price']-.01,
                                   received_at=case.at,evidence_id='CAPITAL:fixture',previous_close=100,limit_up=110)
+
+    def test_live_config_pauses_s05_new_entries(self):
+        cfg = json.loads(CONFIG.read_text(encoding='utf-8'))
+        self.assertFalse(cfg['skills']['S05']['enabled'])
+        live = LiveStrategy(CONFIG)
+        self.assertTrue(all(not p['S05']['enabled'] for p in live.enabled.values()))
+        self.assertTrue(all(p['S01']['enabled'] for p in live.enabled.values()))  # S01 exits stay on
 
     def prepared_entry(self):
         case = self.case
