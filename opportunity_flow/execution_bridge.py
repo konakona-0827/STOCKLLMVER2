@@ -17,6 +17,7 @@ from .recovery import observe,observe_execution
 from .skill_profile import load_profile,validate_review_profile
 from .modular_strategy import EntryChangedError,entry_budget,require_matching_entry
 from .exposure_caps import check as exposure_check,load as load_exposure_caps
+from .etf_trend_sleeve import SYMBOL as SLEEVE_SYMBOL
 
 
 class FreshEconomicsError(ValueError):
@@ -259,9 +260,12 @@ class ExecutionBridge:
             if not reuse:runtime.refresh()
         except (ValueError, RuntimeError, TimeoutError) as exc:
             position_reviews.update((s, dict(status='ACCOUNT_BLOCKED', reason=str(exc), evaluated_at=self.now().isoformat()))
-                                    for s, qty in runtime.store.ai_positions().items() if qty > 0)
+                                    for s, qty in runtime.store.ai_positions().items() if qty > 0
+                                    and not (s==SLEEVE_SYMBOL and getattr(runtime,'etf_trend_sleeve',None) is not None))
             raise
-        held={s:q for s,q in runtime.store.ai_positions().items() if q>0}
+        # The rule-only 0050 sleeve manages its own shares: no AI exit review, S01 or rolling stop.
+        sleeve_symbols={SLEEVE_SYMBOL} if getattr(runtime,'etf_trend_sleeve',None) is not None else set()
+        held={s:q for s,q in runtime.store.ai_positions().items() if q>0 and s not in sleeve_symbols}
         position_reviews.update((s, dict(status='AWAITING_ACCOUNT', evaluated_at=self.now().isoformat())) for s in held)
         # Exit review is independent of the new-buy shortlist and its data gaps.
         if not held:return
@@ -457,15 +461,23 @@ class ExecutionBridge:
             else:self.review_positions(dataset,at,reports,blocked,position_reviews)
         except Exception as exc:
             blocked.append(dict(reason='POSITION_REVIEW_ERROR:'+type(exc).__name__+':'+str(exc)[:180]))
+        sleeve=getattr(runtime,'etf_trend_sleeve',None)
+        sleeve_status=None
+        if sleeve is not None and not runtime.stopped():
+            try:sleeve_status=sleeve.step(self,dataset,reports,blocked)
+            except Exception as exc:
+                sleeve_status=dict(state='SLEEVE_ERROR',reason=type(exc).__name__+':'+str(exc)[:180])
+                blocked.append(dict(symbol=SLEEVE_SYMBOL,reason='ETF_SLEEVE_ERROR:'+type(exc).__name__+':'+str(exc)[:180]))
+            if sleeve_status is not None:sleeve.status=sleeve_status
         if order_management is not None and not any(c['state']=='RESEARCH_READY' for c in result['candidates']):
             return dict(reports=reports,blocked=blocked,position_reviews=position_reviews,order_management=order_management,
-                        account_checked_at=(runtime.snapshot or {}).get('checked_at'))
+                        account_checked_at=(runtime.snapshot or {}).get('checked_at'),etf_trend_sleeve=sleeve_status)
         try:
             runtime.refresh()
             p=runtime.effective_policy(self.policy)
         except (ValueError, RuntimeError, TimeoutError) as exc:
             return dict(reports=reports,blocked=[*blocked,dict(reason=str(exc))],
-            position_reviews=position_reviews)
+            position_reviews=position_reviews,etf_trend_sleeve=sleeve_status)
         for candidate in result['candidates']:
             if candidate['state']!='RESEARCH_READY':continue
             symbol=candidate['symbol']
@@ -542,4 +554,4 @@ class ExecutionBridge:
                             if r['route_id']==candidate['selected_route_id']),None)
                 blocked.append(block)
         return dict(reports=reports,blocked=blocked,position_reviews=position_reviews,order_management=order_management,
-                    account_checked_at=(runtime.snapshot or {}).get('checked_at'))
+                    account_checked_at=(runtime.snapshot or {}).get('checked_at'),etf_trend_sleeve=sleeve_status)

@@ -42,6 +42,9 @@ def open_symbols(snapshot):
     held={str(r['symbol']) for r in rows if float(r.get('qty') or 0)>0}
     for r in (snapshot or {}).get('broker_order_reconciliation') or []:
         if r.get('side')=='BUY' and float(r.get('unconfirmed_qty') or 0)>0:held.add(str(r['symbol']))
+    # The separately budgeted 0050 trend sleeve is not a single-stock AI entry.
+    from .etf_trend_sleeve import SYMBOL as SLEEVE_SYMBOL
+    held.discard(SLEEVE_SYMBOL)
     return held
 
 

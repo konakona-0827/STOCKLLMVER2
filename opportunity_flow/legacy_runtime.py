@@ -48,6 +48,9 @@ class LegacyRuntime:
         self.modular_strategy=LiveStrategy()
         from .rolling_plan import load as load_rolling_plan
         self.rolling_plan=load_rolling_plan(selected)
+        from .etf_trend_sleeve import EtfTrendSleeve,load as load_etf_sleeve
+        sleeve_config=load_etf_sleeve()
+        self.etf_trend_sleeve=EtfTrendSleeve(Path(output).parent/'etf_trend_sleeve',sleeve_config) if sleeve_config else None
         self.operation_lock=threading.RLock()
         if not read_only:
             from .fees import fee_status,correct_legacy_capital_fee
@@ -480,6 +483,14 @@ class LegacyRuntime:
             modular.verify()
             for row in payload.get('recommendations',[]):
                 gate=row.get('modular_strategy') or {}
+                if row.get('etf_trend_sleeve') is not None:
+                    from .etf_trend_sleeve import load as load_etf_sleeve,verify_handoff
+                    sleeve=getattr(self,'etf_trend_sleeve',None)
+                    current=load_etf_sleeve()
+                    if sleeve is None or current is None or current['sha256']!=sleeve.config['sha256']:
+                        raise ValueError('ETF_SLEEVE_CONFIG_CHANGED_RESTART_REQUIRED')
+                    verify_handoff(row,current)
+                    continue
                 if row['decision']=='BUY' and (row['symbol'] not in modular.watchlist or
                         gate.get('version')!=modular.version or gate.get('action')!='BUY'):
                     raise ValueError('MODULAR_BUY_HANDOFF_REQUIRED')

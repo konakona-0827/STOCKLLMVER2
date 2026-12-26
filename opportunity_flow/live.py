@@ -106,6 +106,8 @@ class LiveCoordinator:
             modular=getattr(self.runtime,'modular_strategy',None)
             if modular is not None:status['modular_strategy']=modular.status
             if getattr(self.runtime,'rolling_plan',None):status['rolling_plan']=self.runtime.rolling_plan
+            sleeve=getattr(self.runtime,'etf_trend_sleeve',None)
+            if sleeve is not None:status['etf_trend_sleeve']=deepcopy(sleeve.status)
             cycle=getattr(self.runtime,'order_cycle',None)
             if cycle:status['order_management']=dict(policy=self.runtime.order_policy,orders=deepcopy(cycle.last_summary))
             if self.symbol_rotation is not None:
@@ -266,7 +268,7 @@ class LiveCoordinator:
                 self.pending=(selected,dataset)
                 record(self.state,selected['candidates'],'QUEUED','WAITING_FOR_EXECUTION_WORKER')
         elif ready or any(q>0 for q in self.runtime.store.ai_positions().values()) or (
-                getattr(self.runtime,'order_cycle',None) and self.runtime.order_cycle.pending_symbols()):
+                getattr(self.runtime,'order_cycle',None) and self.runtime.order_cycle.pending_symbols()) or self.sleeve_due():
             self.pending=None
             record(self.state,selected['candidates'],'QUEUED')
             self.future=self.pool.submit(self.bridge.step,selected,dataset,datetime.now(TAIPEI))
@@ -303,13 +305,22 @@ class LiveCoordinator:
             except (TimeoutError,RuntimeError):return  # Next scheduled pass retries; no manual re-enable.
         cycle=getattr(self.runtime,'order_cycle',None)
         needs_orders=bool(cycle and cycle.pending_symbols())
-        needs_positions=bool(cycle and any(q>0 for q in self.runtime.store.ai_positions().values()))
+        needs_positions=bool(cycle and any(q>0 for q in self.runtime.store.ai_positions().values())) or self.sleeve_due()
         interval=(self.runtime.order_policy['check_seconds'] if needs_orders else
                   self.runtime.order_policy['position_check_seconds'] if needs_positions else 60)
         if ((force or needs_orders or needs_positions) and self.runtime.can_trade_now() and self.dataset is not None
                 and time.monotonic()-self.last_maintenance>=interval):
             self.last_maintenance=time.monotonic()
             self.offer(dict(candidates=[]),self.dataset)
+
+    def sleeve_due(self):
+        sleeve=getattr(self.runtime,'etf_trend_sleeve',None)
+        if sleeve is None:return False
+        try:
+            from .etf_trend_sleeve import SYMBOL
+            return sleeve.due(int(self.runtime.store.ai_positions().get(SYMBOL,0)))
+        except Exception:
+            return False
 
     def transfer(self,symbol,quantity,cost=None):
         with self.lock:

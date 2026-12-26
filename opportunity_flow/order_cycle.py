@@ -11,6 +11,7 @@ import time
 from execution.order_lifecycle import PENDING,read_orders,replacement_contexts,instant
 from .common import TAIPEI,digest
 from .data import validate_quote
+from .etf_trend_sleeve import DECISION_PREFIX as SLEEVE_DECISION_PREFIX
 
 
 class Journal:
@@ -123,10 +124,15 @@ class OrderCycle:
         verified_snapshot(runtime.snapshot,at,need_buying_power=False)
         self.reconcile(at)
         pending=[r for r in self.orders if r['status'] in PENDING]
-        symbols=sorted({r['symbol'] for r in pending if r['can_cancel'] and not r['cancel_requested']})
+        symbols=sorted({r['symbol'] for r in pending if r['can_cancel'] and not r['cancel_requested']
+                        and not r['decision_id'].startswith(SLEEVE_DECISION_PREFIX)})
         quotes=runtime.fetch_quotes(symbols,dataset) if symbols else {}
         for order in pending:
             did=order['decision_id'];q=quotes.get(order['symbol']) or {}
+            if did.startswith(SLEEVE_DECISION_PREFIX):
+                # Rule-only sleeve: its ROD order is never cancelled or replanned by the order agent.
+                self.journal.save(order,'RULE_SLEEVE_ROD_NO_AGENT',now+self.policy['check_seconds'],
+                    reason='0050 趨勢獨立額度的盤中零股 ROD 委託；不經 AI 撤改單，未成交部分收盤失效後由規則於下個交易日重新判斷。');continue
             if order['cancel_requested']:
                 result=(order.get('cancel_result') or {}).get('status','CANCEL_REQUESTED_WAIT_FOR_BROKER')
                 self.journal.save(order,result,now+self.policy['check_seconds'],reason='等待券商最後成交及撤單確認；原股數與圈存尚未釋放。');continue
