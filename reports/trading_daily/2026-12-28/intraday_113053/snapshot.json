@@ -1,0 +1,298 @@
+{
+  "trade_date": "2026-12-28",
+  "report_type": "INTRADAY_NOT_FULL_DAY",
+  "cutoff_taipei": "2026-12-28T11:30:53.979173+08:00",
+  "cutoff_japan": "2026-12-28T12:30:53.979173+09:00",
+  "market_status": "CONFIRMED_BY_DATED_NON_TRIAL_BROKER_QUOTES",
+  "market_evidence": "LATEST_BROKER_BATCH",
+  "market_calendar": {
+    "status": "NOT_RECHECKED_IN_THIS_SNAPSHOT",
+    "source": "https://www.twse.com.tw/zh/trading/holiday.html",
+    "limitation": "This report did not query the annual holiday table. Market activity is evidenced separately by dated non-trial broker quotes."
+  },
+  "git": {
+    "branch": "codex/modular-strategy-skills",
+    "head": "e0ac402d8553ce2813fb5d2f55258cd09f52e4e3",
+    "runtime_source_revision": "e0ac402d8553ce2813fb5d2f55258cd09f52e4e3",
+    "source_fingerprint": "f15ca2cd76a424b78955986025dcd3abbccc326ecf564724197bb62108f6c05b",
+    "matches_live": true
+  },
+  "runtime": {
+    "state": "AUTOMATION_ACTIVE",
+    "checks": {
+      "startup_verified": true,
+      "current_process_heartbeat": true,
+      "running_version_verified": true,
+      "fresh_account_reconciled": true,
+      "watch_loop_running": true,
+      "automatic_execution_enabled": true,
+      "research_cycle_observed": true
+    },
+    "heartbeat_age_seconds": 4.7,
+    "supervisor_pid": 22092,
+    "runtime_pid": 25668,
+    "observed_at": "2026-12-28T03:30:51.789520+00:00",
+    "supervisor_at": "2026-12-28T11:30:51.778705+08:00",
+    "child_at": "2026-12-28T11:30:51.748078+08:00",
+    "run_verified": true,
+    "executor_enabled": true,
+    "read_only": false
+  },
+  "health": {
+    "checked_at": "2026-12-28T11:30:30+08:00",
+    "status": "OK",
+    "inventory_checked": true,
+    "budget_status": "READY",
+    "current_buy_budget_twd": "8743",
+    "minimum_balance_twd": "5000",
+    "strategy_cap_twd": "10000",
+    "daily_buy_limit_twd": "30000",
+    "buy_block_reasons": [],
+    "errors": [],
+    "unresolved": [],
+    "broker_balance_twd": "13743"
+  },
+  "daily_dataset": {
+    "end": "2026-12-24",
+    "calendar_verified_through": "2026-12-27",
+    "rows": 156322,
+    "rejected_rows": 2061
+  },
+  "model": {
+    "calls": 26,
+    "by_role": {
+      "position_exit": 18,
+      "pretrade": 8
+    },
+    "by_status": {
+      "VALID": 26
+    },
+    "prompt_versions": {
+      "null": 26
+    },
+    "paired_reviews": 0,
+    "paired_states": {},
+    "reviews_with_received_minutes": 0,
+    "max_completed_minute_rows": 0,
+    "pretrade_votes": {
+      "approved": 3,
+      "rejected": 5
+    },
+    "position_exit_answer": "UNKNOWN: calls contain metadata only"
+  },
+  "flow": {
+    "recorded_cycles": 136,
+    "latest_completed_cycle": {
+      "additional_api_billed_usd": 0,
+      "as_of": "2026-12-28T11:29:59.994686+08:00",
+      "blockers": {
+        "MODULAR_BLOCK_ENTRY": 2,
+        "MODULAR_HOLD": 1,
+        "NET_PROFIT_BELOW_FLOOR": 1,
+        "NET_RETURN_BELOW_FLOOR": 1,
+        "REVIEWED_TARGET_ALREADY_REACHED": 1,
+        "REWARD_RISK_BELOW_FLOOR": 1
+      },
+      "cached_theses": 0,
+      "dataset_manifest_sha256": "a8375376452f96242d1686a8440a2f4ddef3ab4b5b2044f4f8d1541d92aa7d9f",
+      "decision_scope": "LIVE_ACCOUNT_RESEARCH_SEPARATE_EXECUTION_HANDOFF",
+      "elapsed_seconds": 0.044,
+      "information_gap_origins": {},
+      "llm_calls": 0,
+      "orders_sent": 0,
+      "plan_usage_consumed": false,
+      "policy_sha256": "e295dc9d546a95617cbe484299853437a0506aba812db94796a69bce828ed6cb",
+      "policy_version": "tw-opportunity-flow-v1-frozen-20261112",
+      "review_scope": [
+        "2412",
+        "3023",
+        "6199",
+        "7765"
+      ],
+      "states": {
+        "ECONOMIC_BLOCKED": 1,
+        "MODULAR_STRATEGY_WAIT": 3
+      },
+      "symbols_observed": 4,
+      "system": "TW Opportunity Flow",
+      "trading_skill": {
+        "enabled": true,
+        "name": "tw-production-decision",
+        "sha256": "86deda08a05261f7b02b9d3961c1ceeba605b0a5b8616c54fa53bdda871d74b7",
+        "version": 1
+      },
+      "universe_scope": "CURRENT_OFFICIAL_TWSE_TPEX_ORDINARY_SHARE_MASTERS_NOT_HISTORICAL_MEMBERSHIP",
+      "usage": {},
+      "usage_unknown_calls": 0
+    },
+    "cycle_counts_include_intermediate_pending_states": true,
+    "ready_reviews": [],
+    "current_day_handoffs": 3,
+    "excluded_old_handoffs": 26,
+    "latest_execution_is_today": true,
+    "latest_execution_blocked": [],
+    "blocker_observations": {
+      "LIVE_NON_TRIAL_QUOTE_REQUIRED": 75,
+      "MODULAR_NEW_ENTRIES_ONLY": 21,
+      "MODULAR_HOLD": 131,
+      "NET_PROFIT_BELOW_FLOOR": 118,
+      "NET_RETURN_BELOW_FLOOR": 118,
+      "QUOTE_STALE_OR_FUTURE": 27,
+      "REVIEWED_TARGET_ALREADY_REACHED": 118,
+      "REWARD_RISK_BELOW_FLOOR": 118,
+      "MODULAR_BLOCK_ENTRY": 172
+    }
+  },
+  "formal_trading": {
+    "attempt_count": 3,
+    "attempt_statuses": {
+      "FILLED": 3
+    },
+    "ledger_event_count": 12,
+    "new_handoff_count": 3,
+    "unresolved_attempts": 0,
+    "submissions": 3,
+    "acknowledged": 3,
+    "ledger_orders_with_fills": 3,
+    "ledger_filled_shares": 22.0,
+    "broker_orders_with_verified_fills": 3,
+    "broker_verified_filled_shares": 22.0,
+    "today_open_buy_orders": [],
+    "today_broker_checks": [
+      {
+        "decision_ref": "54d26dc826bef9c4",
+        "symbol": "2603",
+        "side": "SELL",
+        "ledger_status": "FILLED",
+        "ordered_qty": 3,
+        "ledger_filled_qty": 3,
+        "broker_replay_filled_qty": 3,
+        "broker_verified_filled_qty": 3,
+        "unconfirmed_qty": 0,
+        "cancelled_qty": 0,
+        "expired_qty": 0,
+        "broker_event_status": "FULLY_FILLED",
+        "status": "FILL_MATCH",
+        "broker_replay_complete": true
+      },
+      {
+        "decision_ref": "b7eec2f619343e0d",
+        "symbol": "3023",
+        "side": "SELL",
+        "ledger_status": "FILLED",
+        "ordered_qty": 3,
+        "ledger_filled_qty": 3,
+        "broker_replay_filled_qty": 3,
+        "broker_verified_filled_qty": 3,
+        "unconfirmed_qty": 0,
+        "cancelled_qty": 0,
+        "expired_qty": 0,
+        "broker_event_status": "FULLY_FILLED",
+        "status": "FILL_MATCH",
+        "broker_replay_complete": true
+      },
+      {
+        "decision_ref": "cf45c22e2ca9414d",
+        "symbol": "9933",
+        "side": "SELL",
+        "ledger_status": "FILLED",
+        "ordered_qty": 16,
+        "ledger_filled_qty": 16,
+        "broker_replay_filled_qty": 16,
+        "broker_verified_filled_qty": 16,
+        "unconfirmed_qty": 0,
+        "cancelled_qty": 0,
+        "expired_qty": 0,
+        "broker_event_status": "FULLY_FILLED",
+        "status": "FILL_MATCH",
+        "broker_replay_complete": true
+      }
+    ],
+    "pending_buy_reserve_twd": "0",
+    "ai_committed_capital_twd": "0",
+    "ledger_note": "Submission, broker acknowledgement, verified fills and open pending reservations are separate. Ledger unresolved may include accepted unfilled orders, not only unknown sends."
+  },
+  "quotes": {
+    "checked_at": "2026-12-28T11:29:59.304250+08:00",
+    "batch_size": 4,
+    "valid": 4,
+    "problems": {
+      "VALID": 4
+    },
+    "missing_fields": {
+      "ask": 0,
+      "bid": 0,
+      "last_price": 0,
+      "low": 0
+    },
+    "confirmed_market_absence": 0,
+    "coverage_symbols_with_persistent_history": 6,
+    "history_max_ticks": 477,
+    "public_feed_events": {
+      "DAILY_REFRESH_ERROR": 1,
+      "DAILY_REFRESH": 1,
+      "PRETRADE_REVIEW_RESULT": 8
+    },
+    "coverage_limit": "Persistent history union is not exact subscription count. Current quote file holds latest batch only; public rotation events are separate.",
+    "latest_batch": [
+      {
+        "symbol": "2412",
+        "quote_timestamp": "2026-12-28T11:29:55+08:00",
+        "quote_status": "LIVE",
+        "is_trial": false,
+        "problem": null,
+        "ask": 168.5,
+        "bid": 168.0,
+        "last_price": 168.5,
+        "low": 168.0
+      },
+      {
+        "symbol": "7765",
+        "quote_timestamp": "2026-12-28T11:29:52+08:00",
+        "quote_status": "LIVE",
+        "is_trial": false,
+        "problem": null,
+        "ask": 666.0,
+        "bid": 665.0,
+        "last_price": 666.0,
+        "low": 630.0
+      },
+      {
+        "symbol": "6199",
+        "quote_timestamp": "2026-12-28T11:29:58+08:00",
+        "quote_status": "LIVE",
+        "is_trial": false,
+        "problem": null,
+        "ask": 190.5,
+        "bid": 190.0,
+        "last_price": 190.0,
+        "low": 188.5
+      },
+      {
+        "symbol": "3023",
+        "quote_timestamp": "2026-12-28T11:29:50+08:00",
+        "quote_status": "LIVE",
+        "is_trial": false,
+        "problem": null,
+        "ask": 302.5,
+        "bid": 302.0,
+        "last_price": 302.0,
+        "low": 289.0
+      }
+    ]
+  },
+  "health_history": {
+    "records": 684,
+    "statuses": {
+      "OK": 684
+    },
+    "error_status_records": 0,
+    "historical_error_details": "Not expanded; latest snapshot errors separately included."
+  },
+  "export_policy": {
+    "sqlite": "mode=ro with BEGIN read transaction per database; no cross-database atomic snapshot",
+    "no_broker_or_model_calls": true,
+    "no_trade_process_or_settings_changes": true,
+    "only_reports_committed": true
+  }
+}
