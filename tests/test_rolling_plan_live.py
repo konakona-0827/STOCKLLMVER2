@@ -72,7 +72,7 @@ class RollingLivePlanTests(unittest.TestCase):
                 version='TEST',latest_completed_bar='2026-12-06'))
         result=build('1111',ds,'2026-12-07T10:00:00+08:00',self.p,self.quote,account=account)
         blocked = build('1111', ds, '2026-12-07T10:00:00+08:00', self.p,
-                        dict(self.quote, bid=99.9), account=account)
+                        dict(self.quote, bid=99.5), account=account)
         self.assertEqual(blocked['state'], 'ECONOMIC_BLOCKED')
         self.assertEqual(blocked['packet']['selected_routes'], [])
         self.assertTrue(blocked['s05_shadow']['reviewable'])
