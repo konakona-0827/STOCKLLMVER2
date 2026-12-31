@@ -85,3 +85,16 @@ class CycleTests(unittest.TestCase):
         order=case.runtime.sent[0]['recommendations'][0]
         self.assertEqual(order['holding_days'],20)
         self.assertLessEqual(order['suggested_price']*order['suggested_qty'],1000)
+
+
+class CycleSlotSleeveTests(unittest.TestCase):
+    def test_0050_sleeve_does_not_occupy_the_cycle_slot(self):
+        from types import SimpleNamespace
+        from opportunity_flow.legacy_runtime import LegacyRuntime
+        taken = LegacyRuntime.cycle_slot_taken
+        with_sleeve = SimpleNamespace(etf_trend_sleeve=object())
+        self.assertFalse(taken(with_sleeve, {'0050': 70}, {'0050'}))
+        self.assertTrue(taken(with_sleeve, {'0050': 70, '2330': 1}, set()))
+        self.assertTrue(taken(with_sleeve, {}, {'2330'}))
+        without = SimpleNamespace(etf_trend_sleeve=None)
+        self.assertTrue(taken(without, {'0050': 70}, set()))

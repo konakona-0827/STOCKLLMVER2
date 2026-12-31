@@ -289,10 +289,18 @@ class LegacyRuntime:
                         # Completing only the broker-confirmed remainder of an
                         # original entry is distinct from an unconstrained add.
                         context[symbol]['modular_strategy']=modular.entry(symbol,dataset,quotes.get(symbol),now,0)
-            if getattr(modular,'cycle',None) and (any(int(n)>0 for n in held.values()) or pending or
+            if getattr(modular,'cycle',None) and (self.cycle_slot_taken(held,pending) or
                     context[symbol].get('order_replan')):
                 context[symbol]['buy_block_reason']='CYCLE_SLOT_OCCUPIED_OR_PENDING'
         return context
+
+    def cycle_slot_taken(self,held=None,pending=None):
+        """The separately budgeted 0050 sleeve never occupies the single CYCLE20 slot."""
+        from .etf_trend_sleeve import SYMBOL as SLEEVE_SYMBOL
+        held=self.store.ai_positions() if held is None else held
+        pending=self.store.pending_reconciliation_symbols() if pending is None else pending
+        own={SLEEVE_SYMBOL} if getattr(self,'etf_trend_sleeve',None) is not None else set()
+        return any(int(n)>0 for s,n in held.items() if s not in own) or bool(set(pending)-own)
 
     def configure_position(self,symbol,quantity,unit_cost=None):
         """Total managed shares, matching the existing Dashboard ownership editor."""
@@ -501,13 +509,13 @@ class LegacyRuntime:
                         gate.get('version')!=modular.version or gate.get('action')!='BUY'):
                     raise ValueError('MODULAR_BUY_HANDOFF_REQUIRED')
         if getattr(modular,'cycle',None):
-            buys=[r for r in payload.get('recommendations',[]) if r['decision']=='BUY']
+            buys=[r for r in payload.get('recommendations',[]) if r['decision']=='BUY'
+                  and r.get('etf_trend_sleeve') is None]
             if buys:
                 gate=buys[0].get('modular_strategy') or {}
                 if (len(buys)!=1 or gate.get('selected_skill')!='CYCLE20'
                         or gate.get('cycle_hash')!=digest(modular.cycle_rows.get(buys[0]['symbol']))
-                        or self.store.pending_reconciliation_symbols()
-                        or any(int(v)>0 for v in self.store.ai_positions().values())):
+                        or self.cycle_slot_taken()):
                     raise ValueError('CYCLE_HANDOFF_BLOCKED')
         from execution.timing import current_trace
         if current_trace() is not None:current_trace().enable(self.root)
