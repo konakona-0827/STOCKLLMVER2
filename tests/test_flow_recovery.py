@@ -89,6 +89,16 @@ class RecoveryStateTests(unittest.TestCase):
         self.assertEqual(heartbeat_reason(row,17,'new',holiday-7200,holiday),'PROCESS_HEARTBEAT_STALE')
         row=dict(pid=17,run_id='new',at=trading-5,desired_running=True)
         self.assertEqual(heartbeat_reason(row,17,'new',trading-3600,trading),'WATCH_LOOP_NOT_STARTED')
+        # A holiday child whose broker never verified gets one fresh start from 07:30 on the trading day.
+        row=dict(pid=17,run_id='new',at=trading-5,loop_at=trading-5,desired_running=True,account_verified=False)
+        early=datetime(2027,1,4,7,0,tzinfo=TAIPEI).timestamp();row.update(at=early-5,loop_at=early-5)
+        self.assertIsNone(heartbeat_reason(row,17,'new',holiday,early))
+        row.update(at=trading-5,loop_at=trading-5)
+        self.assertEqual(heartbeat_reason(row,17,'new',holiday,trading),'CLOSED_DAY_CHILD_UNVERIFIED')
+        row['account_verified']=True
+        self.assertIsNone(heartbeat_reason(row,17,'new',holiday,trading))
+        row['account_verified']=False
+        self.assertIsNone(heartbeat_reason(row,17,'new',trading-600,trading))
 
     def test_2027_twse_calendar_closures_and_reopenings(self):
         from datetime import date

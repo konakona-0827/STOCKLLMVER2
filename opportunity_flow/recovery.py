@@ -10,7 +10,7 @@ import subprocess
 import threading
 import time
 
-from .common import read, save
+from .common import TAIPEI, read, save
 
 
 @lru_cache(maxsize=1)
@@ -307,7 +307,6 @@ def market_closed_reason(now):
     """TWSE closure (weekend or exchange holiday) for the Taipei date of a Unix time."""
     try:
         from market_calendar import twse_closed_reason
-        from .common import TAIPEI
         return twse_closed_reason(datetime.fromtimestamp(float(now), TAIPEI).date())
     except (ImportError, ValueError, TypeError, OverflowError, OSError):
         return None
@@ -326,6 +325,11 @@ def heartbeat_reason(row, pid, run_id, launched_at, now):
         # that is still heart-beating is left alone instead of being relaunched every ~5 minutes.
         if market_closed_reason(now):
             return None
+        # ...but a child left from a closed day gets one fresh start before the open if the
+        # broker never verified the account (a hung broker thread cannot recover in-process).
+        if (market_closed_reason(launched_at) and row.get('account_verified') is not True
+                and datetime.fromtimestamp(float(now), TAIPEI).strftime('%H:%M') >= '07:30'):
+            return 'CLOSED_DAY_CHILD_UNVERIFIED'
         loop = row.get('loop_at')
         if loop is None and now - launched_at > 180:
             return 'WATCH_LOOP_NOT_STARTED'
