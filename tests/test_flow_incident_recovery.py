@@ -69,7 +69,8 @@ class FlowIncidentTests(unittest.TestCase):
             broker_inventory_verified=False,current_buy_budget_twd=None,budget_status='UNVERIFIED',
             errors=['session: CapitalReplySessionError: Reply reset failed: rc=9999'])
 
-    def test_three_failed_resets_request_graceful_process_rebuild_and_block_old_work(self):
+    @patch('opportunity_flow.recovery.market_closed_reason',return_value=None)
+    def test_three_failed_resets_request_graceful_process_rebuild_and_block_old_work(self,_open_day):
         self.runtime.refresh=Mock(side_effect=lambda:deepcopy(self.failed()))
         self.coordinator.pending=('old-advice',{})
         for _ in range(2):
@@ -84,6 +85,14 @@ class FlowIncidentTests(unittest.TestCase):
         self.coordinator.offer(self.fixture.result,self.fixture.ds)
         self.assertIsNone(self.coordinator.future)
         self.assertFalse(self.runtime.sent)
+
+    @patch('opportunity_flow.recovery.market_closed_reason',return_value='元旦')
+    def test_closed_day_failed_resets_block_trading_without_process_restart(self,_closed):
+        self.runtime.refresh=Mock(side_effect=lambda:deepcopy(self.failed()))
+        for _ in range(5):self.coordinator.refresh_account()
+        self.assertEqual(self.coordinator.session_reset_failures,5)
+        self.assertTrue(self.coordinator.broker_read_error)
+        self.assertFalse(self.probe.restart_requested())
 
     def test_success_resets_failure_streak_but_failed_account_never_clears_block(self):
         good=deepcopy(self.runtime.snapshot)

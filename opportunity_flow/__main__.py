@@ -26,6 +26,11 @@ def refresh_due(at,manifest):
     return target.isoformat() if through<target.isoformat() else None
 
 
+def market_closed(at):
+    from market_calendar import twse_closed_reason
+    return twse_closed_reason(at.date())
+
+
 def record_feed(folder,kind,data):
     from .state import Ledger
     ledger=Ledger(folder)
@@ -250,7 +255,7 @@ def main(argv=None,coordinator=None,external_stop=None,external_wake=None):
                         pause(min(interval,30))
                         continue
                 at=datetime.now(TAIPEI)
-            if args.command=="watch" and not (at.weekday()<5 and "08:30"<=at.strftime("%H:%M")<="13:30"):
+            if args.command=="watch" and not (at.weekday()<5 and "08:30"<=at.strftime("%H:%M")<="13:30" and not market_closed(at)):
                 if recovery is not None:observe('WAITING_RESEARCH_WINDOW')
                 if live is not None and time.monotonic()-live.last_refresh>=60:
                     try:live.refresh_account()

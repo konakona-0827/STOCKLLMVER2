@@ -77,7 +77,9 @@ class LiveCoordinator:
             return False
         self.session_reset_failures+=1
         self.record_broker_read_error(RuntimeError('BROKER_REPLY_RESET_FAILED:rc=9999'))
-        if self.session_reset_failures>=3 and not self.session_recovery_requested:
+        from .recovery import market_closed_reason
+        # Closed-day rc=9999 is the broker being offline; a process restart cannot fix it.
+        if self.session_reset_failures>=3 and not self.session_recovery_requested and not market_closed_reason(time.time()):
             from .recovery import get_probe
             probe=get_probe()
             if probe is not None:

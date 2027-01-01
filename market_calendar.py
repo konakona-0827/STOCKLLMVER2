@@ -1,6 +1,7 @@
 """TWSE market closures that affect intraday quote and order decisions.
 
-Source: https://www.twse.com.tw/zh/trading/holiday.html (115 / 2026 calendar).
+Source: https://www.twse.com.tw/zh/trading/holiday.html (115 / 2026 and 116 / 2027 calendars;
+2027 rows read from holidaySchedule?response=json&date=20270101 on 2027-01-01).
 Live quote freshness is checked separately, including for dates not listed here.
 """
 from datetime import date, timedelta
@@ -26,6 +27,27 @@ _CLOSED_2026 = {
     date(2026, 12, 25): '行憲紀念日',
 }
 
+# Weekday closures only; weekends are handled by twse_closed_reason.
+_CLOSED_2027 = {
+    date(2027, 1, 1): '中華民國開國紀念日',
+    date(2027, 2, 2): '春節前市場無交易',
+    date(2027, 2, 3): '春節前市場無交易',
+    **{date(2027, 2, day): '農曆除夕及春節' for day in (4, 5, 8, 9, 10)},
+    date(2027, 3, 1): '和平紀念日補假',
+    date(2027, 4, 5): '兒童節及民族掃墓節',
+    date(2027, 4, 6): '兒童節補假',
+    date(2027, 4, 30): '勞動節補假',
+    date(2027, 6, 9): '端午節',
+    date(2027, 9, 15): '中秋節',
+    date(2027, 9, 28): '教師節',
+    date(2027, 10, 11): '國慶日補假',
+    date(2027, 10, 25): '臺灣光復暨金門古寧頭大捷紀念日',
+    date(2027, 12, 24): '行憲紀念日補假',
+    date(2027, 12, 31): '開國紀念日補假',
+}
+
+_CLOSED = {**_CLOSED_2026, **_CLOSED_2027}
+
 _EXCEPTION_SOURCES = {
     date(2026, 10, 23): 'https://www.twfhcsec.com.tw/News/NewsContent?ID=1502&List=%E6%9C%80%E6%96%B0%E6%B6%88%E6%81%AF',
 }
@@ -34,7 +56,7 @@ _EXCEPTION_SOURCES = {
 def twse_closed_reason(day):
     if day.weekday() >= 5:
         return '週末'
-    return _CLOSED_2026.get(day)
+    return _CLOSED.get(day)
 
 
 def previous_trading_day(day: date) -> date:

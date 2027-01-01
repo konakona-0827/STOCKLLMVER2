@@ -303,6 +303,16 @@ def get_probe():
         return _probe
 
 
+def market_closed_reason(now):
+    """TWSE closure (weekend or exchange holiday) for the Taipei date of a Unix time."""
+    try:
+        from market_calendar import twse_closed_reason
+        from .common import TAIPEI
+        return twse_closed_reason(datetime.fromtimestamp(float(now), TAIPEI).date())
+    except (ImportError, ValueError, TypeError, OverflowError, OSError):
+        return None
+
+
 def heartbeat_reason(row, pid, run_id, launched_at, now):
     if not isinstance(row, dict) or row.get('pid') != pid or row.get('run_id') != run_id:
         return 'STARTUP_HEARTBEAT_MISSING' if now - launched_at > 180 else None
@@ -311,6 +321,10 @@ def heartbeat_reason(row, pid, run_id, launched_at, now):
         if age < 0 or age > 180:
             return 'PROCESS_HEARTBEAT_STALE'
         if row.get('desired_running') is not True:
+            return None
+        # On a closed day the broker often rejects logins/replies for hours; a live process
+        # that is still heart-beating is left alone instead of being relaunched every ~5 minutes.
+        if market_closed_reason(now):
             return None
         loop = row.get('loop_at')
         if loop is None and now - launched_at > 180:

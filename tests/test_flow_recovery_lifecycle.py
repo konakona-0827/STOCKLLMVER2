@@ -17,6 +17,8 @@ import test_flow_execution_bridge as bridge_fixture
 from test_opportunity_flow import FakeRunner
 
 
+# These lifecycles model an open trading day; pin that instead of reading today's calendar.
+@patch('opportunity_flow.recovery.market_closed_reason',new=lambda now:None)
 class RecoveryLifecycleTests(unittest.TestCase):
     def test_reconcile_before_research_then_buy_fill_and_exit_without_manual_dispatch(self):
         self.recovered_lifecycle()

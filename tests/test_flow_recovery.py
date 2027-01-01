@@ -76,6 +76,30 @@ class RecoveryStateTests(unittest.TestCase):
         self.assertIsNone(heartbeat_reason(row,17,'new',950,1000))
         self.assertEqual(heartbeat_reason(row,17,'new',0,1000),'WATCH_LOOP_NOT_STARTED')
 
+    def test_closed_day_leaves_a_heart_beating_process_alone_but_not_a_dead_one(self):
+        from datetime import datetime
+        from opportunity_flow.common import TAIPEI
+        holiday=datetime(2027,1,1,12,0,tzinfo=TAIPEI).timestamp()
+        trading=datetime(2027,1,4,12,0,tzinfo=TAIPEI).timestamp()
+        row=dict(pid=17,run_id='new',at=holiday-5,desired_running=True)
+        self.assertIsNone(heartbeat_reason(row,17,'new',holiday-3600,holiday))
+        row['loop_at']=holiday-3600
+        self.assertIsNone(heartbeat_reason(row,17,'new',holiday-7200,holiday))
+        row['at']=holiday-600
+        self.assertEqual(heartbeat_reason(row,17,'new',holiday-7200,holiday),'PROCESS_HEARTBEAT_STALE')
+        row=dict(pid=17,run_id='new',at=trading-5,desired_running=True)
+        self.assertEqual(heartbeat_reason(row,17,'new',trading-3600,trading),'WATCH_LOOP_NOT_STARTED')
+
+    def test_2027_twse_calendar_closures_and_reopenings(self):
+        from datetime import date
+        from market_calendar import previous_trading_day,twse_closed_reason
+        for closed in ('2027-01-01','2027-02-02','2027-02-10','2027-03-01','2027-04-30','2027-12-31'):
+            self.assertTrue(twse_closed_reason(date.fromisoformat(closed)),closed)
+        for open_day in ('2027-01-04','2027-02-01','2027-02-11','2027-12-30'):
+            self.assertIsNone(twse_closed_reason(date.fromisoformat(open_day)),open_day)
+        self.assertEqual(previous_trading_day(date(2027,1,4)),date(2026,12,31))
+        self.assertEqual(previous_trading_day(date(2027,2,11)),date(2027,2,1))
+
     def test_graceful_restart_request_is_scoped_to_exact_process_launch(self):
         with tempfile.TemporaryDirectory() as tmp:
             probe=RecoveryProbe(tmp,'new',pid=17)
